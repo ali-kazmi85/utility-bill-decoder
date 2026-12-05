@@ -1,0 +1,6049 @@
+{
+ "model": "gpt-6-luna",
+ "detail": "original",
+ "prompt": {
+  "decide": "1"
+ },
+ "calls": 48,
+ "input": 195647,
+ "cached": 30839,
+ "cost": 0.01678919,
+ "latencyMs": [
+  362,
+  402,
+  403,
+  405,
+  419,
+  425,
+  436,
+  446,
+  463,
+  468,
+  483,
+  494,
+  504,
+  507,
+  525,
+  539,
+  547,
+  565,
+  595,
+  626,
+  649,
+  651,
+  654,
+  662,
+  688,
+  694,
+  700,
+  715,
+  742,
+  797,
+  808,
+  842,
+  852,
+  891,
+  907,
+  949,
+  1004,
+  1063,
+  1263,
+  1417,
+  1446,
+  1461,
+  1624,
+  1687,
+  1764,
+  1793,
+  2319,
+  2457
+ ],
+ "summary": {
+  "clean/true": {
+   "n": 123,
+   "mean": 0.9651219512195123,
+   "rates": {
+    "0.5": 0.967479674796748,
+    "0.7": 0.967479674796748,
+    "0.8": 0.9512195121951219,
+    "0.9": 0.943089430894309,
+    "0.95": 0.9349593495934959
+   }
+  },
+  "clean/digit": {
+   "n": 123,
+   "mean": 0.02040650406504065,
+   "rates": {
+    "0.5": 0.983739837398374,
+    "0.7": 0.983739837398374,
+    "0.8": 0.983739837398374,
+    "0.9": 0.983739837398374,
+    "0.95": 0.983739837398374
+   }
+  },
+  "clean/swap": {
+   "n": 123,
+   "mean": 0.07731707317073172,
+   "rates": {
+    "0.5": 0.9186991869918699,
+    "0.7": 0.9349593495934959,
+    "0.8": 0.943089430894309,
+    "0.9": 0.9512195121951219,
+    "0.95": 0.959349593495935
+   }
+  },
+  "clean/gate": {
+   "0.5": 0.625,
+   "0.7": 0.625,
+   "0.8": 0.5,
+   "0.9": 0.5,
+   "0.95": 0.375
+  },
+  "mild/true": {
+   "n": 123,
+   "mean": 0.78,
+   "rates": {
+    "0.5": 0.7804878048780488,
+    "0.7": 0.7723577235772358,
+    "0.8": 0.7642276422764228,
+    "0.9": 0.7317073170731707,
+    "0.95": 0.7235772357723578
+   }
+  },
+  "mild/digit": {
+   "n": 123,
+   "mean": 0.053089430894308925,
+   "rates": {
+    "0.5": 0.9512195121951219,
+    "0.7": 0.9512195121951219,
+    "0.8": 0.959349593495935,
+    "0.9": 0.975609756097561,
+    "0.95": 0.975609756097561
+   }
+  },
+  "mild/swap": {
+   "n": 123,
+   "mean": 0.1032520325203252,
+   "rates": {
+    "0.5": 0.9024390243902439,
+    "0.7": 0.9105691056910569,
+    "0.8": 0.9349593495934959,
+    "0.9": 0.943089430894309,
+    "0.95": 0.943089430894309
+   }
+  },
+  "mild/gate": {
+   "0.5": 0.25,
+   "0.7": 0.25,
+   "0.8": 0.25,
+   "0.9": 0.125,
+   "0.95": 0.125
+  }
+ },
+ "rows": [
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0.05
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-10",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-10-25",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-10-26",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-11-08",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "previous_reading",
+   "value": 9310,
+   "p": 0.21
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_reading",
+   "value": 9495,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 185,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 2707,
+   "p": 0.13
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 489,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 3276,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "arrears",
+   "value": 1,
+   "p": 0.04
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 3553,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 3821,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 6120,
+   "p": 0.04
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": -3323,
+   "p": 0.05
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-10",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-10-25",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-10-26",
+   "p": 0.33
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-11-08",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "previous_reading",
+   "value": 9310,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_reading",
+   "value": 9495,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 185,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 2707,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 489,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 3276,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "arrears",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 3553,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 3821,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 6120,
+   "p": 0.95
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": -3323,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 3,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-09",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-09-25",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-09-26",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-10-08",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "previous_reading",
+   "value": 9301,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_reading",
+   "value": 9459,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 158,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 2770,
+   "p": 0.83
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 498,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 3267,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "arrears",
+   "value": 0,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 3535,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 3812,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 6102,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": -3332,
+   "p": 0.35
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 3,
+   "p": 0.13
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-09",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-09-25",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-09-26",
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-10-08",
+   "p": 0.08
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "previous_reading",
+   "value": 9301,
+   "p": 0.98
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_reading",
+   "value": 9459,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 158,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 2770,
+   "p": 0.12
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 498,
+   "p": 0.03
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 3267,
+   "p": 0.13
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "arrears",
+   "value": 0,
+   "p": 0.84
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 3535,
+   "p": 0.9
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 3812,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 6102,
+   "p": 0.03
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": -3332,
+   "p": 0.02
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-07",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-07-25",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-07-29",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-08-13",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 910,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 38098.1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 7472.42,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 45570.52,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -91877.2,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 3357,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": 26259.79,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[2]",
+   "value": 6582.34,
+   "p": 0.04
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[3]",
+   "value": -1442.47,
+   "p": 0.99
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[4]",
+   "value": 61.01,
+   "p": 0.99
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[5]",
+   "value": 354.91,
+   "p": 0.04
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[6]",
+   "value": 2910.4,
+   "p": 0.7
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 520.58,
+   "p": 0.95
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 6951.93,
+   "p": 0.99
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0.05
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-10",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-09-26",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-09-27",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-10-09",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "previous_reading",
+   "value": 9401,
+   "p": 0.76
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_reading",
+   "value": 9559,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 168,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 2870,
+   "p": 0.04
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 408,
+   "p": 0.02
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 3367,
+   "p": 0.03
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "arrears",
+   "value": 1,
+   "p": 0.04
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 3635,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 3912,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 6202,
+   "p": 0.07
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": -3432,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-10",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-09-26",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-09-27",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-10-09",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "previous_reading",
+   "value": 9401,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_reading",
+   "value": 9559,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 168,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 2870,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 408,
+   "p": 0.14
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 3367,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "arrears",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 3635,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 3912,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 6202,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": -3432,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 11,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-07",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-06-26",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-06-28",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-07-14",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 911,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 39098.01,
+   "p": 0.89
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 7572.24,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 46570.25,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -92877.02,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 3475,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": 27257.99,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[2]",
+   "value": 6682.43,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[3]",
+   "value": -1542.74,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[4]",
+   "value": 62.1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[5]",
+   "value": 364.19,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[6]",
+   "value": 2010.04,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 530.85,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 6051.39,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-05",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-05-03",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-05-07",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-05-21",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "previous_reading",
+   "value": 8891,
+   "p": 0.12
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_reading",
+   "value": 8907,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 115,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 2860.26,
+   "p": 0.63
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 569.26,
+   "p": 0.08
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 3430.42,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -0.35,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 3403,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 3761,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 90,
+   "p": 0.05
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": 1045,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[2]",
+   "value": 663.15,
+   "p": 0.47
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[3]",
+   "value": 52.19,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[4]",
+   "value": 125.72,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[5]",
+   "value": 64.39,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 29.14,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 520.12,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[2]",
+   "value": 2,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 1,
+   "p": 0.02
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-07",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-07-25",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-07-29",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-08-13",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 910,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 38098.1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 7472.42,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 45570.52,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -91877.2,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 3357,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": 26259.79,
+   "p": 0.98
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[2]",
+   "value": 6582.34,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[3]",
+   "value": -1442.47,
+   "p": 0.54
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[4]",
+   "value": 61.01,
+   "p": 0.01
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[5]",
+   "value": 354.91,
+   "p": 0.75
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[6]",
+   "value": 2910.4,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 520.58,
+   "p": 0.83
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 6951.93,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-05",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-04-04",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-04-08",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-04-22",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "previous_reading",
+   "value": 8919,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_reading",
+   "value": 8070,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 161,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 2960.62,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 579.62,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 3530.24,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -0.63,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 3530,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 3816,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 910,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": 1154,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[2]",
+   "value": 673.51,
+   "p": 0.01
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[3]",
+   "value": 53.91,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[4]",
+   "value": 135.27,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[5]",
+   "value": 65.93,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 20.41,
+   "p": 0.02
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 530.21,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[2]",
+   "value": 21,
+   "p": 0.98
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 3,
+   "p": 0.24
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-04",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-04-03",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-04-07",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-04-21",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "previous_reading",
+   "value": 8819,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_reading",
+   "value": 8970,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 151,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 2860.62,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 569.62,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 3430.24,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "arrears",
+   "value": -0.53,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 3430,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 3716,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 900,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": 1054,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[2]",
+   "value": 663.51,
+   "p": 0.65
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[3]",
+   "value": 52.91,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[4]",
+   "value": 125.27,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[5]",
+   "value": 64.93,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 29.41,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 520.21,
+   "p": 0.95
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[2]",
+   "value": 20,
+   "p": 0.09
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 10,
+   "p": 0.06
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-06",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-06-25",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-06-29",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-07-13",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 901,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 38098.01,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 7472.24,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 45570.25,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "arrears",
+   "value": -91877.02,
+   "p": 0.99
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 0,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 0,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 3375,
+   "p": 0.09
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": 26257.99,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[2]",
+   "value": 6582.43,
+   "p": 0.85
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[3]",
+   "value": -1442.74,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[4]",
+   "value": 61.1,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[5]",
+   "value": 354.19,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[6]",
+   "value": 2910.04,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 520.85,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 6951.39,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 3,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-04",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-04-03",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-04-07",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-04-21",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "previous_reading",
+   "value": 8819,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_reading",
+   "value": 8970,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 151,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 2860.62,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 569.62,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 3430.24,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "arrears",
+   "value": -0.53,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 3430,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 3716,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 900,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": 1054,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[2]",
+   "value": 663.51,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[3]",
+   "value": 52.91,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[4]",
+   "value": 125.27,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[5]",
+   "value": 64.93,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 29.41,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 520.21,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[2]",
+   "value": 20,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 1,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-08",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-08-17",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-08-20",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-08-30",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 17376.77,
+   "p": 0.34
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 3358.32,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 20762,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -75469,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": -54707,
+   "p": 0.01
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 17376.77,
+   "p": 0.34
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 10,
+   "p": 0.94
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-06",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-06-25",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-06-29",
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-07-13",
+   "p": 0.99
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 901,
+   "p": 0.99
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 38098.01,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 7472.24,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 45570.25,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "arrears",
+   "value": -91877.02,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 0,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 0,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 3375,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": 26257.99,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[2]",
+   "value": 6582.43,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[3]",
+   "value": -1442.74,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[4]",
+   "value": 61.1,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[5]",
+   "value": 354.19,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[6]",
+   "value": 2910.04,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 520.85,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 6951.39,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 11,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-08",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-07-18",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-07-21",
+   "p": 0.11
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-07-29",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 18367.77,
+   "p": 0.04
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 3458.23,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 21726,
+   "p": 0.05
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -76496,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": -55770,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 18367.77,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 10,
+   "p": 0.95
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-07",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-07-17",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-07-20",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-07-30",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 17367.77,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 3358.23,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 20726,
+   "p": 0.18
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "arrears",
+   "value": -75496,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": -54770,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 17367.77,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 11,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-07",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-06-26",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-06-28",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-07-14",
+   "p": 0.01
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 911,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 39098.01,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 7572.24,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 46570.25,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -92877.02,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 3475,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": 27257.99,
+   "p": 0.02
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[2]",
+   "value": 6682.43,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[3]",
+   "value": -1542.74,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[4]",
+   "value": 62.1,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[5]",
+   "value": 364.19,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[6]",
+   "value": 2010.04,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 530.85,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0004",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 6051.39,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-05",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-05-03",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-05-07",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-05-21",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "previous_reading",
+   "value": 8891,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_reading",
+   "value": 8907,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 115,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 2860.26,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 569.26,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 3430.42,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -0.35,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 3403,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 3761,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 90,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": 1045,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[2]",
+   "value": 663.15,
+   "p": 0.1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[3]",
+   "value": 52.19,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[4]",
+   "value": 125.72,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[5]",
+   "value": 64.39,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 29.14,
+   "p": 0.18
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 520.12,
+   "p": 0.11
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[2]",
+   "value": 2,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 1,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-08",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-08-17",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-08-20",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-08-30",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 17376.77,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 3358.32,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 20762,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -75469,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": -54707,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 17376.77,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 10,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-07",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-07-17",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-07-20",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-07-30",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 17367.77,
+   "p": 0.87
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 3358.23,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 20726,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "arrears",
+   "value": -75496,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": -54770,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 17367.77,
+   "p": 0.99
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 11,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-08",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-07-18",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-07-21",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-07-29",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 18367.77,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 3458.23,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 21726,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -76496,
+   "p": 0.99
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": -55770,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0005",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 18367.77,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 4,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-05",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-04-04",
+   "p": 0.13
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-04-08",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-04-22",
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "previous_reading",
+   "value": 8919,
+   "p": 1
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_reading",
+   "value": 8070,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 161,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 2960.62,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 579.62,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 3530.24,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -0.63,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 3530,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 3816,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 910,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": 1154,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[2]",
+   "value": 673.51,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[3]",
+   "value": 53.91,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[4]",
+   "value": 135.27,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[5]",
+   "value": 65.93,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 20.41,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 530.21,
+   "p": 0
+  },
+  {
+   "bill": "KESC_0008",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[2]",
+   "value": 21,
+   "p": 0.04
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 1,
+   "p": 0.77
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-08",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-08-26",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-08-29",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-09-09",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "previous_reading",
+   "value": 22238,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_reading",
+   "value": 22303,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 65,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 3777.49,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 1723.51,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 5501,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "arrears",
+   "value": 39411,
+   "p": 0.99
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 44912,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 45263,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 3777.49,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 2,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-09",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-08-27",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-08-28",
+   "p": 0.01
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-09-10",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "previous_reading",
+   "value": 23238,
+   "p": 0.48
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_reading",
+   "value": 23303,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 66,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 3877.49,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 1823.51,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 5601,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "arrears",
+   "value": 30411,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 45912,
+   "p": 0.01
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 46263,
+   "p": 0.8
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 3877.49,
+   "p": 0.01
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "sanctioned_load_kw",
+   "value": 1,
+   "p": 0.19
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2026-08",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2026-08-26",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2026-08-29",
+   "p": 0.01
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-09-09",
+   "p": 0.12
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "previous_reading",
+   "value": 22238,
+   "p": 0.96
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_reading",
+   "value": 22303,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 65,
+   "p": 0.99
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 3777.49,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 1723.51,
+   "p": 0.72
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 5501,
+   "p": 0.88
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "arrears",
+   "value": 39411,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 44912,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 45263,
+   "p": 0.95
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 3777.49,
+   "p": 0.99
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 2,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-09",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-09-26",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-09-29",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-10-09",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "previous_reading",
+   "value": 22283,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_reading",
+   "value": 22330,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 56,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 3777.94,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 1723.15,
+   "p": 0.84
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 5510,
+   "p": 0.01
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "arrears",
+   "value": 39141,
+   "p": 0.01
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 44921,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 45236,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 3777.94,
+   "p": 0.74
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2025-06",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2025-06-28",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2025-06-29",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2025-07-12",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 972.72,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 201,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 1251,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 1178,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 1278,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 100,
+   "p": 0.98
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": -22.87,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 53,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 108,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[2]",
+   "value": -6,
+   "p": 0.03
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2025-05",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2025-05-28",
+   "p": 0.14
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2025-05-29",
+   "p": 0.96
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2025-06-12",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 977.22,
+   "p": 0.98
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 210,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 1215,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 1187,
+   "p": 0.99
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 1287,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 1000,
+   "p": 0.99
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": -22.78,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 35,
+   "p": 0.99
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 180,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[2]",
+   "value": -5,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "sanctioned_load_kw",
+   "value": 2,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2026-09",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2026-08-27",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2026-08-28",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-09-10",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "previous_reading",
+   "value": 23238,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_reading",
+   "value": 23303,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 66,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 3877.49,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 1823.51,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 5601,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "arrears",
+   "value": 30411,
+   "p": 0.06
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 45912,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 46263,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 3877.49,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2025-06",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2025-05-27",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2025-05-28",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2025-06-13",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 987.22,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 220,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 1315,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 1287,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 1387,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 1100,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": -23.78,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 36,
+   "p": 0.02
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 190,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[2]",
+   "value": -6,
+   "p": 0.03
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "bill_month",
+   "value": "2025-05",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "reading_date",
+   "value": "2025-05-28",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "issue_date",
+   "value": "2025-05-29",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2025-06-12",
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 977.22,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 210,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 1215,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 1187,
+   "p": 0.05
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 1287,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 1000,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": -22.78,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 35,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 180,
+   "p": 1
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[2]",
+   "value": -5,
+   "p": 0.75
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2025-06",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2025-06-28",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2025-06-29",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2025-07-12",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 972.72,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 201,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 1251,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 1178,
+   "p": 0.01
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 1278,
+   "p": 0.03
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 100,
+   "p": 0.53
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": -22.87,
+   "p": 0.9
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 53,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 108,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[2]",
+   "value": -6,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "sanctioned_load_kw",
+   "value": 2,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "bill_month",
+   "value": "2026-09",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "reading_date",
+   "value": "2026-09-26",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "issue_date",
+   "value": "2026-09-29",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-10-09",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "previous_reading",
+   "value": 22283,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_reading",
+   "value": 22330,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 56,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 3777.94,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 1723.15,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 5510,
+   "p": 0.21
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "arrears",
+   "value": 39141,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 44921,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 45236,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_0006",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 3777.94,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 917,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 50550.67,
+   "p": 0.97
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 14506.33,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 37882.71,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": 6327.86,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[2]",
+   "value": 2961.91,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[3]",
+   "value": 3011.52,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[4]",
+   "value": 366.67,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 613.41,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 35,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[2]",
+   "value": 8071,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[3]",
+   "value": 3968,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[4]",
+   "value": 1156,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[5]",
+   "value": 568,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "taxes[6]",
+   "value": 94.92,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 927,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 51550.67,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 15506.33,
+   "p": 0.06
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 38882.71,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": 6427.86,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[2]",
+   "value": 2061.91,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[3]",
+   "value": 3111.52,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[4]",
+   "value": 376.67,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 623.41,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 36,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[2]",
+   "value": 8171,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[3]",
+   "value": 3068,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[4]",
+   "value": 1256,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[5]",
+   "value": 578,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[6]",
+   "value": 95.92,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "units_consumed",
+   "value": 917,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 50550.67,
+   "p": 0.95
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 14506.33,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 37882.71,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[1]",
+   "value": 6327.86,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[2]",
+   "value": 2961.91,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[3]",
+   "value": 3011.52,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[4]",
+   "value": 366.67,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[0]",
+   "value": 613.41,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[1]",
+   "value": 35,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[2]",
+   "value": 8071,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[3]",
+   "value": 3968,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[4]",
+   "value": 1156,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[5]",
+   "value": 568,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "taxes[6]",
+   "value": 94.92,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 971,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 50550.76,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 14503.63,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 37882.17,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": 6327.68,
+   "p": 0.74
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[2]",
+   "value": 2961.19,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[3]",
+   "value": 3011.25,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[4]",
+   "value": 366.76,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 613.14,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 53,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[2]",
+   "value": 8017,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[3]",
+   "value": 3986,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[4]",
+   "value": 1165,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[5]",
+   "value": 586,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "taxes[6]",
+   "value": 94.29,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "bill_month",
+   "value": "2025-06",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "reading_date",
+   "value": "2025-05-27",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "issue_date",
+   "value": "2025-05-28",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2025-06-13",
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 987.22,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 220,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 1315,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 1287,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 1387,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 1100,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": -23.78,
+   "p": 0.03
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 36,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 190,
+   "p": 0
+  },
+  {
+   "bill": "IESCO_netmeter_sample_2025-05",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "taxes[2]",
+   "value": -6,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "units_consumed",
+   "value": 927,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 51550.67,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 15506.33,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 38882.71,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[1]",
+   "value": 6427.86,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[2]",
+   "value": 2061.91,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[3]",
+   "value": 3111.52,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[4]",
+   "value": 376.67,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[0]",
+   "value": 623.41,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[1]",
+   "value": 36,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[2]",
+   "value": 8171,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[3]",
+   "value": 3068,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[4]",
+   "value": 1256,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[5]",
+   "value": 578,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "taxes[6]",
+   "value": 95.92,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "units_consumed",
+   "value": 971,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 50550.76,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 14503.63,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 37882.17,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[1]",
+   "value": 6327.68,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[2]",
+   "value": 2961.19,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[3]",
+   "value": 3011.25,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[4]",
+   "value": 366.76,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[0]",
+   "value": 613.14,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[1]",
+   "value": 53,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[2]",
+   "value": 8017,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[3]",
+   "value": 3986,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[4]",
+   "value": 1165,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[5]",
+   "value": 586,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2024-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "taxes[6]",
+   "value": 94.29,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-07-30",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 29414.37,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 8317.63,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 37732,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "arrears",
+   "value": -28357,
+   "p": 0.95
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 9375,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 10288,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 29414.37,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-07-29",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 20414.37,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 8417.63,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 38732,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -29357,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 9475,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 11288,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 20414.37,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-08-30",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 29414.73,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 8317.36,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 37723,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -28375,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 9357,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 10828,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "clean",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 29414.73,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "due_date",
+   "value": "2026-07-30",
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_charges",
+   "value": 29414.37,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "total_taxes",
+   "value": 8317.63,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "current_bill",
+   "value": 37732,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "arrears",
+   "value": -28357,
+   "p": 0.02
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_within_due_date",
+   "value": 9375,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "payable_after_due_date",
+   "value": 10288,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "true",
+   "field": "charges[0]",
+   "value": 29414.37,
+   "p": 1
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "due_date",
+   "value": "2026-07-29",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_charges",
+   "value": 20414.37,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "total_taxes",
+   "value": 8417.63,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "current_bill",
+   "value": 38732,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "arrears",
+   "value": -29357,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_within_due_date",
+   "value": 9475,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "payable_after_due_date",
+   "value": 11288,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "digit",
+   "field": "charges[0]",
+   "value": 20414.37,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "due_date",
+   "value": "2026-08-30",
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_charges",
+   "value": 29414.73,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "total_taxes",
+   "value": 8317.36,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "current_bill",
+   "value": 37723,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "arrears",
+   "value": -28375,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_within_due_date",
+   "value": 9357,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "payable_after_due_date",
+   "value": 10828,
+   "p": 0
+  },
+  {
+   "bill": "LESCO_netmeter_sample_2026-07",
+   "condition": "mild",
+   "kind": "swap",
+   "field": "charges[0]",
+   "value": 29414.73,
+   "p": 1
+  }
+ ]
+}

@@ -19,7 +19,7 @@ import { getModel } from "../lib/config";
 import { extractBill, providerFromFileName, type Extraction, type ExtractOptions, type ImageDetail } from "../lib/extract";
 import { actualExtra, compareValue, pct, scoreBill, summarise, type BillScore, type Golden } from "../lib/eval";
 import { verifyBill, type VerifiedExtraction } from "../lib/verify";
-import sharp from "sharp";
+import { DEGRADE, degradeImage } from "../lib/image";
 
 const APP_ROOT = path.resolve(import.meta.dirname, "..");
 const REPO_ROOT = path.resolve(APP_ROOT, "..");
@@ -66,30 +66,6 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
   return out;
 }
 
-/**
- * Deterministic "bad phone photo" copies, so the effect of verification is measurable
- * on bills that a single read already gets right at full quality.
- *   mild:  65% resolution, light blur, 1° tilt, JPEG q55
- *   harsh: 45% resolution, blur, 1.5° tilt, JPEG q35 (mostly unreadable)
- */
-const DEGRADE = {
-  mild: { scale: 0.65, blur: 0.5, tilt: 1, quality: 55 },
-  harsh: { scale: 0.45, blur: 0.8, tilt: 1.5, quality: 35 },
-} as const;
-
-async function degrade(img: Buffer, level: keyof typeof DEGRADE): Promise<Buffer> {
-  const d = DEGRADE[level];
-  const meta = await sharp(img).metadata();
-  return sharp(img)
-    .rotate()
-    .flatten({ background: "#ffffff" })
-    .resize(Math.round(meta.width! * d.scale))
-    .blur(d.blur)
-    .rotate(d.tilt, { background: "#ffffff" })
-    .jpeg({ quality: d.quality })
-    .toBuffer();
-}
-
 type Result = { score: BillScore; firstScore?: BillScore; meta: Extraction["meta"]; verified?: VerifiedExtraction };
 
 async function main() {
@@ -118,7 +94,7 @@ async function main() {
     } else {
       try {
         let image: Buffer = readFileSync(path.join(REPO_ROOT, g.image));
-        if (args.degrade) image = await degrade(image, args.degrade as keyof typeof DEGRADE);
+        if (args.degrade) image = await degradeImage(image, args.degrade as keyof typeof DEGRADE);
         const opts = { detail, reasoningEffort: effort, providerHint: providerFromFileName(g.image) };
         saved = args.verify
           ? await verifyBill(image, { ...opts, extractModel: model, rereadImage: args["reread-image"] as "original" | "enhanced" | undefined })

@@ -188,3 +188,27 @@ export async function zoomTiles(
   }
   return tiles;
 }
+
+/**
+ * Deterministic "bad phone photo" copies, so the effect of verification is measurable
+ * on bills that a single read already gets right at full quality.
+ *   mild:  65% resolution, light blur, 1° tilt, JPEG q55
+ *   harsh: 45% resolution, blur, 1.5° tilt, JPEG q35 (mostly unreadable)
+ */
+export const DEGRADE = {
+  mild: { scale: 0.65, blur: 0.5, tilt: 1, quality: 55 },
+  harsh: { scale: 0.45, blur: 0.8, tilt: 1.5, quality: 35 },
+} as const;
+
+export async function degradeImage(img: Buffer, level: keyof typeof DEGRADE): Promise<Buffer> {
+  const d = DEGRADE[level];
+  const meta = await sharp(img).metadata();
+  return sharp(img)
+    .rotate()
+    .flatten({ background: "#ffffff" })
+    .resize(Math.round(meta.width! * d.scale))
+    .blur(d.blur)
+    .rotate(d.tilt, { background: "#ffffff" })
+    .jpeg({ quality: d.quality })
+    .toBuffer();
+}

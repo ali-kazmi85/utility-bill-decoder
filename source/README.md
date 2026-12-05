@@ -69,6 +69,8 @@ npm run eval -- --verify  # same, through the full verified pipeline
 | Verification | `gpt-6.2-astra` (`VERIFY_MODEL`) | Independent second read of an enhanced copy of the image, compared field by field with the first |
 | Phrasing and chat | `gpt-5.4-mini` (`ANSWER_MODEL`) | Phrasing Level 2 answers from facts computed in code (`prompts/answer.md`); free-form questions in the app with code-backed tools (`prompts/chat.md`) |
 
+**Experiment only, not used by the solution:** `gpt-6-luna` through the OpenAI Decisions API was measured as a cheap check that could skip the second read, and rejected ([record 011](docs/decisions/011-decisions-api-gate.md); `npm run decisions-probe`).
+
 **Other services:** Vercel (hosting of the public app). No OCR service, no invoice or receipt extraction service, no other AI provider. Image preprocessing (rotation, contrast, crops) is local code with `sharp`.
 
 **AI coding tools:** Claude Code (Anthropic), model Claude Opus 5.5 (`claude-opus-5-5`), with one web-fetch subagent on Claude Haiku 5.5 during planning. Used for planning, research, all code, tests, prompts, docs and deployment. No other coding assistants.
