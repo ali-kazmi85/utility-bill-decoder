@@ -1,0 +1,219 @@
+/* 10Pearls Indigo V2 for web. Tokens and signatures from docs/brand.md (record 007). */
+
+:root {
+  /* Colour tokens (brand.md §1) */
+  --violet: #6366f1;
+  --violet-350: #818cf8;
+  --violet-300: #9193f4;
+  --violet-200: #b3b5f8;
+  --violet-50: #ededfd;
+  --highlight: #d8d9fb;
+  --wavedot: #c9c6ff;
+  --card-border: #c7c8e6;
+  --divider: #d8d9e4;
+  --navy: #070b1a;
+  --midnight: #13163a;
+  --ink: #171616;
+  --white: #ffffff;
+  --canvas: #f3f5f7;
+  --g200: #e6e9ed;
+  --g400: #9aa0a8;
+  --g500: #6b7280;
+  --g600: #3f4248;
+
+  /* Status (app-only; states, never decoration) */
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --warning: #b54708;
+  --warning-bg: #fffaeb;
+
+  /* Type (brand.md §2). Avenir is never served; Nunito Sans is self-hosted via next/font. */
+  --font-sans: "Avenir Next LT Pro", "Avenir Next", var(--font-nunito), system-ui, sans-serif;
+
+  --radius-panel: 12px;
+  --radius-button: 10px;
+  --content-max: 1200px;
+  --gap-section: 32px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--g600);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: var(--violet);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* Type scale */
+.hero-heading { font-size: 40px; }
+.section-heading { font-size: 28px; }
+.sub-heading { font-size: 20px; }
+.stat-number { font-size: 32px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead { font-size: 18px; color: var(--g600); }
+.data { font-size: 15px; font-variant-numeric: tabular-nums; }
+.eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--violet);
+  margin-bottom: 8px;
+}
+.caption { font-size: 13px; color: var(--g500); }
+.keyword { color: var(--violet); }
+.keyword-gradient {
+  background: linear-gradient(90deg, #6366f1, #9193f4, #b3b5f8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 640px) {
+  .hero-heading { font-size: 32px; }
+  .section-heading { font-size: 24px; }
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-panel);
+  padding: 24px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-button);
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--violet); color: var(--white); }
+.btn-primary:hover { background: var(--violet-350); }
+.btn-secondary { background: var(--white); color: var(--ink); border-color: var(--card-border); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.chip {
+  display: inline-block;
+  background: var(--violet-50);
+  color: var(--midnight);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Signature 3.1: violet mesh (dark surface) */
+.mesh {
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(95% 95% at 82% 12%, rgba(129, 140, 248, 0.45) 0%, rgba(99, 102, 241, 0) 52%),
+    radial-gradient(90% 90% at 12% 92%, rgba(99, 102, 241, 0.42) 0%, rgba(99, 102, 241, 0) 55%),
+    radial-gradient(62% 62% at 55% 50%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 60%);
+  color: var(--white);
+}
+.mesh h1,
+.mesh h2,
+.mesh h3 { color: var(--white); }
+.mesh .keyword { color: var(--violet-200); }
+.mesh .eyebrow { color: var(--violet-200); }
+
+/* Signature 3.2: corner wave-dots. One per view; parent needs position: relative. */
+.wave-dots-tr,
+.wave-dots-bl { position: relative; isolation: isolate; }
+.wave-dots-tr::before,
+.wave-dots-bl::before {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  max-width: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.5;
+  background-image: radial-gradient(circle at 2.3px 2.3px, var(--dot, var(--wavedot)) 2.1px, transparent 2.2px);
+  background-size: 27px 27px;
+}
+.wave-dots-tr::before {
+  top: 0;
+  right: 0;
+  -webkit-mask-image: radial-gradient(68% 68% at 100% 0%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(68% 68% at 100% 0%, #000 0%, transparent 100%);
+}
+.wave-dots-bl::before {
+  bottom: 0;
+  left: 0;
+  -webkit-mask-image: radial-gradient(68% 68% at 0% 100%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(68% 68% at 0% 100%, #000 0%, transparent 100%);
+}
+.mesh.wave-dots-tr,
+.mesh.wave-dots-bl,
+.mesh .wave-dots-tr,
+.mesh .wave-dots-bl { --dot: #6f74d8; }
+
+/* Header and footer */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.site-title { font-size: 16px; font-weight: 700; color: inherit; text-decoration: none; }
+.site-logo { display: block; width: 120px; height: auto; }
+@media (max-width: 640px) {
+  .site-logo { width: 96px; }
+}
+.site-footer {
+  border-top: 1px solid var(--divider);
+  margin-top: 64px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}

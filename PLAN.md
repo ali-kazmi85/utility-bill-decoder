@@ -13,7 +13,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 | # | Milestone | Target | Status |
 |---|---|---|---|
 | M0 | Groundwork: repo, decisions, CLAUDE.md, plan, branding | Sat 13:30 | ✅ |
-| M1 | Scaffold Next.js project and tooling | Sat 15:00 | ⬜ |
+| M1 | Scaffold Next.js project and tooling | Sat 15:00 | ✅ |
 | M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ⬜ |
 | M3 | Extraction v1 + eval set | Sat 21:00 | ⬜ |
 | M4 | Verification: checks, second read, reconciliation | Sat 23:59 | ⬜ |
@@ -36,16 +36,16 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] `CLAUDE.md`
 - [x] `PLAN.md`
 
-## M1 — Scaffold
+## M1 — Scaffold ✅
 
-- [ ] Next.js + TypeScript app in `source/` (App Router), strict TS, ESLint
-- [ ] Dependencies, pinned via `package-lock.json`: `openai`, `zod`, `sharp`, a CSV library, `vitest`
-- [ ] Folder layout: `lib/` (pipeline), `prompts/` (versioned prompt files), `scripts/` (CLI: generate, eval), `evals/` (golden files, results)
-- [ ] `source/.env.example`: `OPENAI_API_KEY`, `EXTRACT_MODEL`, `VERIFY_MODEL`, `ANSWER_MODEL`
-- [ ] Base theme from `source/docs/brand.md`: CSS variables, font stack with self-hosted Nunito Sans (no Avenir files), mesh and wave-dot utilities, header with the black logo top-right
-- [ ] OpenAI client wrapper: retries with backoff, timeouts, clear errors (missing key, model error)
-- [ ] Fill the Commands section of `CLAUDE.md`
-- [ ] Commit
+- [x] Next.js + TypeScript app in `source/` (App Router), strict TS, ESLint
+- [x] Dependencies, pinned via `package-lock.json`: `openai`, `zod`, `sharp`, a CSV library, `vitest`
+- [x] Folder layout: `lib/` (pipeline), `prompts/` (versioned prompt files), `scripts/` (CLI: generate, eval), `evals/` (golden files, results)
+- [x] `source/.env.example`: `OPENAI_API_KEY`, `EXTRACT_MODEL`, `VERIFY_MODEL`, `ANSWER_MODEL`
+- [x] Base theme from `source/docs/brand.md`: CSS variables, font stack with self-hosted Nunito Sans (no Avenir files), mesh and wave-dot utilities, header with the black logo top-right
+- [x] OpenAI client wrapper: retries with backoff, timeouts, clear errors (missing key, model error)
+- [x] Fill the Commands section of `CLAUDE.md`
+- [x] Commit
 
 ## M2 — Core domain (test-first, record 006)
 
@@ -136,6 +136,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 13:32**: M1 done. Next.js 16.5 + React 19.3 in `source/`; exact pins: openai 7.71, zod 4.6, sharp 0.35, csv-parse/csv-stringify, vitest 5.1, tsx. OpenAI wrapper (`lib/openai.ts`: SDK retries ×4, 120 s timeout, `ModelError` kinds) with 12 passing tests. Brand theme in `app/globals.css`. Typecheck, lint, build clean.
 - **Sat 13:35**: Branding decided (record 007, `source/docs/brand.md`). Logos copied to `source/public/brand/`. Theme tasks added to M1 and M7.
 - **Sat 13:25**: Planning session closed. Model-comparison scripts saved to `source/docs/trajectory/model-comparison/`. Next: M1 in a fresh session.
 - **Sat 13:17**: M0 done. Plan written.

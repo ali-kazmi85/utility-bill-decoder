@@ -33,7 +33,15 @@ Check it at the start of a session. When a task is done, tick it, update the mil
 
 ## Commands
 
-_To be added once the project is scaffolded: dev server, unit tests (Vitest), extraction eval, CSV generation._
+Run from `source/` (Node 24+, Next.js 16.5; read `source/AGENTS.md`: check `node_modules/next/dist/docs/` before using Next APIs).
+
+- `npm install`: install pinned dependencies
+- `npm run dev`: dev server at http://localhost:3000
+- `npm test` / `npm run test:watch`: Vitest unit tests (`lib/**/*.test.ts`, `scripts/**/*.test.ts`)
+- `npm run typecheck`: `next typegen` + `tsc --noEmit`
+- `npm run lint`: ESLint
+- `npm run build`: production build
+- Extraction eval and CSV generation: added in M3 and M5
 
 ## Non-negotiable rules (from the participant guide)
 
