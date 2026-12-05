@@ -102,6 +102,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [ ] "Generate CSVs" documented as a command (optionally a button when run locally)
 - [ ] Two-tone `<Icon>` component from the skill's glyph set (concept map in `brand.md` §3.4); Lucide for missing UI glyphs
 - [ ] Brand check on every view (`brand.md` §7)
+  - 375 px is unverified: in M1 a Chrome window resize stopped at ~556 px (minimum window width). Test 375 px with an emulated viewport instead (DevTools device mode, or a 375 px iframe).
 - [ ] Smoke test: upload → details → question → answer
 - [ ] Commit
 
