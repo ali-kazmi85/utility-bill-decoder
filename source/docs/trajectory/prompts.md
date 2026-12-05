@@ -108,3 +108,7 @@ Every prompt typed to Claude Code, in order, per session (redacted as in the ses
 - start M9
 - how would our trajectory look to the judges?
 - yes, add both sections and use PKT
+- how would you score this submission apart from the demo?
+- push it
+- look into the two null fields
+- (answer to Claude's question) Your questions have been answered: "KESC_0005 is a K-Electric time-of-use bill (not net-metered) that prints two meter rows: Energy Off Peak (36 → 274, 238 units) and Energy Peak (8 → 56, 48 units). Both model reads agree. Today previous_reading/current_reading are null by our rule (record 008). The guide only allows null when a value is not printed, blank, covered by a grey box or unreadable, and none of those applies. Which should Level 1 output for time-of-use bills with no net metering?"="First row: off-peak (Recommended)". You can now continue with these answers in mind.

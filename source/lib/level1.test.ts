@@ -63,19 +63,47 @@ describe("projectLevel1", () => {
     expect(out.taxes[0]).toEqual({ type: "electricity_duty", amount: 29.41 });
   });
 
-  it("nulls the readings on multi-register bills but keeps printed units", () => {
+  const touRows: RawExtraction["registers"] = [
+    { direction: "import", band: "peak", label: "Energy - Peak", previous: "8", present: "56", units: "48", inferred: false },
+    { direction: "import", band: "off_peak", label: "Energy - Off Peak", previous: "36", present: "274", units: "238", inferred: false },
+  ];
+
+  it("copies the off-peak row on a time-of-use bill (import registers only, record 008)", () => {
+    const out = projectLevel1(bill({ registers: touRows, previous_reading: "8", current_reading: "56", units_consumed: "286" }));
+    expect(out.previous_reading).toBe(36);
+    expect(out.current_reading).toBe(274);
+    expect(out.units_consumed).toBe(286);
+  });
+
+  it("nulls the readings on a net-metered time-of-use bill but keeps printed units", () => {
     const out = projectLevel1(
       bill({
-        registers: [
-          { direction: "import", band: "off_peak", label: "Energy Off Peak", previous: "1", present: "761", units: "760.44", inferred: false },
-          { direction: "import", band: "peak", label: "Energy Peak", previous: "1", present: "141", units: "140.50", inferred: false },
-        ],
+        registers: touRows,
+        net_metering_evidence: [{ kind: "net_metering_text", text: "NET METERING CONNECTION" }],
         units_consumed: "901",
       }),
     );
     expect(out.previous_reading).toBeNull();
     expect(out.current_reading).toBeNull();
     expect(out.units_consumed).toBe(901);
+  });
+
+  it("nulls the readings when any register is export or net", () => {
+    const out = projectLevel1(
+      bill({
+        registers: [
+          touRows[1],
+          { direction: "export", band: "off_peak", label: "EXP (O)", previous: "100", present: "300", units: "200", inferred: false },
+        ],
+      }),
+    );
+    expect(out.previous_reading).toBeNull();
+    expect(out.current_reading).toBeNull();
+  });
+
+  it("nulls the readings when several registers have no off-peak row", () => {
+    const out = projectLevel1(bill({ registers: [{ ...touRows[0] }, { ...touRows[0], label: "Energy - Peak 2" }] }));
+    expect(out.previous_reading).toBeNull();
   });
 
   it("nulls the readings when the meter was changed", () => {

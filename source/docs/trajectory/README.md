@@ -51,7 +51,7 @@ Moments worth reading, in order. Each link jumps to that point in the session.
 | 7 | [M6 Level 2 answers](sessions/07-m6-level-2-answers.md) | Sat 2026-12-05 14:40 PKT | 3 |
 | 8 | [M7 Web app and UI review](sessions/08-m7-web-app-and-ui-review.md) | Sat 2026-12-05 15:41 PKT | 3 |
 | 9 | [M8 Deployment](sessions/09-m8-deployment.md) | Sat 2026-12-05 16:17 PKT | 2 |
-| 10 | [M9 Submission](sessions/10-m9-submission.md) | Sat 2026-12-05 17:58 PKT | 3 |
+| 10 | [M9 Submission](sessions/10-m9-submission.md) | Sat 2026-12-05 17:58 PKT | 7 |
 
 ## How the export was made
 

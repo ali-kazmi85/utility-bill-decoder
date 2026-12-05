@@ -34,7 +34,8 @@ The three external samples were found online, are stored locally only (not commi
 
 **Level 1 output**
 
-- `previous_reading` / `current_reading` are **`null`** when the bill has more than one register **or** shows a meter change (MCO date, "REPLACED" status).
+- `previous_reading` / `current_reading` are **`null`** when the bill is net-metered, has an export or net register, **or** shows a meter change (MCO date, "REPLACED" status).
+  - **Amended 2026-12-05 (M9):** a time-of-use bill that is not net-metered (several registers, all import, no meter change) gets the **off-peak row** as printed. See [008](008-level1-layout-mapping.md).
 - `units_consumed` is the **printed** units figure: LESCO/IESCO "UNITS CONSUMED", KE "Current Month … units". It is **`null` if blank** and is never calculated from readings or registers.
 
 **Internal fields (not in `level1.csv`)**

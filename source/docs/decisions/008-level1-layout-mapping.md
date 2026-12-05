@@ -33,7 +33,8 @@ The AMI layout prints no itemised charge lines. Its left column has Total Electr
 - **KE:** charges are the lines down to the "Electricity Charges" subtotal (Amount column only); taxes are the lines down to "Taxes and Duties"; `arrears` = Previous Dues. Lines after the current bill (Net Metering Benefit, Opening Balance, Outstanding Balance) are not charges.
 - **KE net-metered bills with no "Amount Payable within Due Date" line:** use the Amount Due box (`Rs. 0`).
 - **Older LESCO/IESCO layout:** charges from the LESCO/IESCO CHARGES section, taxes from GOVT. CHARGES down to its TOTAL ("… ON FPA" lines classified like their base tax); lines below that TOTAL are not taxes.
-- **Time-of-use readings** (two "Energy" rows): readings `null`, following the "more than one register" rule in [005](005-net-metered-and-meter-change-bills.md).
+- **Time-of-use readings** (two "Energy" rows, not net-metered, no meter change): `previous_reading`/`current_reading` = the **off-peak row** as printed (`lib/level1.ts`). Net-metered bills, export/net registers and meter changes keep `null` ([005](005-net-metered-and-meter-change-bills.md)).
+  - *Changed 2026-12-05 (M9), user's decision.* This was `null` under the "more than one register" rule. But the guide allows `null` only for values that are not printed, blank, under a grey box or unreadable, and a time-of-use bill prints both rows clearly. An answer key filled from the image would most likely copy the first, main register (off-peak), so `null` would probably be scored as missing. Copying the peak row or adding the rows together was rejected (adding them is a calculation). Affects one test bill (KESC_0005); both reads agreed on both rows. KESC_0004 (net-metered time-of-use) stays `null`.
 - **Handwriting** on photographed bills is ignored; only printed values are copied.
 
 All of this is written into `prompts/extract.md`, and the golden files follow it.

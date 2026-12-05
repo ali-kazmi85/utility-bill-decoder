@@ -391,6 +391,9 @@ export function BillDetails({ view, quick }: { view: BillView; quick?: React.Rea
         {(l1.previous_reading == null || l1.current_reading == null) && (bill.registers.length > 1 || bill.meter_change.detected) && (
           <p className="caption">This bill prints several meter registers or a meter change, so a single previous and current reading isn&apos;t shown.</p>
         )}
+        {l1.previous_reading != null && bill.registers.length > 1 && (
+          <p className="caption">This is a time-of-use bill: the readings shown are the off-peak register. All registers are listed in the meter registers table.</p>
+        )}
       </details>
     </div>
   );
