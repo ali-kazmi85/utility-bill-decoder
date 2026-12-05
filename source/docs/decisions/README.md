@@ -10,5 +10,6 @@ Each record covers the context, the options considered, the decision, the eviden
 | [003](003-model-selection.md) | Models: `gpt-6.2-sol` extraction, `gpt-6.2-astra` verification, `gpt-5.4-mini` phrasing | Accepted |
 | [004](004-verification.md) | Verification: arithmetic checks, second read on an enhanced image, targeted re-reads, null fallback | Accepted |
 | [005](005-net-metered-and-meter-change-bills.md) | Net-metered bills and meter changes: readings, units, registers and history | Accepted |
+| [006](006-testing-strategy.md) | Testing: test-first for deterministic code, eval set for extraction, guards on phrasing | Accepted |
 
 Status values: **Accepted**, **Open**, **Superseded by NNN**.

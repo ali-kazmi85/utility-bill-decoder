@@ -16,10 +16,15 @@ AI app that reads Pakistani electricity bills (K-Electric, LESCO, IESCO), extrac
 - Pipeline: vision extraction (strict structured outputs) → arithmetic checks + second read → **all numbers computed in code** → small model phrases the answer from computed facts only. ([001](source/docs/decisions/001-architecture.md), [004](source/docs/decisions/004-verification.md))
 - OpenAI only. Model names come from env vars: extraction `gpt-6.2-sol`, verification `gpt-6.2-astra`, phrasing `gpt-5.4-mini`. ([003](source/docs/decisions/003-model-selection.md))
 - Net-metered and meter-change bills follow [005](source/docs/decisions/005-net-metered-and-meter-change-bills.md).
+- Testing ([006](source/docs/decisions/006-testing-strategy.md)):
+  - Write tests **first** (Vitest) for deterministic code: calculators, normalisation, checks, Level 1 projection, CSV I/O.
+  - Measure extraction against golden files for the training bills and research samples.
+  - **Never** hand-label the 10 scored test bills.
+  - Unit tests use recorded API responses, never the live API.
 
 ## Commands
 
-_To be added once the project is scaffolded._
+_To be added once the project is scaffolded: dev server, unit tests (Vitest), extraction eval, CSV generation._
 
 ## Non-negotiable rules (from the participant guide)
 
