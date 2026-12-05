@@ -21,7 +21,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 | M6 | **Level 2**: calculators, phrasing, guards, `level2.csv` | Sun 12:00 | ✅ |
 | M7 | Web app | Sun 17:00 | ✅ |
 | M8 | Public GitHub repo + Vercel deployment | Sun 19:00 | ✅ |
-| M9 | Submission package: README, trajectory, demo, final checks | Sun 22:00 | ⬜ |
+| M9 | Submission package: README, trajectory, demo, final checks | Sun 22:00 | 🟡 |
 | — | Buffer | Sun 22:00–23:59 | |
 
 If time runs short, the cut order is: stretch goals → Vercel deployment (M8 hosting) → second read limited to failing/high-value fields (M4) → UI polish. Never cut: M5, M6, README, `.env.example`.
@@ -117,14 +117,14 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 ## M9 — Submission
 
-- [ ] `source/README.md`: runtime (Node 24), exact commands (install, dev, generate, test, eval), AI usage (models, APIs, coding tools; "none" where unused), design decisions and limitations (link records)
-- [ ] Trajectory: export Claude Code session transcripts to `source/docs/trajectory/`; prompts are in `source/prompts/`
+- [x] `source/README.md`: runtime (Node 24), exact commands (install, dev, generate, test, eval), AI usage (models, APIs, coding tools; "none" where unused), design decisions and limitations (link records)
+- [x] Trajectory: export Claude Code session transcripts to `source/docs/trajectory/`; prompts are in `source/prompts/`
   - Transcripts live in `~/.claude/projects/-Users-alikazmi-code-app-challenge-01/*.jsonl`. The planning session (M0) is `9ae3ed56-90c0-4cb1-8453-67b5a98a56c2.jsonl`; include every session since.
   - Strip personal data before committing: the research-sample discussion and any unredacted bill content.
   - Planning-phase API scripts are already in `source/docs/trajectory/model-comparison/`.
-- [ ] Submission layout check: `output/`, `source/`, `demo/`
-- [ ] Fresh clone → follow the README exactly → app starts, `generate` reproduces both CSVs
-- [ ] Final checklist from the guide (section 9.1)
+- [x] Submission layout check: `output/`, `source/`, `demo/` (`demo/` added with the video)
+- [x] Fresh clone → follow the README exactly → app starts, `generate` reproduces both CSVs
+- [x] Final checklist from the guide (section 9.1), except the demo and submission (🧑)
 - [ ] 🧑 Record the demo (≤ 3 min): start app, upload, details, questions, generate CSVs
 - [ ] 🧑 Submit on the portal before 23:59 PKT
 
@@ -139,6 +139,8 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 18:30**: Fresh clone check: `npm ci`, 303 tests, build, `npm start` (page 200) all fine; full live `generate` from the clone gave both CSVs valid, Level 1 identical to `output/level1.csv` (0 field diffs), Level 2 with the same computed facts but different wording (6/120 answers identical word for word; the phrasing model is not deterministic). Committed `output/` kept. Guide §9.1 checked; left: demo video and portal submission (🧑), push to GitHub.
+- **Sat 18:05**: M9 started. Full README (runtime, setup, app and generate commands, AI usage, decisions, limitations). Trajectory: `npm run trajectory` (`scripts/export-trajectory.ts`) writes 10 redacted session files, `prompts.md` and an index to `source/docs/trajectory/`; redaction list for the unredacted research sample kept in git-ignored `context/`; the API-key-check session is excluded. 303 tests, typecheck, lint, CSV validation clean.
 - **Sat 16:50**: M8 done. Public repo pushed; deployed with `vercel deploy --prod` from `source/` to https://utility-bill-decoder-seven.vercel.app (no env vars). On the public URL: status says a key is needed, missing key refused, KESC_0008 verified in 22 s with a visitor key, Q1 answered. Redeploy with `vercel deploy --prod` from `source/` (no Git integration: the app's root is `source/`). Next: M9.
 - **Sat 16:35**: M8 started. Full-history audit clean. Bring-your-own-key chosen over rate limiting (record 010 §9): `/api/status`, key panel, `x-openai-key` header, `withApiKey` (AsyncLocalStorage) so the pipeline is unchanged; server key wins when set. Tested with `next start` and no server key (errors, real LESCO_0006 extraction, both question paths, no key in logs). 303 tests pass; build clean. Seen, not fixed: a free-form answer called the "Total Electricity Charges" subtotal the "biggest single charge".
 - **Sat 16:20**: UI review pass (record 010 §2, §7): answer-first header ("Pay PKR X by date"), header shrinks after upload, real progress stages instead of the first-read view (both reads finish within a second of each other), "How your bill adds up" bar + written sum (`lib/web/breakdown.ts`, test-first), quick questions under the answer, history hides empty columns and explains KE's 3-month amounts, dates/readings collapsed, full-size bill view, credits worded as credits, CSV note moved to the footer. Checked on KESC_0008 and LESCO_0006, desktop and 375 px. Sample-bill button not added (redistribution of training bills unconfirmed).

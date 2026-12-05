@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
     "eval": "tsx scripts/eval.ts",
-    "generate": "tsx scripts/generate.ts"
+    "generate": "tsx scripts/generate.ts",
+    "trajectory": "tsx scripts/export-trajectory.ts"
   },
   "dependencies": {
     "csv-parse": "7.0.3",
