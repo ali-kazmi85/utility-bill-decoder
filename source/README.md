@@ -4,6 +4,8 @@ Reads Pakistani electricity bills (K-Electric, LESCO, IESCO), extracts the detai
 
 **Live app:** https://utility-bill-decoder-seven.vercel.app
 
+**Demo video:** [`demo/demo.mp4`](../demo/demo.mp4) (2½ min): starting the app, uploading a bill, the extracted details, questions, and generating both CSVs. It was recorded with a script: the browser parts are the real app making live model calls, and the terminal parts replay real captured command output.
+
 The public deployment has no OpenAI key of its own: the page asks for your OpenAI API key, keeps it in the browser tab only and sends it with your requests ([record 010 §9](docs/decisions/010-web-app.md)). Running locally with `OPENAI_API_KEY` in `source/.env` skips that step.
 
 ## Requirements

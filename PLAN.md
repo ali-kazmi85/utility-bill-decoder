@@ -125,7 +125,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] Submission layout check: `output/`, `source/`, `demo/` (`demo/` added with the video)
 - [x] Fresh clone → follow the README exactly → app starts, `generate` reproduces both CSVs
 - [x] Final checklist from the guide (section 9.1), except the demo and submission (🧑)
-- [ ] 🧑 Record the demo (≤ 3 min): start app, upload, details, questions, generate CSVs
+- [x] Record the demo (≤ 3 min): start app, upload, details, questions, generate CSVs. Scripted by Claude (Playwright + ffmpeg), 2:26; 🧑 to watch and approve
 - [ ] 🧑 Submit on the portal before 23:59 PKT
 
 ## Stretch (only after M9 is safe)
@@ -139,6 +139,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 20:10**: Demo recorded to `demo/demo.mp4` (2:26, 1280×800): Playwright drives the real production build on :3001 with live calls (KESC_0008 upload, verified in ~19 s, details, 1 standard + 2 free-form questions); terminal scenes replay real captured output of `npm run build`, `next start` and `npm run generate` (KESC_0005 re-read live after its cache entry was removed: review now clean; CSVs unchanged, 120 answers cached).
 - **Sat 19:55**: Demo recording found a thin free-form answer ("How much of my bill is taxes?" without line amounts, unlike the guide's example). `prompts/chat.md` v2 adds "be specific"; measured on 6 questions about KESC_0008 ×2 (record 010). App only; CSVs unaffected.
 - **Sat 19:30**: Readings check made time-of-use aware: with several registers it now checks that the readings give one row's units and that the rows add up to the printed units (it had flagged KESC_0005's off-peak readings against the 286-unit total). Test-first, 311 tests. CSVs unchanged; the cached KESC_0005 review still shows the old flag until that bill is read again.
 - **Sat 19:10**: Reviewed the two `null` Level 1 fields on test bills. LESCO_0008 `arrears`: cell blank and current bill + FPA = payable, so `null` is right. KESC_0005 readings: a time-of-use bill printing two clear rows; user chose the off-peak row (records 005, 008 amended). `readingPair` in `lib/level1.ts` (test-first, 306 tests) plus an app caption. The cached Level 1 doesn't pick up projection changes, so KESC_0005 was re-read with `--only KESC_0005 --fresh`: Level 1 changed in exactly those 2 fields. `--fresh` also re-phrased all 120 Level 2 answers (same facts, all passed guards first time).
