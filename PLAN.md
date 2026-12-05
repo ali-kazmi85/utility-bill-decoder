@@ -113,6 +113,9 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 - [ ] `source/README.md`: runtime (Node 24), exact commands (install, dev, generate, test, eval), AI usage (models, APIs, coding tools; "none" where unused), design decisions and limitations (link records)
 - [ ] Trajectory: export Claude Code session transcripts to `source/docs/trajectory/`; prompts are in `source/prompts/`
+  - Transcripts live in `~/.claude/projects/-Users-alikazmi-code-app-challenge-01/*.jsonl`. The planning session (M0) is `9ae3ed56-90c0-4cb1-8453-67b5a98a56c2.jsonl`; include every session since.
+  - Strip personal data before committing: the research-sample discussion and any unredacted bill content.
+  - Planning-phase API scripts are already in `source/docs/trajectory/model-comparison/`.
 - [ ] Submission layout check: `output/`, `source/`, `demo/`
 - [ ] Fresh clone → follow the README exactly → app starts, `generate` reproduces both CSVs
 - [ ] Final checklist from the guide (section 9.1)
@@ -130,4 +133,5 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 13:25**: Planning session closed. Model-comparison scripts saved to `source/docs/trajectory/model-comparison/`. Next: M1 in a fresh session.
 - **Sat 13:17**: M0 done. Plan written.
