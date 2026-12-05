@@ -12,7 +12,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 
 | # | Milestone | Target | Status |
 |---|---|---|---|
-| M0 | Groundwork: repo, decisions, CLAUDE.md, plan | Sat 13:30 | ✅ |
+| M0 | Groundwork: repo, decisions, CLAUDE.md, plan, branding | Sat 13:30 | ✅ |
 | M1 | Scaffold Next.js project and tooling | Sat 15:00 | ⬜ |
 | M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ⬜ |
 | M3 | Extraction v1 + eval set | Sat 21:00 | ⬜ |
@@ -42,6 +42,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [ ] Dependencies, pinned via `package-lock.json`: `openai`, `zod`, `sharp`, a CSV library, `vitest`
 - [ ] Folder layout: `lib/` (pipeline), `prompts/` (versioned prompt files), `scripts/` (CLI: generate, eval), `evals/` (golden files, results)
 - [ ] `source/.env.example`: `OPENAI_API_KEY`, `EXTRACT_MODEL`, `VERIFY_MODEL`, `ANSWER_MODEL`
+- [ ] Base theme from `source/docs/brand.md`: CSS variables, font stack with self-hosted Nunito Sans (no Avenir files), mesh and wave-dot utilities, header with the black logo top-right
 - [ ] OpenAI client wrapper: retries with backoff, timeouts, clear errors (missing key, model error)
 - [ ] Fill the Commands section of `CLAUDE.md`
 - [ ] Commit
@@ -99,6 +100,8 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [ ] Ask a question: free-form Q&A with code-backed tools; the 12 standard questions as quick prompts
 - [ ] Errors: unreadable image, missing API key, model error, oversized file
 - [ ] "Generate CSVs" documented as a command (optionally a button when run locally)
+- [ ] Two-tone `<Icon>` component from the skill's glyph set (concept map in `brand.md` §3.4); Lucide for missing UI glyphs
+- [ ] Brand check on every view (`brand.md` §7)
 - [ ] Smoke test: upload → details → question → answer
 - [ ] Commit
 
@@ -133,5 +136,6 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 13:35**: Branding decided (record 007, `source/docs/brand.md`). Logos copied to `source/public/brand/`. Theme tasks added to M1 and M7.
 - **Sat 13:25**: Planning session closed. Model-comparison scripts saved to `source/docs/trajectory/model-comparison/`. Next: M1 in a fresh session.
 - **Sat 13:17**: M0 done. Plan written.

@@ -21,6 +21,10 @@ Check it at the start of a session. When a task is done, tick it, update the mil
 - Pipeline: vision extraction (strict structured outputs) → arithmetic checks + second read → **all numbers computed in code** → small model phrases the answer from computed facts only. ([001](source/docs/decisions/001-architecture.md), [004](source/docs/decisions/004-verification.md))
 - OpenAI only. Model names come from env vars: extraction `gpt-6.2-sol`, verification `gpt-6.2-astra`, phrasing `gpt-5.4-mini`. ([003](source/docs/decisions/003-model-selection.md))
 - Net-metered and meter-change bills follow [005](source/docs/decisions/005-net-metered-and-meter-change-bills.md).
+- Branding ([007](source/docs/decisions/007-branding.md)):
+  - All UI follows [`source/docs/brand.md`](source/docs/brand.md) (10Pearls Indigo V2 for web): tokens, type, mesh, wave-dots, icons, logo, voice, brand checklist.
+  - Never commit Avenir font files.
+  - Use the black logo on light backgrounds and the white logo on dark ones.
 - Testing ([006](source/docs/decisions/006-testing-strategy.md)):
   - Write tests **first** (Vitest) for deterministic code: calculators, normalisation, checks, Level 1 projection, CSV I/O.
   - Measure extraction against golden files for the training bills and research samples.

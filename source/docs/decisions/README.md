@@ -11,5 +11,6 @@ Each record covers the context, the options considered, the decision, the eviden
 | [004](004-verification.md) | Verification: arithmetic checks, second read on an enhanced image, targeted re-reads, null fallback | Accepted |
 | [005](005-net-metered-and-meter-change-bills.md) | Net-metered bills and meter changes: readings, units, registers and history | Accepted |
 | [006](006-testing-strategy.md) | Testing: test-first for deterministic code, eval set for extraction, guards on phrasing | Accepted |
+| [007](007-branding.md) | Branding: 10Pearls Indigo V2 adapted for web; no Avenir files; logo on the public URL | Accepted |
 
 Status values: **Accepted**, **Open**, **Superseded by NNN**.
