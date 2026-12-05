@@ -1,0 +1,8 @@
+# Challenge materials (not committed)
+context/
+
+# Secrets
+.env
+
+# OS / editor
+.DS_Store
