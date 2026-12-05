@@ -3,6 +3,11 @@
 AI app that reads Pakistani electricity bills (K-Electric, LESCO, IESCO), extracts structured details (Level 1), answers questions about them (Level 2), and wraps both in a web app.
 **Deadline: Sunday 2026-12-06, 11:59 PM PKT.** Accuracy of the generated CSVs is what's scored; prioritise it over UI polish.
 
+## Plan and progress
+
+`PLAN.md` holds the milestones (M0–M9), task checklists and a progress log.
+Check it at the start of a session. When a task is done, tick it, update the milestone status and add a progress-log line, in the same commit as the work.
+
 ## Where things are
 
 - `context/` (git-ignored): the participant guide (`AI App Challenge — Participant Guide.docx`), `train/bills/` (5 bills), `test/bills/` (10 scored bills), `test/csv/` (CSV templates), `research/` (3 net-metered sample bills found online, one with unredacted personal data: never commit, share or show it).

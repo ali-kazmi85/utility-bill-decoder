@@ -1,0 +1,133 @@
+# Plan — Utility Bill Decoder
+
+**Deadline: Sun 2026-12-06, 11:59 PM PKT.** Plan written Sat 2026-12-05, 13:17 PKT (~34 h left).
+
+Milestones are ordered by what's scored: CSV accuracy first, then the app, then submission polish.
+Targets are PKT and include slack; the final ~2 h before the deadline are buffer, not planned work.
+🧑 marks tasks that need you (accounts, review, recording, submitting).
+
+Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
+
+## Overview
+
+| # | Milestone | Target | Status |
+|---|---|---|---|
+| M0 | Groundwork: repo, decisions, CLAUDE.md, plan | Sat 13:30 | ✅ |
+| M1 | Scaffold Next.js project and tooling | Sat 15:00 | ⬜ |
+| M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ⬜ |
+| M3 | Extraction v1 + eval set | Sat 21:00 | ⬜ |
+| M4 | Verification: checks, second read, reconciliation | Sat 23:59 | ⬜ |
+| M5 | **Level 1 CSV generated** for the test bills | Sun 01:00 | ⬜ |
+| M6 | **Level 2**: calculators, phrasing, guards, `level2.csv` | Sun 12:00 | ⬜ |
+| M7 | Web app | Sun 17:00 | ⬜ |
+| M8 | Public GitHub repo + Vercel deployment | Sun 19:00 | ⬜ |
+| M9 | Submission package: README, trajectory, demo, final checks | Sun 22:00 | ⬜ |
+| — | Buffer | Sun 22:00–23:59 | |
+
+If time runs short, the cut order is: stretch goals → Vercel deployment (M8 hosting) → second read limited to failing/high-value fields (M4) → UI polish. Never cut: M5, M6, README, `.env.example`.
+
+## M0 — Groundwork ✅
+
+- [x] Read the participant guide; inventory data and templates
+- [x] Compare approaches and models (record 003)
+- [x] Research net-metered layouts; collect 3 samples (record 005)
+- [x] Git repo; `.gitignore` for `context/` and `.env`
+- [x] Decision records 001–006
+- [x] `CLAUDE.md`
+- [x] `PLAN.md`
+
+## M1 — Scaffold
+
+- [ ] Next.js + TypeScript app in `source/` (App Router), strict TS, ESLint
+- [ ] Dependencies, pinned via `package-lock.json`: `openai`, `zod`, `sharp`, a CSV library, `vitest`
+- [ ] Folder layout: `lib/` (pipeline), `prompts/` (versioned prompt files), `scripts/` (CLI: generate, eval), `evals/` (golden files, results)
+- [ ] `source/.env.example`: `OPENAI_API_KEY`, `EXTRACT_MODEL`, `VERIFY_MODEL`, `ANSWER_MODEL`
+- [ ] OpenAI client wrapper: retries with backoff, timeouts, clear errors (missing key, model error)
+- [ ] Fill the Commands section of `CLAUDE.md`
+- [ ] Commit
+
+## M2 — Core domain (test-first, record 006)
+
+- [ ] Zod schemas: internal extraction schema (Level 1 fields + history, registers, net-metering indicators, meter change, FPA month); exact Level 1 output schema
+- [ ] Normalisation: amounts (`Rs.`, commas, `CR`), dates, bill month
+- [ ] Level 1 projection: all fields present, numbers as numbers, readings `null` for multi-register or meter-change bills
+- [ ] CSV read/write: template order kept, quotes doubled, one-line JSON, UTF-8, no empty cells
+- [ ] Commit
+
+## M3 — Extraction v1 + eval set
+
+- [ ] Survey test-bill **layouts only** (no values recorded): count of net-metered and meter-change bills, providers, image quality
+- [ ] Extraction prompt (`prompts/extract.md`) with every guide rule and all observed layouts (KE, LESCO old/new, IESCO, net-metered)
+- [ ] Extraction call: image preprocessing, strict structured output, normalisation
+- [ ] Golden files for the 5 training bills + 3 research samples (drafted by Claude)
+- [ ] 🧑 Spot-check the golden files, especially hard fields
+- [ ] Eval command: per-field and per-bill accuracy, mismatches listed, results saved
+- [ ] First eval run; re-run the model comparison with the full prompt and update record 003 if needed
+- [ ] Commit
+
+## M4 — Verification (record 004)
+
+- [ ] Arithmetic checks, including provider-specific current-bill rules
+- [ ] Image enhancement (deskew, sharpen, upscale) for the second read
+- [ ] Second read with the verification model; field-by-field comparison
+- [ ] Reconciliation: check-passing value → zoomed-crop re-read → `null`
+- [ ] Confidence and disagreement log stored with each result
+- [ ] Eval run: measure the gain over M3
+- [ ] Commit
+
+## M5 — Level 1 CSV
+
+- [ ] `generate` command: folder of bills + templates → `output/level1.csv` (and cached extractions for Level 2)
+- [ ] Validate the output: 10 rows, order, valid JSON, every field present
+- [ ] Review the disagreement log for the test run; fix systematic prompt issues (re-measure on the eval set, not on the test bills)
+- [ ] Commit `output/level1.csv`
+
+## M6 — Level 2
+
+- [ ] Calculators for Q1–Q12, test-first, seeded with the guide's KESC_0008 examples and the net-metering edge cases
+- [ ] Facts → phrasing prompt (`prompts/answer.md`); answers say when they are estimates and when information isn't available
+- [ ] Guards: numbers ⊆ facts, no personal identifiers, no empty answers; regenerate once, then template fallback
+- [ ] Extend `generate` to write `output/level2.csv` (120 rows)
+- [ ] Read a sample of answers across providers for tone and correctness
+- [ ] Commit `output/level2.csv`
+
+## M7 — Web app
+
+- [ ] Upload: file picker or drag-and-drop, browser-side resize, image preview
+- [ ] Extraction API route (configured max duration); first read shown, verification filled in after
+- [ ] Details view: summary amounts, dates, readings, charges and taxes tables, low-confidence markers, net-metering registers
+- [ ] Ask a question: free-form Q&A with code-backed tools; the 12 standard questions as quick prompts
+- [ ] Errors: unreadable image, missing API key, model error, oversized file
+- [ ] "Generate CSVs" documented as a command (optionally a button when run locally)
+- [ ] Smoke test: upload → details → question → answer
+- [ ] Commit
+
+## M8 — Publish
+
+- [ ] 🧑 Create a **public** GitHub repo; push
+- [ ] 🧑 Vercel login / project link
+- [ ] Deploy; set env vars; test with a training bill on the public URL
+- [ ] Add the URL to the README
+
+## M9 — Submission
+
+- [ ] `source/README.md`: runtime (Node 24), exact commands (install, dev, generate, test, eval), AI usage (models, APIs, coding tools; "none" where unused), design decisions and limitations (link records)
+- [ ] Trajectory: export Claude Code session transcripts to `source/docs/trajectory/`; prompts are in `source/prompts/`
+- [ ] Submission layout check: `output/`, `source/`, `demo/`
+- [ ] Fresh clone → follow the README exactly → app starts, `generate` reproduces both CSVs
+- [ ] Final checklist from the guide (section 9.1)
+- [ ] 🧑 Record the demo (≤ 3 min): start app, upload, details, questions, generate CSVs
+- [ ] 🧑 Submit on the portal before 23:59 PKT
+
+## Stretch (only after M9 is safe)
+
+- [ ] Consumption-history chart
+- [ ] Plain-English explanation of each line item (Urdu option)
+- [ ] Compare two bills side by side
+- [ ] Mobile layout pass
+
+## Progress log
+
+Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
+
+- **Sat 13:17**: M0 done. Plan written.
