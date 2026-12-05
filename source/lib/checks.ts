@@ -42,6 +42,8 @@ export interface CheckFacts extends Level1 {
   fpa_amount: number | null;
   late_payment_surcharges: number[];
   net_metered: boolean;
+  /** Printed units of each meter register row; on time-of-use bills Level 1 readings are the off-peak row. */
+  register_units?: number[];
 }
 
 export function factsFrom(bill: Bill, level1: Level1): CheckFacts {
@@ -50,6 +52,7 @@ export function factsFrom(bill: Bill, level1: Level1): CheckFacts {
     fpa_amount: bill.fpa.amount,
     late_payment_surcharges: bill.late_payment_surcharges.map((s) => s.amount),
     net_metered: bill.net_metered,
+    register_units: bill.registers.map((r) => r.units).filter((u): u is number => u !== null),
   };
 }
 
@@ -143,6 +146,17 @@ const CHECKS: { id: CheckId; fields: Level1Field[]; run: (f: CheckFacts, layout:
       const diff = Math.round((f.current_reading! - f.previous_reading!) * 1000) / 1000;
       // AMI meters print decimal readings but whole units: accept the difference rounded up, down or to nearest.
       const fractional = !Number.isInteger(f.current_reading) || !Number.isInteger(f.previous_reading);
+      const gives = (units: number) =>
+        fractional || !Number.isInteger(units) ? Math.abs(diff - units) < 1 : diff === units;
+      const rows = f.register_units ?? [];
+      if (rows.length > 1) {
+        // Time-of-use: the readings are one row (off-peak); the rows together make the printed units.
+        const total = rows.reduce((s, u) => s + u, 0);
+        const ok = rows.some(gives) && Math.abs(total - f.units_consumed!) < 1;
+        return ok
+          ? { status: "pass", detail: `${f.current_reading} − ${f.previous_reading} = ${diff} (one register); registers sum to ${fmt(total)}` }
+          : { status: "fail", detail: `${f.current_reading} − ${f.previous_reading} = ${diff}; registers ${rows.join(" + ")}, units ${f.units_consumed}` };
+      }
       const ok = fractional ? f.units_consumed === Math.floor(diff) || f.units_consumed === Math.ceil(diff) : diff === f.units_consumed;
       return ok
         ? { status: "pass", detail: `${f.current_reading} − ${f.previous_reading} = ${diff}` }

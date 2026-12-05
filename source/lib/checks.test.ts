@@ -157,6 +157,31 @@ describe("runChecks catches misreads", () => {
     expect(ami(1156.14, 1213.9, 68)).toBe("fail");
   });
 
+  describe("time-of-use bills (off-peak reading row, record 008)", () => {
+    const tou = (over: Partial<CheckFacts>) =>
+      status({ ...kesc0008(), previous_reading: 36, current_reading: 274, units_consumed: 286, register_units: [238, 48], ...over }).readings;
+
+    it("pass when the readings give one row's units and the rows add up to the printed units", () => {
+      expect(tou({})).toBe("pass");
+    });
+
+    it("pass with decimal register units that round to the printed total", () => {
+      expect(tou({ previous_reading: 1, current_reading: 761, units_consumed: 901, register_units: [760.44, 140.5] })).toBe("pass");
+    });
+
+    it("fail when the readings don't match any row", () => {
+      expect(tou({ current_reading: 284 })).toBe("fail");
+    });
+
+    it("fail when the rows don't add up to the printed units", () => {
+      expect(tou({ units_consumed: 296 })).toBe("fail");
+    });
+  });
+
+  it("factsFrom carries register units", () => {
+    expect(kesc0008().register_units).toEqual([151]);
+  });
+
   it("dates out of order fail", () => {
     expect(status({ ...kesc0008(), due_date: "2026-03-21" }).dates).toBe("fail");
     expect(status({ ...kesc0008(), bill_month: "2026-09" }).dates).toBe("fail");
