@@ -122,6 +122,7 @@ One word per heading in `--violet`, for example "Your bill, **decoded**." This i
 | Low confidence / warning | `alert` |
 | Net metering / solar | `bolt` |
 | Extracted details | `checklist` |
+| Commands (CSV generation) | `code` |
 
 ## 4. Logo
 

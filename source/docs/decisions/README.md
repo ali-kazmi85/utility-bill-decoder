@@ -14,5 +14,6 @@ Each record covers the context, the options considered, the decision, the eviden
 | [007](007-branding.md) | Branding: 10Pearls Indigo V2 adapted for web; no Avenir files; logo on the public URL | Accepted |
 | [008](008-level1-layout-mapping.md) | Level 1 mapping per bill layout (KE, IESCO/LESCO AMI, older LESCO) | Accepted |
 | [009](009-level2-answers.md) | Level 2: question interpretations, computed facts, phrasing guards and draft fallback | Accepted |
+| [010](010-web-app.md) | Web app: stateless, streamed first read then verified result, browser resize, free-form questions with code-backed tools | Accepted |
 
 Status values: **Accepted**, **Open**, **Superseded by NNN**.

@@ -11,11 +11,13 @@ export function numbersIn(text: string): number[] {
     .filter((n) => Number.isFinite(n));
 }
 
-function collect(value: unknown, out: Set<number>) {
+/** Every number in a value (numbers, numbers written in strings, nested arrays and objects). */
+export function collect(value: unknown, out: Set<number> = new Set()): Set<number> {
   if (typeof value === "number") out.add(Math.abs(value));
   else if (typeof value === "string") for (const n of numbersIn(value)) out.add(n);
   else if (Array.isArray(value)) for (const v of value) collect(v, out);
   else if (value && typeof value === "object") for (const v of Object.values(value)) collect(v, out);
+  return out;
 }
 
 export function allowedNumbers(facts: Facts): Set<number> {
@@ -42,9 +44,13 @@ const IDENTIFIER_PATTERNS: [RegExp, string][] = [
 
 /** Problems with a phrased answer, or [] if it can be used. */
 export function checkAnswer(answer: string, facts: Facts): string[] {
+  return checkText(answer, allowedNumbers(facts));
+}
+
+/** As `checkAnswer`, against any set of allowed numbers (free-form questions use the bill and tool results). */
+export function checkText(answer: string, allowed: Set<number>): string[] {
   if (!answer.trim()) return ["The answer is empty."];
   const problems: string[] = [];
-  const allowed = allowedNumbers(facts);
   const unknown = [
     ...new Set(
       [...answer.matchAll(/\d[\d,]*(?:\.\d+)?/g)]

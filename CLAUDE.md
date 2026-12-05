@@ -23,6 +23,7 @@ Check it at the start of a session. When a task is done, tick it, update the mil
 - Net-metered and meter-change bills follow [005](source/docs/decisions/005-net-metered-and-meter-change-bills.md).
 - Which printed line maps to which Level 1 field, per layout (KE, IESCO/LESCO AMI, older LESCO), follows [008](source/docs/decisions/008-level1-layout-mapping.md).
 - Level 2 question interpretations, facts, guards and fallback follow [009](source/docs/decisions/009-level2-answers.md).
+- The web app (streamed extraction, stateless questions, free-form tools and guards, upload limits) follows [010](source/docs/decisions/010-web-app.md).
 - Branding ([007](source/docs/decisions/007-branding.md)):
   - All UI follows [`source/docs/brand.md`](source/docs/brand.md) (10Pearls Indigo V2 for web): tokens, type, mesh, wave-dots, icons, logo, voice, brand checklist.
   - Never commit Avenir font files.
