@@ -20,7 +20,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 | M5 | **Level 1 CSV generated** for the test bills | Sun 01:00 | ✅ |
 | M6 | **Level 2**: calculators, phrasing, guards, `level2.csv` | Sun 12:00 | ✅ |
 | M7 | Web app | Sun 17:00 | ✅ |
-| M8 | Public GitHub repo + Vercel deployment | Sun 19:00 | ⬜ |
+| M8 | Public GitHub repo + Vercel deployment | Sun 19:00 | ✅ |
 | M9 | Submission package: README, trajectory, demo, final checks | Sun 22:00 | ⬜ |
 | — | Buffer | Sun 22:00–23:59 | |
 
@@ -106,14 +106,14 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] Smoke test: upload → details → question → answer
 - [x] Commit
 
-## M8 — Publish
+## M8 — Publish ✅
 
 - [x] Pre-publish audit of the full history: no bill images, `.env`, `context/` files or real identifiers
 - [x] Bring your own key: no OpenAI key on Vercel; the page asks visitors for theirs (record 010 §9)
-- [ ] 🧑 Create a **public** GitHub repo; push
-- [ ] 🧑 Vercel login / project link
-- [ ] Deploy (root `source/`, no `OPENAI_API_KEY`); test with a training bill on the public URL
-- [ ] Add the URL to the README
+- [x] 🧑 Create a **public** GitHub repo; push (github.com/ali-kazmi85/utility-bill-decoder)
+- [x] 🧑 Vercel login / project link (`source/`, linked via CLI; `.vercelignore` keeps `.env` out)
+- [x] Deploy (no `OPENAI_API_KEY`); test with a training bill on the public URL
+- [x] Add the URL to the README (stub; full README in M9)
 
 ## M9 — Submission
 
@@ -139,6 +139,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 16:50**: M8 done. Public repo pushed; deployed with `vercel deploy --prod` from `source/` to https://utility-bill-decoder-seven.vercel.app (no env vars). On the public URL: status says a key is needed, missing key refused, KESC_0008 verified in 22 s with a visitor key, Q1 answered. Redeploy with `vercel deploy --prod` from `source/` (no Git integration: the app's root is `source/`). Next: M9.
 - **Sat 16:35**: M8 started. Full-history audit clean. Bring-your-own-key chosen over rate limiting (record 010 §9): `/api/status`, key panel, `x-openai-key` header, `withApiKey` (AsyncLocalStorage) so the pipeline is unchanged; server key wins when set. Tested with `next start` and no server key (errors, real LESCO_0006 extraction, both question paths, no key in logs). 303 tests pass; build clean. Seen, not fixed: a free-form answer called the "Total Electricity Charges" subtotal the "biggest single charge".
 - **Sat 16:20**: UI review pass (record 010 §2, §7): answer-first header ("Pay PKR X by date"), header shrinks after upload, real progress stages instead of the first-read view (both reads finish within a second of each other), "How your bill adds up" bar + written sum (`lib/web/breakdown.ts`, test-first), quick questions under the answer, history hides empty columns and explains KE's 3-month amounts, dates/readings collapsed, full-size bill view, credits worded as credits, CSV note moved to the footer. Checked on KESC_0008 and LESCO_0006, desktop and 375 px. Sample-bill button not added (redistribution of training bills unconfirmed).
 - **Sat 15:55**: M7 done (record 010). `/api/extract` streams first read then verified result (NDJSON, `maxDuration` 300); `/api/ask` runs standard questions through the Level 2 path and free-form ones through `ANSWER_MODEL` + code tools (`standard_question`, `calculate`) with the Level 2 guards (`prompts/chat.md` v1). Browser resize >3,200 px / >3 MB; errors mapped to plain messages (missing key, unreadable, not a bill, too large, unsupported). Details view with low-confidence markers and flags, charges/taxes/registers/history tables; brand `<Icon>` (all glyphs from the brand set; Lucide not needed). Smoke test on LESCO_0006 and KESC_0008: ~21 s per bill, answers correct; 375 px checked. Found: model rounded/ratio'd shares → added `percent_of`. 287 tests pass; build clean. Next: M8.

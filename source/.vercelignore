@@ -1,0 +1,7 @@
+# Keep local secrets and caches out of CLI deployments (record 010 §9: no OpenAI key on Vercel).
+.env
+.env.*
+!.env.example
+.cache
+.next
+node_modules
