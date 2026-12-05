@@ -42,7 +42,7 @@ Run from `source/` (Node 24+, Next.js 16.5; read `source/AGENTS.md`: check `node
 - `npm run typecheck`: `next typegen` + `tsc --noEmit`
 - `npm run lint`: ESLint
 - `npm run build`: production build
-- `npm run eval`: extraction eval on the golden bills (`-- --bills A,B`, `--model`, `--detail`, `--effort`, `--rescore .cache/eval/<run>`); results in `evals/results/`
+- `npm run eval`: extraction eval on the golden bills (`-- --bills A,B`, `--model`, `--detail`, `--effort`, `--rescore .cache/eval/<run>`; `--verify` for the full verified pipeline, `--degrade mild|harsh` for degraded copies); results in `evals/results/`
 - CSV generation: added in M5
 
 ## Non-negotiable rules (from the participant guide)

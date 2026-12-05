@@ -1,0 +1,1766 @@
+{
+  "run": "2026-12-05-09-19_gpt-6.2-sol_high_verify_degraded",
+  "model": "gpt-6.2-sol",
+  "detail": "high",
+  "reasoningEffort": null,
+  "verify": true,
+  "degraded": true,
+  "promptVersion": "1",
+  "date": "2026-12-05T09:20:15.276Z",
+  "failedCalls": 0,
+  "tokens": {
+    "in": 38677,
+    "out": 12028
+  },
+  "avgSeconds": 19.1,
+  "summary": {
+    "overall": {
+      "correct": 160,
+      "total": 322
+    },
+    "level1": {
+      "correct": 82,
+      "total": 128
+    },
+    "byField": {
+      "provider": {
+        "correct": 8,
+        "total": 8
+      },
+      "tariff": {
+        "correct": 3,
+        "total": 6
+      },
+      "sanctioned_load_kw": {
+        "correct": 3,
+        "total": 5
+      },
+      "bill_month": {
+        "correct": 4,
+        "total": 6
+      },
+      "reading_date": {
+        "correct": 4,
+        "total": 6
+      },
+      "issue_date": {
+        "correct": 4,
+        "total": 6
+      },
+      "due_date": {
+        "correct": 5,
+        "total": 7
+      },
+      "previous_reading": {
+        "correct": 5,
+        "total": 8
+      },
+      "current_reading": {
+        "correct": 5,
+        "total": 8
+      },
+      "units_consumed": {
+        "correct": 6,
+        "total": 8
+      },
+      "charges": {
+        "correct": 3,
+        "total": 8
+      },
+      "total_charges": {
+        "correct": 5,
+        "total": 8
+      },
+      "taxes": {
+        "correct": 5,
+        "total": 8
+      },
+      "total_taxes": {
+        "correct": 5,
+        "total": 8
+      },
+      "current_bill": {
+        "correct": 4,
+        "total": 7
+      },
+      "arrears": {
+        "correct": 4,
+        "total": 7
+      },
+      "payable_within_due_date": {
+        "correct": 4,
+        "total": 7
+      },
+      "payable_after_due_date": {
+        "correct": 5,
+        "total": 7
+      },
+      "extra.net_metered": {
+        "correct": 8,
+        "total": 8
+      },
+      "extra.fpa_month": {
+        "correct": 5,
+        "total": 7
+      },
+      "history.units": {
+        "correct": 12,
+        "total": 73
+      },
+      "history.billed_amount": {
+        "correct": 18,
+        "total": 53
+      },
+      "history.payment": {
+        "correct": 35,
+        "total": 53
+      }
+    },
+    "byBill": {
+      "IESCO_0004": {
+        "correct": 3,
+        "total": 56
+      },
+      "KESC_0004": {
+        "correct": 24,
+        "total": 39
+      },
+      "KESC_0008": {
+        "correct": 23,
+        "total": 39
+      },
+      "LESCO_0005": {
+        "correct": 24,
+        "total": 53
+      },
+      "LESCO_0006": {
+        "correct": 10,
+        "total": 56
+      },
+      "IESCO_netmeter_sample_2025-05": {
+        "correct": 16,
+        "total": 19
+      },
+      "LESCO_netmeter_sample_2024-07": {
+        "correct": 10,
+        "total": 10
+      },
+      "LESCO_netmeter_sample_2026-07": {
+        "correct": 50,
+        "total": 50
+      }
+    }
+  },
+  "verification": {
+    "firstRead": {
+      "correct": 78,
+      "total": 128
+    },
+    "verified": {
+      "correct": 82,
+      "total": 128
+    },
+    "byResolution": {
+      "agreed": 128,
+      "reread": 14,
+      "check": 2
+    },
+    "disputes": [
+      {
+        "bill": "KESC_0004",
+        "field": "issue_date",
+        "resolution": "reread",
+        "first": "2026-06-29",
+        "second": null,
+        "reread": "2026-06-29",
+        "final": "2026-06-29",
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "KESC_0004",
+        "field": "total_charges",
+        "resolution": "reread",
+        "first": 38098.01,
+        "second": null,
+        "reread": 38098.01,
+        "final": 38098.01,
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "KESC_0004",
+        "field": "total_taxes",
+        "resolution": "reread",
+        "first": 7472.24,
+        "second": null,
+        "reread": 7472.24,
+        "final": 7472.24,
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "sanctioned_load_kw",
+        "resolution": "reread",
+        "first": 3,
+        "second": 2,
+        "reread": 3,
+        "final": 3,
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "charges",
+        "resolution": "check",
+        "first": [
+          {
+            "type": "fixed",
+            "amount": 900
+          },
+          {
+            "type": "energy",
+            "amount": 1054
+          },
+          {
+            "type": "energy",
+            "amount": 663.51
+          },
+          {
+            "type": "quarterly_adjustment",
+            "amount": 52.91
+          },
+          {
+            "type": "fpa",
+            "amount": 125.27
+          },
+          {
+            "type": "surcharge",
+            "amount": 64.93
+          }
+        ],
+        "second": [
+          {
+            "type": "fixed",
+            "amount": 600
+          },
+          {
+            "type": "energy",
+            "amount": 1054
+          },
+          {
+            "type": "fpa",
+            "amount": 125.27
+          }
+        ],
+        "final": [
+          {
+            "type": "fixed",
+            "amount": 900
+          },
+          {
+            "type": "energy",
+            "amount": 1054
+          },
+          {
+            "type": "energy",
+            "amount": 663.51
+          },
+          {
+            "type": "quarterly_adjustment",
+            "amount": 52.91
+          },
+          {
+            "type": "fpa",
+            "amount": 125.27
+          },
+          {
+            "type": "surcharge",
+            "amount": 64.93
+          }
+        ],
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "total_charges",
+        "resolution": "reread",
+        "first": 2860.62,
+        "second": null,
+        "reread": 2860.62,
+        "final": 2860.62,
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "taxes",
+        "resolution": "check",
+        "first": [
+          {
+            "type": "electricity_duty",
+            "amount": 29.47
+          },
+          {
+            "type": "gst",
+            "amount": 520.15
+          },
+          {
+            "type": "municipal_tax",
+            "amount": 20
+          }
+        ],
+        "second": [
+          {
+            "type": "municipal_tax",
+            "amount": 20
+          }
+        ],
+        "final": [
+          {
+            "type": "electricity_duty",
+            "amount": 29.47
+          },
+          {
+            "type": "gst",
+            "amount": 520.15
+          },
+          {
+            "type": "municipal_tax",
+            "amount": 20
+          }
+        ],
+        "firstCorrect": false,
+        "finalCorrect": false
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "total_taxes",
+        "resolution": "reread",
+        "first": 569.62,
+        "second": null,
+        "reread": 569.62,
+        "final": 569.62,
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "sanctioned_load_kw",
+        "resolution": "reread",
+        "first": null,
+        "second": 10,
+        "reread": 10,
+        "final": 10,
+        "firstCorrect": false,
+        "finalCorrect": true
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "reading_date",
+        "resolution": "reread",
+        "first": null,
+        "second": "2026-07-17",
+        "reread": "2026-07-17",
+        "final": "2026-07-17",
+        "firstCorrect": false,
+        "finalCorrect": true
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "issue_date",
+        "resolution": "reread",
+        "first": null,
+        "second": "2026-07-20",
+        "reread": "2026-07-20",
+        "final": "2026-07-20",
+        "firstCorrect": false,
+        "finalCorrect": true
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "due_date",
+        "resolution": "reread",
+        "first": null,
+        "second": "2026-07-30",
+        "reread": "2026-07-30",
+        "final": "2026-07-30",
+        "firstCorrect": false,
+        "finalCorrect": true
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "tariff",
+        "resolution": "reread",
+        "first": "A-1b(03)T",
+        "second": null,
+        "reread": "A-1b(03)T",
+        "final": "A-1b(03)T",
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "sanctioned_load_kw",
+        "resolution": "reread",
+        "first": 7,
+        "second": null,
+        "reread": 7,
+        "final": 7,
+        "firstCorrect": null,
+        "finalCorrect": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "charges",
+        "resolution": "reread",
+        "first": [
+          {
+            "type": "fixed",
+            "amount": 1000
+          }
+        ],
+        "second": [],
+        "reread": [
+          {
+            "type": "fixed",
+            "amount": 1000
+          }
+        ],
+        "final": [
+          {
+            "type": "fixed",
+            "amount": 1000
+          }
+        ],
+        "firstCorrect": false,
+        "finalCorrect": false
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "total_taxes",
+        "resolution": "reread",
+        "first": 210,
+        "second": null,
+        "reread": 210,
+        "final": 210,
+        "firstCorrect": true,
+        "finalCorrect": true
+      }
+    ],
+    "flagged": [
+      {
+        "bill": "KESC_0004",
+        "field": "issue_date",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "KESC_0004",
+        "field": "charges",
+        "confidence": "medium",
+        "note": "both reads agree, but a check involving this field fails"
+      },
+      {
+        "bill": "KESC_0004",
+        "field": "total_charges",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "KESC_0004",
+        "field": "total_taxes",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "sanctioned_load_kw",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "total_charges",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "total_taxes",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "sanctioned_load_kw",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "reading_date",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "issue_date",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "due_date",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "tariff",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "sanctioned_load_kw",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "charges",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "total_charges",
+        "confidence": "medium",
+        "note": "both reads agree, but a check involving this field fails"
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "taxes",
+        "confidence": "medium",
+        "note": "both reads agree, but a check involving this field fails"
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "total_taxes",
+        "confidence": "medium",
+        "note": null
+      }
+    ],
+    "otherDisagreements": [
+      {
+        "bill": "KESC_0004",
+        "field": "history.2026-04.billed_amount",
+        "first": 18957.94,
+        "second": 18557.94,
+        "final": 18957.94,
+        "resolution": "reread",
+        "reread": 18957.94
+      },
+      {
+        "bill": "KESC_0004",
+        "field": "history.2026-06.units",
+        "first": 901,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "history.2026-04.units",
+        "first": 151,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-05.units",
+        "first": 207,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-07.payment",
+        "first": null,
+        "second": 4714,
+        "final": 4714,
+        "resolution": "reread",
+        "reread": 4714
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-10.units",
+        "first": 91,
+        "second": null,
+        "final": 91,
+        "resolution": "reread",
+        "reread": 91
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-11.units",
+        "first": 76,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-12.units",
+        "first": 44,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2025-01.units",
+        "first": 45,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2025-02.units",
+        "first": 77,
+        "second": null,
+        "final": 77,
+        "resolution": "reread",
+        "reread": 77
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2025-03.units",
+        "first": 79,
+        "second": null,
+        "final": 79,
+        "resolution": "reread",
+        "reread": 79
+      },
+      {
+        "bill": "LESCO_netmeter_sample_2026-07",
+        "field": "history.2025-12.units",
+        "first": 49,
+        "second": -49,
+        "final": 49,
+        "resolution": "reread",
+        "reread": 49
+      },
+      {
+        "bill": "LESCO_netmeter_sample_2026-07",
+        "field": "history.2026-02.billed_amount",
+        "first": -22303,
+        "second": -32303,
+        "final": -22303,
+        "resolution": "reread",
+        "reread": -22303
+      }
+    ],
+    "rereadCalls": 5,
+    "unverified": []
+  },
+  "bills": [
+    {
+      "bill_id": "IESCO_0004",
+      "correct": 3,
+      "total": 56,
+      "mismatches": [
+        {
+          "field": "tariff",
+          "expected": "A-1A(01)",
+          "actual": null
+        },
+        {
+          "field": "sanctioned_load_kw",
+          "expected": 3,
+          "actual": null
+        },
+        {
+          "field": "bill_month",
+          "expected": "2026-09",
+          "actual": null
+        },
+        {
+          "field": "reading_date",
+          "expected": "2026-09-25",
+          "actual": null
+        },
+        {
+          "field": "issue_date",
+          "expected": "2026-09-26",
+          "actual": null
+        },
+        {
+          "field": "due_date",
+          "expected": "2026-10-08",
+          "actual": null
+        },
+        {
+          "field": "previous_reading",
+          "expected": 9301,
+          "actual": null
+        },
+        {
+          "field": "current_reading",
+          "expected": 9459,
+          "actual": null
+        },
+        {
+          "field": "units_consumed",
+          "expected": 158,
+          "actual": null
+        },
+        {
+          "field": "charges",
+          "expected": [
+            {
+              "type": "energy",
+              "amount": 6102
+            },
+            {
+              "type": "subsidy",
+              "amount": -3332
+            }
+          ],
+          "actual": [],
+          "missing": [
+            {
+              "type": "energy",
+              "amount": 6102
+            },
+            {
+              "type": "subsidy",
+              "amount": -3332
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "total_charges",
+          "expected": 2770,
+          "actual": null
+        },
+        {
+          "field": "total_taxes",
+          "expected": 498,
+          "actual": null
+        },
+        {
+          "field": "current_bill",
+          "expected": 3267,
+          "actual": null
+        },
+        {
+          "field": "arrears",
+          "expected": 0,
+          "actual": null
+        },
+        {
+          "field": "payable_within_due_date",
+          "expected": 3535,
+          "actual": null
+        },
+        {
+          "field": "payable_after_due_date",
+          "expected": 3812,
+          "actual": null
+        },
+        {
+          "field": "extra.fpa_month",
+          "expected": "2026-07",
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.units",
+          "expected": 20,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.billed_amount",
+          "expected": 215,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.payment",
+          "expected": 215,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.units",
+          "expected": 163,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.billed_amount",
+          "expected": 1930,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.payment",
+          "expected": 1930,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.units",
+          "expected": 148,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.billed_amount",
+          "expected": 1971,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.payment",
+          "expected": 1971,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.units",
+          "expected": 102,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.billed_amount",
+          "expected": 1357,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.payment",
+          "expected": 1357,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.units",
+          "expected": 105,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.billed_amount",
+          "expected": 1415,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.payment",
+          "expected": 1415,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.units",
+          "expected": 116,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.billed_amount",
+          "expected": 2016,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.payment",
+          "expected": 2016,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.units",
+          "expected": 104,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.billed_amount",
+          "expected": 2665,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.payment",
+          "expected": 2665,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.units",
+          "expected": 133,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.billed_amount",
+          "expected": 3130,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.payment",
+          "expected": 3130,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.units",
+          "expected": 176,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.billed_amount",
+          "expected": 3634,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.payment",
+          "expected": 3634,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.units",
+          "expected": 197,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.billed_amount",
+          "expected": 894,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.payment",
+          "expected": 3600,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.units",
+          "expected": 110,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.billed_amount",
+          "expected": 566,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.payment",
+          "expected": 0,
+          "actual": null
+        },
+        {
+          "field": "history.2026-08.units",
+          "expected": 47,
+          "actual": null
+        },
+        {
+          "field": "history.2026-08.billed_amount",
+          "expected": 3198,
+          "actual": null
+        },
+        {
+          "field": "history.2026-08.payment",
+          "expected": 3198,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "KESC_0004",
+      "correct": 24,
+      "total": 39,
+      "mismatches": [
+        {
+          "field": "charges",
+          "expected": [
+            {
+              "type": "fixed",
+              "amount": 3375
+            },
+            {
+              "type": "energy",
+              "amount": 26257.99
+            },
+            {
+              "type": "energy",
+              "amount": 6582.43
+            },
+            {
+              "type": "quarterly_adjustment",
+              "amount": -1442.74
+            },
+            {
+              "type": "quarterly_adjustment",
+              "amount": 61.1
+            },
+            {
+              "type": "fpa",
+              "amount": 354.19
+            },
+            {
+              "type": "surcharge",
+              "amount": 2910.04
+            }
+          ],
+          "actual": [
+            {
+              "type": "fixed",
+              "amount": 3375
+            }
+          ],
+          "missing": [
+            {
+              "type": "energy",
+              "amount": 26257.99
+            },
+            {
+              "type": "energy",
+              "amount": 6582.43
+            },
+            {
+              "type": "quarterly_adjustment",
+              "amount": -1442.74
+            },
+            {
+              "type": "quarterly_adjustment",
+              "amount": 61.1
+            },
+            {
+              "type": "fpa",
+              "amount": 354.19
+            },
+            {
+              "type": "surcharge",
+              "amount": 2910.04
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "taxes",
+          "expected": [
+            {
+              "type": "electricity_duty",
+              "amount": 520.85
+            },
+            {
+              "type": "gst",
+              "amount": 6951.39
+            }
+          ],
+          "actual": [],
+          "missing": [
+            {
+              "type": "electricity_duty",
+              "amount": 520.85
+            },
+            {
+              "type": "gst",
+              "amount": 6951.39
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "history.2025-06.units",
+          "expected": 943,
+          "actual": null
+        },
+        {
+          "field": "history.2025-07.units",
+          "expected": 637,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.units",
+          "expected": 665,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.units",
+          "expected": 555,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.units",
+          "expected": 522,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.units",
+          "expected": 143,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.units",
+          "expected": 121,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.units",
+          "expected": 114,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.units",
+          "expected": 131,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.units",
+          "expected": 187,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.units",
+          "expected": 298,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.units",
+          "expected": 599,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.units",
+          "expected": 901,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "KESC_0008",
+      "correct": 23,
+      "total": 39,
+      "mismatches": [
+        {
+          "field": "previous_reading",
+          "expected": 8819,
+          "actual": null
+        },
+        {
+          "field": "current_reading",
+          "expected": 8970,
+          "actual": null
+        },
+        {
+          "field": "taxes",
+          "expected": [
+            {
+              "type": "electricity_duty",
+              "amount": 29.41
+            },
+            {
+              "type": "gst",
+              "amount": 520.21
+            },
+            {
+              "type": "municipal_tax",
+              "amount": 20
+            }
+          ],
+          "actual": [
+            {
+              "type": "electricity_duty",
+              "amount": 29.47
+            },
+            {
+              "type": "gst",
+              "amount": 520.15
+            },
+            {
+              "type": "municipal_tax",
+              "amount": 20
+            }
+          ],
+          "missing": [
+            {
+              "type": "electricity_duty",
+              "amount": 29.41
+            },
+            {
+              "type": "gst",
+              "amount": 520.21
+            }
+          ],
+          "extra": [
+            {
+              "type": "electricity_duty",
+              "amount": 29.47
+            },
+            {
+              "type": "gst",
+              "amount": 520.15
+            }
+          ]
+        },
+        {
+          "field": "history.2025-04.units",
+          "expected": 141,
+          "actual": null
+        },
+        {
+          "field": "history.2025-05.units",
+          "expected": 138,
+          "actual": null
+        },
+        {
+          "field": "history.2025-06.units",
+          "expected": 197,
+          "actual": null
+        },
+        {
+          "field": "history.2025-07.units",
+          "expected": 239,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.units",
+          "expected": 203,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.units",
+          "expected": 176,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.units",
+          "expected": 173,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.units",
+          "expected": 187,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.units",
+          "expected": 124,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.units",
+          "expected": 96,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.units",
+          "expected": 88,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.units",
+          "expected": 115,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.units",
+          "expected": 151,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "LESCO_0005",
+      "correct": 24,
+      "total": 53,
+      "mismatches": [
+        {
+          "field": "tariff",
+          "expected": "A-1b(03)T",
+          "actual": null
+        },
+        {
+          "field": "charges",
+          "expected": [
+            {
+              "type": "energy",
+              "amount": 17367.77
+            }
+          ],
+          "actual": [],
+          "missing": [
+            {
+              "type": "energy",
+              "amount": 17367.77
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "total_charges",
+          "expected": 17367.77,
+          "actual": null
+        },
+        {
+          "field": "total_taxes",
+          "expected": 3358.23,
+          "actual": null
+        },
+        {
+          "field": "current_bill",
+          "expected": 20726,
+          "actual": null
+        },
+        {
+          "field": "arrears",
+          "expected": -75496,
+          "actual": null
+        },
+        {
+          "field": "payable_within_due_date",
+          "expected": -54770,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.units",
+          "expected": 225,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.billed_amount",
+          "expected": -21364,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.units",
+          "expected": -142,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.billed_amount",
+          "expected": -22475,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.units",
+          "expected": -176,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.billed_amount",
+          "expected": -21274,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.units",
+          "expected": -440,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.billed_amount",
+          "expected": -20094,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.units",
+          "expected": -162,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.billed_amount",
+          "expected": -29501,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.units",
+          "expected": 359,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.billed_amount",
+          "expected": -8052,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.units",
+          "expected": -809,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.billed_amount",
+          "expected": -6686,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.units",
+          "expected": -818,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.billed_amount",
+          "expected": -38209,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.units",
+          "expected": -402,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.billed_amount",
+          "expected": -34226,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.units",
+          "expected": -1955,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.billed_amount",
+          "expected": -30243,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.units",
+          "expected": -152,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.billed_amount",
+          "expected": -75496,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "LESCO_0006",
+      "correct": 10,
+      "total": 56,
+      "mismatches": [
+        {
+          "field": "tariff",
+          "expected": "A-2a(04)",
+          "actual": null
+        },
+        {
+          "field": "sanctioned_load_kw",
+          "expected": 1,
+          "actual": null
+        },
+        {
+          "field": "bill_month",
+          "expected": "2026-08",
+          "actual": null
+        },
+        {
+          "field": "reading_date",
+          "expected": "2026-08-26",
+          "actual": null
+        },
+        {
+          "field": "issue_date",
+          "expected": "2026-08-29",
+          "actual": null
+        },
+        {
+          "field": "due_date",
+          "expected": "2026-09-09",
+          "actual": null
+        },
+        {
+          "field": "previous_reading",
+          "expected": 22238,
+          "actual": null
+        },
+        {
+          "field": "current_reading",
+          "expected": 22303,
+          "actual": null
+        },
+        {
+          "field": "units_consumed",
+          "expected": 65,
+          "actual": null
+        },
+        {
+          "field": "charges",
+          "expected": [
+            {
+              "type": "energy",
+              "amount": 3777.49
+            }
+          ],
+          "actual": [],
+          "missing": [
+            {
+              "type": "energy",
+              "amount": 3777.49
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "total_charges",
+          "expected": 3777.49,
+          "actual": null
+        },
+        {
+          "field": "total_taxes",
+          "expected": 1723.51,
+          "actual": null
+        },
+        {
+          "field": "current_bill",
+          "expected": 5501,
+          "actual": null
+        },
+        {
+          "field": "arrears",
+          "expected": 39411,
+          "actual": null
+        },
+        {
+          "field": "payable_within_due_date",
+          "expected": 44912,
+          "actual": null
+        },
+        {
+          "field": "payable_after_due_date",
+          "expected": 45263,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.units",
+          "expected": 440,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.billed_amount",
+          "expected": 52906,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.payment",
+          "expected": 52906,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.units",
+          "expected": 407,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.billed_amount",
+          "expected": 23954,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.payment",
+          "expected": 25632,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.units",
+          "expected": 243,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.billed_amount",
+          "expected": 15558,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.units",
+          "expected": 166,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.billed_amount",
+          "expected": 27502,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.payment",
+          "expected": 27502,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.units",
+          "expected": 206,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.billed_amount",
+          "expected": 13486,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.units",
+          "expected": 124,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.billed_amount",
+          "expected": 23089,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.payment",
+          "expected": 23089,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.units",
+          "expected": 187,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.billed_amount",
+          "expected": 12775,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.units",
+          "expected": 257,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.billed_amount",
+          "expected": 31115,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.payment",
+          "expected": 31692,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.units",
+          "expected": 264,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.billed_amount",
+          "expected": 17999,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.units",
+          "expected": 434,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.billed_amount",
+          "expected": 47317,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.payment",
+          "expected": 48257,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.units",
+          "expected": 350,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.billed_amount",
+          "expected": 22523,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.units",
+          "expected": 225,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.billed_amount",
+          "expected": 38441,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "IESCO_netmeter_sample_2025-05",
+      "correct": 16,
+      "total": 19,
+      "mismatches": [
+        {
+          "field": "charges",
+          "expected": [
+            {
+              "type": "fixed",
+              "amount": 1000
+            },
+            {
+              "type": "fpa",
+              "amount": -22.78
+            }
+          ],
+          "actual": [
+            {
+              "type": "fixed",
+              "amount": 1000
+            }
+          ],
+          "missing": [
+            {
+              "type": "fpa",
+              "amount": -22.78
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "taxes",
+          "expected": [
+            {
+              "type": "other_tax",
+              "amount": 35
+            },
+            {
+              "type": "gst",
+              "amount": 180
+            },
+            {
+              "type": "gst",
+              "amount": -5
+            }
+          ],
+          "actual": [
+            {
+              "type": "other_tax",
+              "amount": 35
+            },
+            {
+              "type": "gst",
+              "amount": 180
+            }
+          ],
+          "missing": [
+            {
+              "type": "gst",
+              "amount": -5
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "extra.fpa_month",
+          "expected": "2025-03",
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2024-07",
+      "correct": 10,
+      "total": 10,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2026-07",
+      "correct": 50,
+      "total": 50,
+      "mismatches": []
+    }
+  ]
+}

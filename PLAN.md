@@ -16,7 +16,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 | M1 | Scaffold Next.js project and tooling | Sat 15:00 | ✅ |
 | M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ✅ |
 | M3 | Extraction v1 + eval set | Sat 21:00 | ✅ |
-| M4 | Verification: checks, second read, reconciliation | Sat 23:59 | ⬜ |
+| M4 | Verification: checks, second read, reconciliation | Sat 23:59 | ✅ |
 | M5 | **Level 1 CSV generated** for the test bills | Sun 01:00 | ⬜ |
 | M6 | **Level 2**: calculators, phrasing, guards, `level2.csv` | Sun 12:00 | ⬜ |
 | M7 | Web app | Sun 17:00 | ⬜ |
@@ -66,15 +66,15 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] First eval run; re-run the model comparison with the full prompt and update record 003 if needed
 - [x] Commit
 
-## M4 — Verification (record 004)
+## M4 — Verification (record 004) ✅
 
-- [ ] Arithmetic checks, including provider-specific current-bill rules
-- [ ] Image enhancement (deskew, sharpen, upscale) for the second read
-- [ ] Second read with the verification model; field-by-field comparison
-- [ ] Reconciliation: check-passing value → zoomed-crop re-read → `null`
-- [ ] Confidence and disagreement log stored with each result
-- [ ] Eval run: measure the gain over M3
-- [ ] Commit
+- [x] Arithmetic checks, including provider-specific current-bill rules
+- [x] Image enhancement (deskew, sharpen, upscale) for the second read
+- [x] Second read with the verification model; field-by-field comparison
+- [x] Reconciliation: check-passing value → zoomed-crop re-read → `null`
+- [x] Confidence and disagreement log stored with each result
+- [x] Eval run: measure the gain over M3
+- [x] Commit
 
 ## M5 — Level 1 CSV
 
@@ -136,6 +136,8 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 ## Progress log
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
+
+- **Sat 14:23**: M4 done. `lib/checks.ts` (7 checks, layout-aware, no false failures on the 8 eval bills), `enhanceImage` (deskew/contrast/sharpen/upscale), second read in parallel (~20 s/bill), `lib/reconcile.ts` (check → targeted re-read with zoomed quadrant crops → `null`), extended to history/FPA/net-metering values for Level 2; `prompts/reread.md` v1. Eval `--verify`: clean 128/128 Level 1, all values 319 → **322/322**; mild-degraded 116 → 117 Level 1, 241 → 255 all values; no correct Level 1 value turned wrong. Known limits in record 004. 184 tests pass. Next: M5 `generate`.
 
 - **Sat 14:09**: Golden files spot-checked by the user; values confirmed. Next: M4 in a fresh session.
 - **Sat 13:57**: M3 done. Test set: 4 KE (1 time-of-use), 5 IESCO/LESCO AMI layout (1 folded photo with handwriting), 1 older LESCO; no net-metered or meter-change bills. AMI mapping chosen (record 008). Prompt v1 + `npm run eval`: 128/128 Level 1 fields on 8 golden bills for sol, astra and terra; only history cells on the low-res IESCO_0004 photo differ (record 003). `high` detail kept. Golden spot-check pending (🧑).

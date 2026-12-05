@@ -13,7 +13,7 @@ function text(s: string | null): string | null {
 }
 
 /** Guide §5.3: skip lines printed blank or as 0. Subsidies are recorded as negative (§5.4). */
-function lineItems<T extends { label: string; amount: string | null; type: string }>(items: T[]) {
+export function lineItems<T extends { label: string; amount: string | null; type: string }>(items: T[]) {
   return items.flatMap(({ amount, ...rest }) => {
     const n = parseAmount(amount);
     if (n == null || n === 0) return [];

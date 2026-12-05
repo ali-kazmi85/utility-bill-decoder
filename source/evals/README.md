@@ -28,7 +28,11 @@ npm run eval                                  # all golden bills
 npm run eval -- --bills KESC_0008,LESCO_0006  # a subset
 npm run eval -- --model gpt-6.2-astra --detail original
 npm run eval -- --rescore .cache/eval/<run>   # re-score saved extractions after a golden-file fix
+npm run eval -- --verify                      # full pipeline (record 004): first read → second read → reconcile
+npm run eval -- --verify --degrade mild       # same on degraded copies of the images (mild | harsh)
 ```
+
+With `--verify`, each bill shows the first-read score next to the verified score, and the run lists every disputed field with both reads, how it was resolved and whether the result matches the golden value (✓/✗, `?` when the golden file doesn't score it).
 
 Each run prints per-bill scores, per-field accuracy and every mismatch, then saves a summary to `results/<run>.json`. Raw extractions go to `.cache/eval/<run>/` (git-ignored).
 

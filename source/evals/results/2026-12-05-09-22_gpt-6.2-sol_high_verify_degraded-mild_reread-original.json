@@ -1,0 +1,985 @@
+{
+  "run": "2026-12-05-09-22_gpt-6.2-sol_high_verify_degraded-mild_reread-original",
+  "model": "gpt-6.2-sol",
+  "detail": "high",
+  "reasoningEffort": null,
+  "verify": true,
+  "degraded": "mild",
+  "promptVersion": "1",
+  "date": "2026-12-05T09:23:08.119Z",
+  "failedCalls": 0,
+  "tokens": {
+    "in": 42773,
+    "out": 12678
+  },
+  "avgSeconds": 20.2,
+  "summary": {
+    "overall": {
+      "correct": 255,
+      "total": 322
+    },
+    "level1": {
+      "correct": 117,
+      "total": 128
+    },
+    "byField": {
+      "provider": {
+        "correct": 8,
+        "total": 8
+      },
+      "tariff": {
+        "correct": 5,
+        "total": 6
+      },
+      "sanctioned_load_kw": {
+        "correct": 3,
+        "total": 5
+      },
+      "bill_month": {
+        "correct": 6,
+        "total": 6
+      },
+      "reading_date": {
+        "correct": 5,
+        "total": 6
+      },
+      "issue_date": {
+        "correct": 5,
+        "total": 6
+      },
+      "due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "previous_reading": {
+        "correct": 7,
+        "total": 8
+      },
+      "current_reading": {
+        "correct": 7,
+        "total": 8
+      },
+      "units_consumed": {
+        "correct": 8,
+        "total": 8
+      },
+      "charges": {
+        "correct": 7,
+        "total": 8
+      },
+      "total_charges": {
+        "correct": 7,
+        "total": 8
+      },
+      "taxes": {
+        "correct": 8,
+        "total": 8
+      },
+      "total_taxes": {
+        "correct": 7,
+        "total": 8
+      },
+      "current_bill": {
+        "correct": 6,
+        "total": 7
+      },
+      "arrears": {
+        "correct": 7,
+        "total": 7
+      },
+      "payable_within_due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "payable_after_due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "extra.net_metered": {
+        "correct": 8,
+        "total": 8
+      },
+      "extra.fpa_month": {
+        "correct": 6,
+        "total": 7
+      },
+      "history.units": {
+        "correct": 56,
+        "total": 73
+      },
+      "history.billed_amount": {
+        "correct": 31,
+        "total": 53
+      },
+      "history.payment": {
+        "correct": 37,
+        "total": 53
+      }
+    },
+    "byBill": {
+      "IESCO_0004": {
+        "correct": 13,
+        "total": 56
+      },
+      "KESC_0004": {
+        "correct": 39,
+        "total": 39
+      },
+      "KESC_0008": {
+        "correct": 39,
+        "total": 39
+      },
+      "LESCO_0005": {
+        "correct": 53,
+        "total": 53
+      },
+      "LESCO_0006": {
+        "correct": 32,
+        "total": 56
+      },
+      "IESCO_netmeter_sample_2025-05": {
+        "correct": 19,
+        "total": 19
+      },
+      "LESCO_netmeter_sample_2024-07": {
+        "correct": 10,
+        "total": 10
+      },
+      "LESCO_netmeter_sample_2026-07": {
+        "correct": 50,
+        "total": 50
+      }
+    }
+  },
+  "verification": {
+    "firstRead": {
+      "correct": 116,
+      "total": 128
+    },
+    "verified": {
+      "correct": 117,
+      "total": 128
+    },
+    "byResolution": {
+      "agreed": 138,
+      "reread": 5,
+      "check": 1
+    },
+    "disputes": [
+      {
+        "bill": "IESCO_0004",
+        "field": "tariff",
+        "resolution": "reread",
+        "first": "A-1a(01)",
+        "second": "A-1A(01)",
+        "reread": "A-1A(01)",
+        "final": "A-1A(01)",
+        "firstCorrect": false,
+        "finalCorrect": true
+      },
+      {
+        "bill": "IESCO_0004",
+        "field": "due_date",
+        "resolution": "reread",
+        "first": "2026-10-08",
+        "second": "2026-10-06",
+        "reread": "2026-10-08",
+        "final": "2026-10-08",
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "IESCO_0004",
+        "field": "current_bill",
+        "resolution": "reread",
+        "first": 3288,
+        "second": null,
+        "reread": 3288,
+        "final": 3288,
+        "firstCorrect": false,
+        "finalCorrect": false
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "reading_date",
+        "resolution": "reread",
+        "first": "2026-08-26",
+        "second": null,
+        "reread": "2026-08-26",
+        "final": "2026-08-26",
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "payable_after_due_date",
+        "resolution": "check",
+        "first": 45263,
+        "second": 45265,
+        "final": 45263,
+        "firstCorrect": true,
+        "finalCorrect": true
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "sanctioned_load_kw",
+        "resolution": "reread",
+        "first": null,
+        "second": 7,
+        "reread": 7,
+        "final": 7,
+        "firstCorrect": null,
+        "finalCorrect": null
+      }
+    ],
+    "flagged": [
+      {
+        "bill": "IESCO_0004",
+        "field": "tariff",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "IESCO_0004",
+        "field": "due_date",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "IESCO_0004",
+        "field": "current_bill",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "reading_date",
+        "confidence": "medium",
+        "note": null
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "sanctioned_load_kw",
+        "confidence": "medium",
+        "note": null
+      }
+    ],
+    "otherDisagreements": [
+      {
+        "bill": "IESCO_0004",
+        "field": "history.2025-09.units",
+        "first": 33,
+        "second": null,
+        "final": 33,
+        "resolution": "reread",
+        "reread": 33
+      },
+      {
+        "bill": "IESCO_0004",
+        "field": "history.2026-02.units",
+        "first": null,
+        "second": 116,
+        "final": 116,
+        "resolution": "reread",
+        "reread": 116
+      },
+      {
+        "bill": "IESCO_0004",
+        "field": "history.2026-07.payment",
+        "first": null,
+        "second": 0,
+        "final": 0,
+        "resolution": "reread",
+        "reread": 0
+      },
+      {
+        "bill": "IESCO_0004",
+        "field": "history.2026-08.units",
+        "first": null,
+        "second": 47,
+        "final": 47,
+        "resolution": "reread",
+        "reread": 47
+      },
+      {
+        "bill": "KESC_0004",
+        "field": "history.2026-04.units",
+        "first": 288,
+        "second": 298,
+        "final": 298,
+        "resolution": "reread",
+        "reread": 298
+      },
+      {
+        "bill": "KESC_0008",
+        "field": "history.2025-08.units",
+        "first": 208,
+        "second": 203,
+        "final": 203,
+        "resolution": "reread",
+        "reread": 203
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "history.2025-07.units",
+        "first": null,
+        "second": 781,
+        "final": 781,
+        "resolution": "reread",
+        "reread": 781
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "history.2025-09.units",
+        "first": -142,
+        "second": 142,
+        "final": -142,
+        "resolution": "reread",
+        "reread": -142
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "history.2026-01.units",
+        "first": 359,
+        "second": -359,
+        "final": 359,
+        "resolution": "reread",
+        "reread": 359
+      },
+      {
+        "bill": "LESCO_0005",
+        "field": "history.2026-01.billed_amount",
+        "first": null,
+        "second": -8052,
+        "final": -8052,
+        "resolution": "reread",
+        "reread": -8052
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2025-09.units",
+        "first": 487,
+        "second": 407,
+        "final": 487,
+        "resolution": "reread",
+        "reread": 487
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2025-10.units",
+        "first": 145,
+        "second": 243,
+        "final": 243,
+        "resolution": "reread",
+        "reread": 243
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2025-10.billed_amount",
+        "first": 14636,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2025-11.units",
+        "first": 176,
+        "second": 166,
+        "final": 166,
+        "resolution": "reread",
+        "reread": 166
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2025-12.units",
+        "first": 166,
+        "second": null,
+        "final": null,
+        "resolution": "reread",
+        "reread": null
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-01.units",
+        "first": 124,
+        "second": 154,
+        "final": 154,
+        "resolution": "reread",
+        "reread": 154
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-02.units",
+        "first": null,
+        "second": 187,
+        "final": 187,
+        "resolution": "reread",
+        "reread": 187
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-02.billed_amount",
+        "first": null,
+        "second": 12775,
+        "final": 12775,
+        "resolution": "reread",
+        "reread": 12775
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-03.billed_amount",
+        "first": null,
+        "second": 31115,
+        "final": 31115,
+        "resolution": "reread",
+        "reread": 31115
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-04.units",
+        "first": 254,
+        "second": 264,
+        "final": 264,
+        "resolution": "reread",
+        "reread": 264
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-04.billed_amount",
+        "first": 17909,
+        "second": 17099,
+        "final": 17099,
+        "resolution": "reread",
+        "reread": 17099
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-05.units",
+        "first": 204,
+        "second": 434,
+        "final": 434,
+        "resolution": "reread",
+        "reread": 434
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-05.payment",
+        "first": null,
+        "second": 48257,
+        "final": 48257,
+        "resolution": "reread",
+        "reread": 48257
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-06.units",
+        "first": 302,
+        "second": null,
+        "final": 302,
+        "resolution": "reread",
+        "reread": 302
+      },
+      {
+        "bill": "LESCO_0006",
+        "field": "history.2026-07.units",
+        "first": 301,
+        "second": 223,
+        "final": 223,
+        "resolution": "reread",
+        "reread": 223
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-05.units",
+        "first": 262,
+        "second": null,
+        "final": 262,
+        "resolution": "reread",
+        "reread": 262
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-06.billed_amount",
+        "first": 42010,
+        "second": null,
+        "final": 42010,
+        "resolution": "reread",
+        "reread": 42010
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-06.payment",
+        "first": 42010,
+        "second": null,
+        "final": 42010,
+        "resolution": "reread",
+        "reread": 42010
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-08.billed_amount",
+        "first": null,
+        "second": 39448,
+        "final": 39448,
+        "resolution": "reread",
+        "reread": 39448
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-08.payment",
+        "first": null,
+        "second": 39448,
+        "final": 39448,
+        "resolution": "reread",
+        "reread": 39448
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-10.units",
+        "first": null,
+        "second": 191,
+        "final": 191,
+        "resolution": "reread",
+        "reread": 191
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-11.billed_amount",
+        "first": null,
+        "second": 5548,
+        "final": 5548,
+        "resolution": "reread",
+        "reread": 5548
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-11.payment",
+        "first": null,
+        "second": 5548,
+        "final": 5548,
+        "resolution": "reread",
+        "reread": 5548
+      },
+      {
+        "bill": "IESCO_netmeter_sample_2025-05",
+        "field": "history.2024-12.units",
+        "first": 64,
+        "second": 84,
+        "final": 64,
+        "resolution": "reread",
+        "reread": 64
+      }
+    ],
+    "rereadCalls": 6,
+    "unverified": []
+  },
+  "bills": [
+    {
+      "bill_id": "IESCO_0004",
+      "correct": 13,
+      "total": 56,
+      "mismatches": [
+        {
+          "field": "sanctioned_load_kw",
+          "expected": 3,
+          "actual": null
+        },
+        {
+          "field": "reading_date",
+          "expected": "2026-09-25",
+          "actual": null
+        },
+        {
+          "field": "issue_date",
+          "expected": "2026-09-26",
+          "actual": null
+        },
+        {
+          "field": "previous_reading",
+          "expected": 9301,
+          "actual": null
+        },
+        {
+          "field": "current_reading",
+          "expected": 9459,
+          "actual": null
+        },
+        {
+          "field": "charges",
+          "expected": [
+            {
+              "type": "energy",
+              "amount": 6102
+            },
+            {
+              "type": "subsidy",
+              "amount": -3332
+            }
+          ],
+          "actual": [],
+          "missing": [
+            {
+              "type": "energy",
+              "amount": 6102
+            },
+            {
+              "type": "subsidy",
+              "amount": -3332
+            }
+          ],
+          "extra": []
+        },
+        {
+          "field": "total_charges",
+          "expected": 2770,
+          "actual": null
+        },
+        {
+          "field": "total_taxes",
+          "expected": 498,
+          "actual": null
+        },
+        {
+          "field": "current_bill",
+          "expected": 3267,
+          "actual": 3288
+        },
+        {
+          "field": "extra.fpa_month",
+          "expected": "2026-07",
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.units",
+          "expected": 20,
+          "actual": 33
+        },
+        {
+          "field": "history.2025-09.billed_amount",
+          "expected": 215,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.payment",
+          "expected": 215,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.units",
+          "expected": 163,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.billed_amount",
+          "expected": 1930,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.payment",
+          "expected": 1930,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.units",
+          "expected": 148,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.billed_amount",
+          "expected": 1971,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.payment",
+          "expected": 1971,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.units",
+          "expected": 102,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.billed_amount",
+          "expected": 1357,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.payment",
+          "expected": 1357,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.units",
+          "expected": 105,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.billed_amount",
+          "expected": 1415,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.payment",
+          "expected": 1415,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.billed_amount",
+          "expected": 2016,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.payment",
+          "expected": 2016,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.units",
+          "expected": 104,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.billed_amount",
+          "expected": 2665,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.payment",
+          "expected": 2665,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.units",
+          "expected": 133,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.billed_amount",
+          "expected": 3130,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.payment",
+          "expected": 3130,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.units",
+          "expected": 176,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.billed_amount",
+          "expected": 3634,
+          "actual": null
+        },
+        {
+          "field": "history.2026-05.payment",
+          "expected": 3634,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.units",
+          "expected": 197,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.billed_amount",
+          "expected": 894,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.payment",
+          "expected": 3600,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.units",
+          "expected": 110,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.billed_amount",
+          "expected": 566,
+          "actual": null
+        },
+        {
+          "field": "history.2026-08.billed_amount",
+          "expected": 3198,
+          "actual": null
+        },
+        {
+          "field": "history.2026-08.payment",
+          "expected": 3198,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "KESC_0004",
+      "correct": 39,
+      "total": 39,
+      "mismatches": []
+    },
+    {
+      "bill_id": "KESC_0008",
+      "correct": 39,
+      "total": 39,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_0005",
+      "correct": 53,
+      "total": 53,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_0006",
+      "correct": 32,
+      "total": 56,
+      "mismatches": [
+        {
+          "field": "tariff",
+          "expected": "A-2a(04)",
+          "actual": null
+        },
+        {
+          "field": "sanctioned_load_kw",
+          "expected": 1,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.units",
+          "expected": 440,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.billed_amount",
+          "expected": 52906,
+          "actual": null
+        },
+        {
+          "field": "history.2025-08.payment",
+          "expected": 52906,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.units",
+          "expected": 407,
+          "actual": 487
+        },
+        {
+          "field": "history.2025-09.billed_amount",
+          "expected": 23954,
+          "actual": null
+        },
+        {
+          "field": "history.2025-09.payment",
+          "expected": 25632,
+          "actual": null
+        },
+        {
+          "field": "history.2025-10.billed_amount",
+          "expected": 15558,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.billed_amount",
+          "expected": 27502,
+          "actual": null
+        },
+        {
+          "field": "history.2025-11.payment",
+          "expected": 27502,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.units",
+          "expected": 206,
+          "actual": null
+        },
+        {
+          "field": "history.2025-12.billed_amount",
+          "expected": 13486,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.units",
+          "expected": 124,
+          "actual": 154
+        },
+        {
+          "field": "history.2026-01.billed_amount",
+          "expected": 23089,
+          "actual": null
+        },
+        {
+          "field": "history.2026-01.payment",
+          "expected": 23089,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.units",
+          "expected": 257,
+          "actual": null
+        },
+        {
+          "field": "history.2026-03.payment",
+          "expected": 31692,
+          "actual": null
+        },
+        {
+          "field": "history.2026-04.billed_amount",
+          "expected": 17999,
+          "actual": 17099
+        },
+        {
+          "field": "history.2026-05.billed_amount",
+          "expected": 47317,
+          "actual": null
+        },
+        {
+          "field": "history.2026-06.units",
+          "expected": 350,
+          "actual": 302
+        },
+        {
+          "field": "history.2026-06.billed_amount",
+          "expected": 22523,
+          "actual": null
+        },
+        {
+          "field": "history.2026-07.units",
+          "expected": 225,
+          "actual": 223
+        },
+        {
+          "field": "history.2026-07.billed_amount",
+          "expected": 38441,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "IESCO_netmeter_sample_2025-05",
+      "correct": 19,
+      "total": 19,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2024-07",
+      "correct": 10,
+      "total": 10,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2026-07",
+      "correct": 50,
+      "total": 50,
+      "mismatches": []
+    }
+  ]
+}
