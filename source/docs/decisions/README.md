@@ -1,0 +1,14 @@
+# Decision records
+
+Short records of the key design decisions for the Utility Bill Decoder (10P App Challenge 001).
+Each record covers the context, the options considered, the decision, the evidence behind it and its consequences.
+
+| # | Decision | Status |
+|---|----------|--------|
+| [001](001-architecture.md) | Pipeline: vision extraction → validation → deterministic calculations → LLM phrasing | Accepted |
+| [002](002-tech-stack.md) | Tech stack: Next.js + TypeScript, deployed on Vercel | Accepted |
+| [003](003-model-selection.md) | Models: `gpt-6.2-sol` extraction, `gpt-6.2-astra` verification, `gpt-5.4-mini` phrasing | Accepted |
+| [004](004-verification.md) | Verification: arithmetic checks, second read on an enhanced image, targeted re-reads, null fallback | Accepted |
+| [005](005-net-metered-and-meter-change-bills.md) | Net-metered bills and meter changes: readings, units, registers and history | Accepted |
+
+Status values: **Accepted**, **Open**, **Superseded by NNN**.
