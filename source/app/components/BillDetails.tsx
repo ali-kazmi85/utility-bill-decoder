@@ -189,15 +189,19 @@ function LineTable({ kind, rows, labels, total, empty, totalLabel, mark }: {
       <thead>
         <tr>
           <th>Line on your bill</th>
-          <th>Kind</th>
+          <th className="kind-col">Kind</th>
           <th className="num">PKR</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((c, i) => (
           <tr key={i}>
-            <td>{c.label}</td>
-            <td>{labels[c.type] ?? c.type}</td>
+            <td>
+              {c.label}
+              {/* Narrow screens drop the Kind column and show it under the line instead. */}
+              <span className="kind-inline">{labels[c.type] ?? c.type}</span>
+            </td>
+            <td className="kind-col">{labels[c.type] ?? c.type}</td>
             <td className="num">{amount(c.amount)}</td>
           </tr>
         ))}
@@ -211,9 +215,10 @@ function LineTable({ kind, rows, labels, total, empty, totalLabel, mark }: {
       </tbody>
       <tfoot>
         <tr>
-          <td colSpan={2}>
+          <td>
             {totalLabel} {mark}
           </td>
+          <td className="kind-col" />
           <td className="num">{show(total, amount)}</td>
         </tr>
       </tfoot>

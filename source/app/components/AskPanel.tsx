@@ -86,11 +86,12 @@ function QuestionButton({ id, q, then }: { id: QuestionId; q: Questions; then?: 
   );
 }
 
+/** Scrolls to the newest answer (the thread lists newest first), not just the section, so a phone shows it. */
 function goToAnswers() {
-  document.getElementById("ask")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  (document.querySelector("#ask .qa") ?? document.getElementById("ask"))?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
-/** A few questions right under the amount payable; asking one jumps to the answer. */
+/** A few questions right under the amount payable; asking one (here or in the full list) jumps to the answer. */
 export function QuickQuestions({ q }: { q: Questions }) {
   return (
     <div className="quick-top">
@@ -131,12 +132,6 @@ export function AskPanel({ q }: { q: Questions }) {
       </div>
       <p>Answers use only what&apos;s printed on your bill. Every number is worked out in code, and estimates say how they were made.</p>
 
-      <div className="quick" role="group" aria-label="Suggested questions">
-        {QUESTION_IDS.map((id) => (
-          <QuestionButton key={id} id={id} q={q} />
-        ))}
-      </div>
-
       <form className="ask-form" onSubmit={submit}>
         <label htmlFor="question" className="sr-only">
           Your question
@@ -144,7 +139,7 @@ export function AskPanel({ q }: { q: Questions }) {
         <input
           id="question"
           className="input"
-          placeholder="For example: how much GST am I paying?"
+          placeholder="How much GST am I paying?"
           value={text}
           maxLength={500}
           onChange={(e) => setText(e.target.value)}
@@ -176,6 +171,13 @@ export function AskPanel({ q }: { q: Questions }) {
           </li>
         ))}
       </ol>
+
+      <p className="quick-top-label">{q.entries.length ? "More questions" : "Or pick a question"}</p>
+      <div className="quick" role="group" aria-label="Suggested questions">
+        {QUESTION_IDS.map((id) => (
+          <QuestionButton key={id} id={id} q={q} then={() => setTimeout(goToAnswers, 50)} />
+        ))}
+      </div>
     </section>
   );
 }
