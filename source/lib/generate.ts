@@ -4,7 +4,8 @@
  * building a validated level1.csv.
  */
 import path from "node:path";
-import { fillLevel1, validateLevel1Csv } from "./csv";
+import { fillLevel1, fillLevel2, validateLevel1Csv, validateLevel2Csv, type CsvRow } from "./csv";
+import { STANDARD_QUESTIONS, type QuestionId } from "./level2/calculators";
 import type { Level1 } from "./schema";
 
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".tif", ".tiff"]);
@@ -51,5 +52,26 @@ export function buildLevel1Csv(template: string, level1ByBill: Record<string, Le
   const csv = fillLevel1(template, json);
   const problems = validateLevel1Csv(csv, template);
   if (problems.length) throw new Error(`level1.csv is not valid:\n  ${problems.join("\n  ")}`);
+  return csv;
+}
+
+const squash = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
+
+/** The calculator for a level2.csv row; throws if the id is unknown or its question text differs from the standard one. */
+export function questionIdFor(row: { question_id?: string; question?: string }): QuestionId {
+  const id = (row.question_id ?? "") as QuestionId;
+  const expected = STANDARD_QUESTIONS[id];
+  if (!expected) throw new Error(`Unknown question_id "${row.question_id}": no calculator for it.`);
+  if (squash(expected) !== squash(row.question ?? "")) {
+    throw new Error(`Question ${id} in the template doesn't match the standard question:\n  template: ${row.question}\n  expected: ${expected}`);
+  }
+  return id;
+}
+
+/** level2.csv from the template and an answer per row; throws if the result isn't valid. */
+export function buildLevel2Csv(template: string, answerFor: (row: CsvRow) => string | undefined): string {
+  const csv = fillLevel2(template, answerFor);
+  const problems = validateLevel2Csv(csv, template);
+  if (problems.length) throw new Error(`level2.csv is not valid:\n  ${problems.join("\n  ")}`);
   return csv;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLevel1Csv, cacheIsFresh, matchBillImages } from "./generate";
+import { buildLevel1Csv, buildLevel2Csv, cacheIsFresh, matchBillImages, questionIdFor } from "./generate";
 import type { Level1 } from "./schema";
 
 const level1 = (over: Partial<Level1> = {}): Level1 => ({
@@ -97,5 +97,25 @@ describe("buildLevel1Csv", () => {
   it("throws when a result doesn't match the Level 1 schema", () => {
     const bad = { ...level1(), extra: 1 } as unknown as Level1;
     expect(() => buildLevel1Csv(template, { KESC_0002: bad, IESCO_0002: level1() })).toThrow(/KESC_0002/);
+  });
+});
+
+describe("Level 2 helpers", () => {
+  const template = [
+    "bill_id,question_id,question,answer",
+    "A,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,",
+    'A,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",',
+  ].join("\n") + "\n";
+
+  it("questionIdFor maps template rows to the standard calculators, checking the text", () => {
+    expect(questionIdFor({ question_id: "Q3", question: "How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?" })).toBe("Q3");
+    expect(() => questionIdFor({ question_id: "Q3", question: "Something else?" })).toThrow(/doesn't match/);
+    expect(() => questionIdFor({ question_id: "Q99", question: "?" })).toThrow(/Unknown/);
+  });
+
+  it("buildLevel2Csv fills every answer and validates", () => {
+    const csv = buildLevel2Csv(template, (row) => `Answer for ${row.bill_id}/${row.question_id}, with "quotes".`);
+    expect(csv).toContain('"Answer for A/Q1, with ""quotes"".');
+    expect(() => buildLevel2Csv(template, () => "")).toThrow(/empty/);
   });
 });

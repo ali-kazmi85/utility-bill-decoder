@@ -5,21 +5,29 @@
  *   npm run generate -- --only KESC_0002,LESCO_0001
  *   npm run generate -- --fresh                   # ignore cached extractions
  *   npm run generate -- --bills <dir> --templates <dir> --out <dir>
+ *   npm run generate -- --draft-only                # Level 2 without the phrasing model
  *
  * Every bill goes through the verified pipeline (record 004). Results are cached in
  * .cache/generate/<bill_id>.json, keyed by image hash, prompt versions and models, so
  * a re-run only reads bills that changed; Level 2 (M6) reuses the same cache.
  * A review of disputes, failing checks and flagged fields is printed and saved to
  * .cache/generate/review.json. If any bill fails, no CSV is written.
+ *
+ * Level 2 (record 009): each template question is mapped to its calculator, the facts
+ * are phrased by the answer model and guarded, falling back to the draft answer.
+ * Answers are cached in .cache/generate/answers/<bill_id>.json, keyed by facts,
+ * prompt version and model; a summary goes to .cache/generate/level2-review.json.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { getModel } from "../lib/config";
-import { parseCsv, validateLevel1Csv } from "../lib/csv";
+import { parseCsv, validateLevel1Csv, validateLevel2Csv } from "../lib/csv";
 import { providerFromFileName } from "../lib/extract";
-import { buildLevel1Csv, cacheIsFresh, matchBillImages, type CacheKey } from "../lib/generate";
+import { buildLevel1Csv, buildLevel2Csv, cacheIsFresh, matchBillImages, questionIdFor, type CacheKey } from "../lib/generate";
+import { makePhraser, phraseFacts, type Answer, type Phrase } from "../lib/level2/answer";
+import { computeFacts } from "../lib/level2/calculators";
 import { loadPrompt } from "../lib/prompts";
 import type { Level1 } from "../lib/schema";
 import { verifyBill, type VerifiedExtraction } from "../lib/verify";
@@ -35,6 +43,7 @@ const { values: args } = parseArgs({
     only: { type: "string" },
     fresh: { type: "boolean", default: false },
     concurrency: { type: "string", default: "3" },
+    "draft-only": { type: "boolean", default: false },
   },
 });
 
@@ -86,6 +95,15 @@ async function main() {
   const template1 = readFileSync(template1Path, "utf8");
   const billIds = parseCsv(template1).rows.map((r) => r.bill_id);
   const wanted = args.only ? new Set(args.only.split(",").map((s) => s.trim())) : null;
+
+  // Check the Level 2 template before spending any API calls.
+  const template2Path = path.join(args.templates, "level2.csv");
+  const template2 = readFileSync(template2Path, "utf8");
+  const rows2 = parseCsv(template2).rows;
+  for (const row of rows2) {
+    questionIdFor(row);
+    if (!billIds.includes(row.bill_id)) throw new Error(`level2.csv row for ${row.bill_id}/${row.question_id}: bill not in level1.csv`);
+  }
 
   const match = matchBillImages(billIds, readdirSync(args.bills));
   if (match.missing.length || match.ambiguous.length) {
@@ -161,6 +179,67 @@ async function main() {
   const problems = validateLevel1Csv(readFileSync(outPath, "utf8"), template1);
   if (problems.length) throw new Error(`Written level1.csv is not valid:\n  ${problems.join("\n  ")}`);
   console.log(`\nWrote ${path.relative(REPO_ROOT, outPath)}: ${done.length} rows, valid. Review saved to ${path.relative(REPO_ROOT, path.join(CACHE_DIR, "review.json"))}`);
+
+  await level2(rows2, template2, Object.fromEntries(done.map((r) => [r.id, r.result])));
+}
+
+const ANSWER_DIR = path.join(CACHE_DIR, "answers");
+
+interface AnswerCacheEntry {
+  key: string;
+  answer: Omit<Answer, "facts">;
+}
+
+async function level2(rows: ReturnType<typeof parseCsv>["rows"], template: string, results: Record<string, VerifiedExtraction>) {
+  const draftOnly = args["draft-only"];
+  const prompt = loadPrompt("answer", APP_ROOT).version;
+  const model = draftOnly ? "draft-only" : getModel("answer");
+  const phrase: Phrase | null = draftOnly ? null : makePhraser({ root: APP_ROOT });
+  mkdirSync(ANSWER_DIR, { recursive: true });
+  console.log(`\nLevel 2: ${rows.length} questions; ${draftOnly ? "draft answers only" : `phrasing with ${model}, prompt answer v${prompt}`}`);
+
+  const caches: Record<string, Record<string, AnswerCacheEntry>> = {};
+  for (const id of Object.keys(results)) {
+    const p = path.join(ANSWER_DIR, `${id}.json`);
+    caches[id] = existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : {};
+  }
+
+  let cached = 0;
+  const answers = await pool(rows, 6, async (row) => {
+    const facts = computeFacts(results[row.bill_id].bill, questionIdFor(row));
+    const key = createHash("sha256").update(JSON.stringify({ facts, prompt, model })).digest("hex");
+    const hit = caches[row.bill_id][row.question_id];
+    if (hit && hit.key === key && !args.fresh) {
+      cached++;
+      return { row, answer: { ...hit.answer, facts } as Answer };
+    }
+    const answer: Answer = phrase
+      ? await phraseFacts(facts, phrase)
+      : { question_id: facts.question_id, answer: facts.draft, source: "draft", problems: [], facts };
+    const stored: Partial<Answer> = { ...answer };
+    delete stored.facts;
+    caches[row.bill_id][row.question_id] = { key, answer: stored as AnswerCacheEntry["answer"] };
+    return { row, answer };
+  });
+  for (const [id, c] of Object.entries(caches)) writeFileSync(path.join(ANSWER_DIR, `${id}.json`), JSON.stringify(c, null, 2) + "\n");
+
+  const byRow = new Map(answers.map((a) => [`${a.row.bill_id}/${a.row.question_id}`, a.answer]));
+  const csv = buildLevel2Csv(template, (row) => byRow.get(`${row.bill_id}/${row.question_id}`)?.answer);
+  const outPath = path.join(args.out, "level2.csv");
+  writeFileSync(outPath, csv, "utf8");
+  const problems = validateLevel2Csv(readFileSync(outPath, "utf8"), template);
+  if (problems.length) throw new Error(`Written level2.csv is not valid:\n  ${problems.join("\n  ")}`);
+
+  const sources = { model: 0, model_retry: 0, draft: 0 };
+  for (const { answer } of answers) sources[answer.source]++;
+  const unavailable = answers.filter((a) => !a.answer.facts.available).map((a) => `${a.row.bill_id}/${a.row.question_id}`);
+  const flagged = answers.filter((a) => a.answer.problems.length).map((a) => ({ id: `${a.row.bill_id}/${a.row.question_id}`, source: a.answer.source, problems: a.answer.problems }));
+  writeFileSync(path.join(CACHE_DIR, "level2-review.json"), JSON.stringify({ date: new Date().toISOString(), prompt, model, sources, unavailable, flagged }, null, 2) + "\n");
+
+  console.log(`  answers: ${sources.model} model, ${sources.model_retry} after retry, ${sources.draft} draft fallback (${cached} cached)`);
+  if (unavailable.length) console.log(`  bill lacks the data for: ${unavailable.join(", ")}`);
+  for (const f of flagged) console.log(`  ${f.id} → ${f.source}: ${f.problems.join(" | ")}`);
+  console.log(`Wrote ${path.relative(REPO_ROOT, outPath)}: ${rows.length} rows, valid.`);
 }
 
 main().catch((err) => {

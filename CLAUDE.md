@@ -22,6 +22,7 @@ Check it at the start of a session. When a task is done, tick it, update the mil
 - OpenAI only. Model names come from env vars: extraction `gpt-6.2-sol`, verification `gpt-6.2-astra`, phrasing `gpt-5.4-mini`. ([003](source/docs/decisions/003-model-selection.md))
 - Net-metered and meter-change bills follow [005](source/docs/decisions/005-net-metered-and-meter-change-bills.md).
 - Which printed line maps to which Level 1 field, per layout (KE, IESCO/LESCO AMI, older LESCO), follows [008](source/docs/decisions/008-level1-layout-mapping.md).
+- Level 2 question interpretations, facts, guards and fallback follow [009](source/docs/decisions/009-level2-answers.md).
 - Branding ([007](source/docs/decisions/007-branding.md)):
   - All UI follows [`source/docs/brand.md`](source/docs/brand.md) (10Pearls Indigo V2 for web): tokens, type, mesh, wave-dots, icons, logo, voice, brand checklist.
   - Never commit Avenir font files.
@@ -43,7 +44,7 @@ Run from `source/` (Node 24+, Next.js 16.5; read `source/AGENTS.md`: check `node
 - `npm run lint`: ESLint
 - `npm run build`: production build
 - `npm run eval`: extraction eval on the golden bills (`-- --bills A,B`, `--model`, `--detail`, `--effort`, `--rescore .cache/eval/<run>`; `--verify` for the full verified pipeline, `--degrade mild|harsh` for degraded copies); results in `evals/results/`
-- `npm run generate`: verified extraction of `context/test/bills` → `output/level1.csv` (`-- --only A,B`, `--fresh` to ignore the cache, `--bills/--templates/--out <dir>`); cached extractions and `review.json` in `.cache/generate/`
+- `npm run generate`: verified extraction of `context/test/bills` → `output/level1.csv`, then Level 2 answers → `output/level2.csv` (`-- --only A,B`, `--fresh` to ignore the caches, `--draft-only` for Level 2 without the phrasing model, `--bills/--templates/--out <dir>`); caches, `review.json` and `level2-review.json` in `.cache/generate/`
 
 ## Non-negotiable rules (from the participant guide)
 

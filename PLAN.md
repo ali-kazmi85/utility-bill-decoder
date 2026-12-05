@@ -18,7 +18,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 | M3 | Extraction v1 + eval set | Sat 21:00 | ✅ |
 | M4 | Verification: checks, second read, reconciliation | Sat 23:59 | ✅ |
 | M5 | **Level 1 CSV generated** for the test bills | Sun 01:00 | ✅ |
-| M6 | **Level 2**: calculators, phrasing, guards, `level2.csv` | Sun 12:00 | ⬜ |
+| M6 | **Level 2**: calculators, phrasing, guards, `level2.csv` | Sun 12:00 | ✅ |
 | M7 | Web app | Sun 17:00 | ⬜ |
 | M8 | Public GitHub repo + Vercel deployment | Sun 19:00 | ⬜ |
 | M9 | Submission package: README, trajectory, demo, final checks | Sun 22:00 | ⬜ |
@@ -83,14 +83,14 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] Review the disagreement log for the test run; fix systematic prompt issues (re-measure on the eval set, not on the test bills)
 - [x] Commit `output/level1.csv`
 
-## M6 — Level 2
+## M6 — Level 2 ✅
 
-- [ ] Calculators for Q1–Q12, test-first, seeded with the guide's KESC_0008 examples and the net-metering edge cases
-- [ ] Facts → phrasing prompt (`prompts/answer.md`); answers say when they are estimates and when information isn't available
-- [ ] Guards: numbers ⊆ facts, no personal identifiers, no empty answers; regenerate once, then template fallback
-- [ ] Extend `generate` to write `output/level2.csv` (120 rows)
-- [ ] Read a sample of answers across providers for tone and correctness
-- [ ] Commit `output/level2.csv`
+- [x] Calculators for Q1–Q12, test-first, seeded with the guide's KESC_0008 examples and the net-metering edge cases
+- [x] Facts → phrasing prompt (`prompts/answer.md`); answers say when they are estimates and when information isn't available
+- [x] Guards: numbers ⊆ facts, no personal identifiers, no empty answers; regenerate once, then template fallback
+- [x] Extend `generate` to write `output/level2.csv` (120 rows)
+- [x] Read a sample of answers across providers for tone and correctness
+- [x] Commit `output/level2.csv`
 
 ## M7 — Web app
 
@@ -137,6 +137,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 15:00**: M6 done. Interpretations agreed with the user and recorded in record 009 (12 months before the bill month; Q9 = bill month + 2 before; Q10 = 12-month average + same month last year; Q11 KE = cost per unit × average units; Q12 = this bill's month). `lib/level2/`: calculators (facts + deterministic draft), guards (numbers ⊆ facts, identifiers, English), phrasing with `prompts/answer.md` v2, retry once then draft fallback. `generate` writes `output/level2.csv` (120 rows, validated); answers cached in `.cache/generate/answers/`; `--draft-only` runs without the model. 120/120 model answers passed guards first time. Found and handled: IESCO history amounts include carried-forward unpaid bills (Q8/Q11). Next: M7.
 - **Sat 14:36**: M5 done. `npm run generate` (`scripts/generate.ts`, helpers in `lib/generate.ts`): template + bills folder → verified pipeline per bill → `output/level1.csv`, validated after writing; extractions cached in `source/.cache/generate/` (keyed by image hash, prompt versions, models) for Level 2; review saved to `review.json`. Test run: 10/10 bills verified, no Level 1 disputes; two independent runs gave identical Level 1 output. Systematic issue found: the readings check failed on all 3 IESCO bills (AMI meters print decimal readings, whole units) → check now accepts the difference rounded up or down when readings are fractional (record 004). IESCO_0002 history cells (low-res photo) disagree between reads and are settled by re-read: watch in M6. 198 tests pass. Next: M6.
 - **Sat 14:23**: M4 done. `lib/checks.ts` (7 checks, layout-aware, no false failures on the 8 eval bills), `enhanceImage` (deskew/contrast/sharpen/upscale), second read in parallel (~20 s/bill), `lib/reconcile.ts` (check → targeted re-read with zoomed quadrant crops → `null`), extended to history/FPA/net-metering values for Level 2; `prompts/reread.md` v1. Eval `--verify`: clean 128/128 Level 1, all values 319 → **322/322**; mild-degraded 116 → 117 Level 1, 241 → 255 all values; no correct Level 1 value turned wrong. Known limits in record 004. 184 tests pass. Next: M5 `generate`.
 
