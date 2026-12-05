@@ -21,6 +21,7 @@ Check it at the start of a session. When a task is done, tick it, update the mil
 - Pipeline: vision extraction (strict structured outputs) → arithmetic checks + second read → **all numbers computed in code** → small model phrases the answer from computed facts only. ([001](source/docs/decisions/001-architecture.md), [004](source/docs/decisions/004-verification.md))
 - OpenAI only. Model names come from env vars: extraction `gpt-6.2-sol`, verification `gpt-6.2-astra`, phrasing `gpt-5.4-mini`. ([003](source/docs/decisions/003-model-selection.md))
 - Net-metered and meter-change bills follow [005](source/docs/decisions/005-net-metered-and-meter-change-bills.md).
+- Which printed line maps to which Level 1 field, per layout (KE, IESCO/LESCO AMI, older LESCO), follows [008](source/docs/decisions/008-level1-layout-mapping.md).
 - Branding ([007](source/docs/decisions/007-branding.md)):
   - All UI follows [`source/docs/brand.md`](source/docs/brand.md) (10Pearls Indigo V2 for web): tokens, type, mesh, wave-dots, icons, logo, voice, brand checklist.
   - Never commit Avenir font files.
@@ -41,7 +42,8 @@ Run from `source/` (Node 24+, Next.js 16.5; read `source/AGENTS.md`: check `node
 - `npm run typecheck`: `next typegen` + `tsc --noEmit`
 - `npm run lint`: ESLint
 - `npm run build`: production build
-- Extraction eval and CSV generation: added in M3 and M5
+- `npm run eval`: extraction eval on the golden bills (`-- --bills A,B`, `--model`, `--detail`, `--effort`, `--rescore .cache/eval/<run>`); results in `evals/results/`
+- CSV generation: added in M5
 
 ## Non-negotiable rules (from the participant guide)
 

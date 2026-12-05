@@ -1,0 +1,219 @@
+{
+  "run": "2026-12-05-08-54_gpt-6.2-sol_original",
+  "model": "gpt-6.2-sol",
+  "detail": "original",
+  "reasoningEffort": null,
+  "promptVersion": "1",
+  "date": "2026-12-05T08:54:54.928Z",
+  "failedCalls": 0,
+  "tokens": {
+    "in": 52829,
+    "out": 11103
+  },
+  "avgSeconds": 18.5,
+  "summary": {
+    "overall": {
+      "correct": 321,
+      "total": 324
+    },
+    "level1": {
+      "correct": 128,
+      "total": 128
+    },
+    "byField": {
+      "provider": {
+        "correct": 8,
+        "total": 8
+      },
+      "tariff": {
+        "correct": 6,
+        "total": 6
+      },
+      "sanctioned_load_kw": {
+        "correct": 5,
+        "total": 5
+      },
+      "bill_month": {
+        "correct": 6,
+        "total": 6
+      },
+      "reading_date": {
+        "correct": 6,
+        "total": 6
+      },
+      "issue_date": {
+        "correct": 6,
+        "total": 6
+      },
+      "due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "previous_reading": {
+        "correct": 8,
+        "total": 8
+      },
+      "current_reading": {
+        "correct": 8,
+        "total": 8
+      },
+      "units_consumed": {
+        "correct": 8,
+        "total": 8
+      },
+      "charges": {
+        "correct": 8,
+        "total": 8
+      },
+      "total_charges": {
+        "correct": 8,
+        "total": 8
+      },
+      "taxes": {
+        "correct": 8,
+        "total": 8
+      },
+      "total_taxes": {
+        "correct": 8,
+        "total": 8
+      },
+      "current_bill": {
+        "correct": 7,
+        "total": 7
+      },
+      "arrears": {
+        "correct": 7,
+        "total": 7
+      },
+      "payable_within_due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "payable_after_due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "extra.net_metered": {
+        "correct": 8,
+        "total": 8
+      },
+      "extra.fpa_month": {
+        "correct": 7,
+        "total": 7
+      },
+      "history.units": {
+        "correct": 71,
+        "total": 74
+      },
+      "history.billed_amount": {
+        "correct": 53,
+        "total": 53
+      },
+      "history.payment": {
+        "correct": 54,
+        "total": 54
+      }
+    },
+    "byBill": {
+      "IESCO_0004": {
+        "correct": 54,
+        "total": 56
+      },
+      "KESC_0004": {
+        "correct": 39,
+        "total": 39
+      },
+      "KESC_0008": {
+        "correct": 39,
+        "total": 39
+      },
+      "LESCO_0005": {
+        "correct": 54,
+        "total": 55
+      },
+      "LESCO_0006": {
+        "correct": 56,
+        "total": 56
+      },
+      "IESCO_netmeter_sample_2025-05": {
+        "correct": 19,
+        "total": 19
+      },
+      "LESCO_netmeter_sample_2024-07": {
+        "correct": 10,
+        "total": 10
+      },
+      "LESCO_netmeter_sample_2026-07": {
+        "correct": 50,
+        "total": 50
+      }
+    }
+  },
+  "bills": [
+    {
+      "bill_id": "IESCO_0004",
+      "correct": 54,
+      "total": 56,
+      "mismatches": [
+        {
+          "field": "history.2025-11.units",
+          "expected": 148,
+          "actual": null
+        },
+        {
+          "field": "history.2026-02.units",
+          "expected": 116,
+          "actual": 118
+        }
+      ]
+    },
+    {
+      "bill_id": "KESC_0004",
+      "correct": 39,
+      "total": 39,
+      "mismatches": []
+    },
+    {
+      "bill_id": "KESC_0008",
+      "correct": 39,
+      "total": 39,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_0005",
+      "correct": 54,
+      "total": 55,
+      "mismatches": [
+        {
+          "field": "history.2025-07.units",
+          "expected": 781,
+          "actual": -781
+        }
+      ]
+    },
+    {
+      "bill_id": "LESCO_0006",
+      "correct": 56,
+      "total": 56,
+      "mismatches": []
+    },
+    {
+      "bill_id": "IESCO_netmeter_sample_2025-05",
+      "correct": 19,
+      "total": 19,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2024-07",
+      "correct": 10,
+      "total": 10,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2026-07",
+      "correct": 50,
+      "total": 50,
+      "mismatches": []
+    }
+  ]
+}

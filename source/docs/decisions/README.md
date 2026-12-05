@@ -12,5 +12,6 @@ Each record covers the context, the options considered, the decision, the eviden
 | [005](005-net-metered-and-meter-change-bills.md) | Net-metered bills and meter changes: readings, units, registers and history | Accepted |
 | [006](006-testing-strategy.md) | Testing: test-first for deterministic code, eval set for extraction, guards on phrasing | Accepted |
 | [007](007-branding.md) | Branding: 10Pearls Indigo V2 adapted for web; no Avenir files; logo on the public URL | Accepted |
+| [008](008-level1-layout-mapping.md) | Level 1 mapping per bill layout (KE, IESCO/LESCO AMI, older LESCO) | Accepted |
 
 Status values: **Accepted**, **Open**, **Superseded by NNN**.

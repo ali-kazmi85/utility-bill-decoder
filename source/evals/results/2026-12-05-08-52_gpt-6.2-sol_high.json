@@ -1,0 +1,132 @@
+{
+  "run": "2026-12-05-08-52_gpt-6.2-sol_high",
+  "model": "gpt-6.2-sol",
+  "detail": "high",
+  "reasoningEffort": null,
+  "promptVersion": "1",
+  "date": "2026-12-05T08:52:28.745Z",
+  "failedCalls": 0,
+  "tokens": {
+    "in": 7300,
+    "out": 1288
+  },
+  "avgSeconds": 21.2,
+  "summary": {
+    "overall": {
+      "correct": 39,
+      "total": 39
+    },
+    "level1": {
+      "correct": 18,
+      "total": 18
+    },
+    "byField": {
+      "provider": {
+        "correct": 1,
+        "total": 1
+      },
+      "tariff": {
+        "correct": 1,
+        "total": 1
+      },
+      "sanctioned_load_kw": {
+        "correct": 1,
+        "total": 1
+      },
+      "bill_month": {
+        "correct": 1,
+        "total": 1
+      },
+      "reading_date": {
+        "correct": 1,
+        "total": 1
+      },
+      "issue_date": {
+        "correct": 1,
+        "total": 1
+      },
+      "due_date": {
+        "correct": 1,
+        "total": 1
+      },
+      "previous_reading": {
+        "correct": 1,
+        "total": 1
+      },
+      "current_reading": {
+        "correct": 1,
+        "total": 1
+      },
+      "units_consumed": {
+        "correct": 1,
+        "total": 1
+      },
+      "charges": {
+        "correct": 1,
+        "total": 1
+      },
+      "total_charges": {
+        "correct": 1,
+        "total": 1
+      },
+      "taxes": {
+        "correct": 1,
+        "total": 1
+      },
+      "total_taxes": {
+        "correct": 1,
+        "total": 1
+      },
+      "current_bill": {
+        "correct": 1,
+        "total": 1
+      },
+      "arrears": {
+        "correct": 1,
+        "total": 1
+      },
+      "payable_within_due_date": {
+        "correct": 1,
+        "total": 1
+      },
+      "payable_after_due_date": {
+        "correct": 1,
+        "total": 1
+      },
+      "extra.net_metered": {
+        "correct": 1,
+        "total": 1
+      },
+      "extra.fpa_month": {
+        "correct": 1,
+        "total": 1
+      },
+      "history.units": {
+        "correct": 13,
+        "total": 13
+      },
+      "history.billed_amount": {
+        "correct": 3,
+        "total": 3
+      },
+      "history.payment": {
+        "correct": 3,
+        "total": 3
+      }
+    },
+    "byBill": {
+      "KESC_0008": {
+        "correct": 39,
+        "total": 39
+      }
+    }
+  },
+  "bills": [
+    {
+      "bill_id": "KESC_0008",
+      "correct": 39,
+      "total": 39,
+      "mismatches": []
+    }
+  ]
+}

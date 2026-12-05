@@ -1,0 +1,131 @@
+{
+  "bill_id": "KESC_0004",
+  "image": "context/train/bills/KESC_0004.png",
+  "notes": [
+    "Net-metered (customer type NM), 4 register rows: readings null (record 005).",
+    "No 'Amount Payable within Due Date' line; Amount Due box prints Rs. 0, late amounts Rs.0.",
+    "Net Metering Benefit is printed after the current bill, so it is not a charge."
+  ],
+  "level1": {
+    "provider": "KE",
+    "tariff": "A1-R",
+    "sanctioned_load_kw": 10,
+    "bill_month": "2026-06",
+    "reading_date": "2026-06-25",
+    "issue_date": "2026-06-29",
+    "due_date": "2026-07-13",
+    "previous_reading": null,
+    "current_reading": null,
+    "units_consumed": 901,
+    "charges": [
+      {
+        "type": "fixed",
+        "amount": 3375
+      },
+      {
+        "type": "energy",
+        "amount": 26257.99
+      },
+      {
+        "type": "energy",
+        "amount": 6582.43
+      },
+      {
+        "type": "quarterly_adjustment",
+        "amount": -1442.74
+      },
+      {
+        "type": "quarterly_adjustment",
+        "amount": 61.1
+      },
+      {
+        "type": "fpa",
+        "amount": 354.19
+      },
+      {
+        "type": "surcharge",
+        "amount": 2910.04
+      }
+    ],
+    "total_charges": 38098.01,
+    "taxes": [
+      {
+        "type": "electricity_duty",
+        "amount": 520.85
+      },
+      {
+        "type": "gst",
+        "amount": 6951.39
+      }
+    ],
+    "total_taxes": 7472.24,
+    "current_bill": 45570.25,
+    "arrears": -91877.02,
+    "payable_within_due_date": 0,
+    "payable_after_due_date": 0
+  },
+  "extra": {
+    "net_metered": true,
+    "fpa_month": "2026-04",
+    "history": [
+      {
+        "month": "2025-06",
+        "units": 943
+      },
+      {
+        "month": "2025-07",
+        "units": 637
+      },
+      {
+        "month": "2025-08",
+        "units": 665
+      },
+      {
+        "month": "2025-09",
+        "units": 555
+      },
+      {
+        "month": "2025-10",
+        "units": 522
+      },
+      {
+        "month": "2025-11",
+        "units": 143
+      },
+      {
+        "month": "2025-12",
+        "units": 121
+      },
+      {
+        "month": "2026-01",
+        "units": 114
+      },
+      {
+        "month": "2026-02",
+        "units": 131
+      },
+      {
+        "month": "2026-03",
+        "units": 187,
+        "billed_amount": 13564.05,
+        "payment": 29351
+      },
+      {
+        "month": "2026-04",
+        "units": 298,
+        "billed_amount": 18957.94,
+        "payment": 27914
+      },
+      {
+        "month": "2026-05",
+        "units": 599,
+        "billed_amount": 32842.35,
+        "payment": 3531
+      },
+      {
+        "month": "2026-06",
+        "units": 901
+      }
+    ]
+  }
+}

@@ -6,3 +6,6 @@ context/
 
 # OS / editor
 .DS_Store
+
+# Local caches (model outputs)
+.cache/

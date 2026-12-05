@@ -39,6 +39,26 @@ Test 2:
 - Most disagreements on payable-after-due-date (KESC_0008: 3574 vs **3716**; LESCO_0006: 45088 vs **45263**) came from the test prompt omitting the guide's "use the highest late amount" rule. The production prompt states every rule.
 - Five bills is a small sample. The comparison will be re-run with the full prompt and the extra test bills.
 
+## Re-run with the full prompt (M3, 2026-12-05)
+
+The eval command (`npm run eval`) ran the production prompt (`prompts/extract.md` v1, strict structured outputs) on 8 golden bills: the 5 training bills and 3 net-metered research samples. Scored values: 128 Level 1 fields, plus net-metering flag, FPA month and history cells (322 in total). Results are in `evals/results/`.
+
+| Model | Image detail | Level 1 (of 128) | All values (of 322) | Avg latency | Misses |
+|---|---|---|---|---|---|
+| gpt-6.2-sol (run 1) | high | 128 | 321* | 19.5 s | one history cell |
+| gpt-6.2-sol (run 2) | high | 128 | 321 | 19.1 s | IESCO_0004 Feb 26 units 116 → 118 (low-resolution photo) |
+| gpt-6.2-sol | original | 128 | 319* | 18.5 s | two history cells on IESCO_0004 |
+| gpt-6.2-astra | high | 128 | **322** | 17.5 s | none |
+| gpt-6.1-terra | high | 128 | 321 | 22.0 s | IESCO_0004 FPA month `null` |
+
+\* Run before an ambiguous golden cell (LESCO_0005 Jul 25 units, overlapping the table header) was removed; out of 324.
+
+Findings:
+
+- With the full prompt, every model gets every Level 1 field right on the eval set, including the net-metered and meter-change samples. The eval set no longer separates the models on Level 1; the remaining differences are history cells on the smallest, blurriest photo.
+- `original` detail gave no gain over `high` and slightly more history misreads, so `high` stays the default.
+- The decision below is unchanged. Astra's clean run supports its role as the second reader in [004](004-verification.md).
+
 ## Decision
 
 | Role | Model | Reason |

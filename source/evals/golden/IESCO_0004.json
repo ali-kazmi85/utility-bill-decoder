@@ -1,0 +1,115 @@
+{
+  "bill_id": "IESCO_0004",
+  "image": "context/train/bills/IESCO_0004.jpg",
+  "notes": [
+    "AMI layout: charges = Total Electricity Charges (energy) + Subsidies (subsidy, negative); total_charges = Net Electricity Charges; taxes [] with combined Taxes in total_taxes; payable_within = Grand Total.",
+    "Low-resolution photo (698x985); FPA month from the Urdu note (July 26)."
+  ],
+  "level1": {
+    "provider": "IESCO",
+    "tariff": "A-1A(01)",
+    "sanctioned_load_kw": 3,
+    "bill_month": "2026-09",
+    "reading_date": "2026-09-25",
+    "issue_date": "2026-09-26",
+    "due_date": "2026-10-08",
+    "previous_reading": 9301,
+    "current_reading": 9459,
+    "units_consumed": 158,
+    "charges": [
+      {
+        "type": "energy",
+        "amount": 6102
+      },
+      {
+        "type": "subsidy",
+        "amount": -3332
+      }
+    ],
+    "total_charges": 2770,
+    "taxes": [],
+    "total_taxes": 498,
+    "current_bill": 3267,
+    "arrears": 0,
+    "payable_within_due_date": 3535,
+    "payable_after_due_date": 3812
+  },
+  "extra": {
+    "net_metered": false,
+    "fpa_month": "2026-07",
+    "history": [
+      {
+        "month": "2025-09",
+        "units": 20,
+        "billed_amount": 215,
+        "payment": 215
+      },
+      {
+        "month": "2025-10",
+        "units": 163,
+        "billed_amount": 1930,
+        "payment": 1930
+      },
+      {
+        "month": "2025-11",
+        "units": 148,
+        "billed_amount": 1971,
+        "payment": 1971
+      },
+      {
+        "month": "2025-12",
+        "units": 102,
+        "billed_amount": 1357,
+        "payment": 1357
+      },
+      {
+        "month": "2026-01",
+        "units": 105,
+        "billed_amount": 1415,
+        "payment": 1415
+      },
+      {
+        "month": "2026-02",
+        "units": 116,
+        "billed_amount": 2016,
+        "payment": 2016
+      },
+      {
+        "month": "2026-03",
+        "units": 104,
+        "billed_amount": 2665,
+        "payment": 2665
+      },
+      {
+        "month": "2026-04",
+        "units": 133,
+        "billed_amount": 3130,
+        "payment": 3130
+      },
+      {
+        "month": "2026-05",
+        "units": 176,
+        "billed_amount": 3634,
+        "payment": 3634
+      },
+      {
+        "month": "2026-06",
+        "units": 197,
+        "billed_amount": 894,
+        "payment": 3600
+      },
+      {
+        "month": "2026-07",
+        "units": 110,
+        "billed_amount": 566,
+        "payment": 0
+      },
+      {
+        "month": "2026-08",
+        "units": 47,
+        "billed_amount": 3198,
+        "payment": 3198
+      }
+    ]
+  }
+}

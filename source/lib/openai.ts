@@ -89,14 +89,28 @@ export interface StructuredCallOptions<S extends z.ZodType> {
   schemaName: string;
   instructions: string;
   input: ResponseInput;
+  /** Reasoning effort for reasoning models; omitted means the model default. */
+  reasoningEffort?: "none" | "minimal" | "low" | "medium" | "high" | "xhigh";
   timeoutMs?: number;
   client?: OpenAI;
+}
+
+export interface StructuredResult<T> {
+  output: T;
+  usage: { input_tokens: number; output_tokens: number } | null;
 }
 
 /** Call the Responses API with a strict structured-output schema and return the parsed object. */
 export async function callStructured<S extends z.ZodType>(
   opts: StructuredCallOptions<S>,
 ): Promise<z.infer<S>> {
+  return (await callStructuredWithUsage(opts)).output;
+}
+
+/** As `callStructured`, also returning token usage (for eval cost reporting). */
+export async function callStructuredWithUsage<S extends z.ZodType>(
+  opts: StructuredCallOptions<S>,
+): Promise<StructuredResult<z.infer<S>>> {
   const client = opts.client ?? getClient();
   let response;
   try {
@@ -105,6 +119,7 @@ export async function callStructured<S extends z.ZodType>(
         model: opts.model,
         instructions: opts.instructions,
         input: opts.input,
+        ...(opts.reasoningEffort ? { reasoning: { effort: opts.reasoningEffort } } : {}),
         text: { format: zodTextFormat(opts.schema, opts.schemaName) },
       },
       { timeout: opts.timeoutMs ?? DEFAULT_TIMEOUT_MS },
@@ -124,5 +139,8 @@ export async function callStructured<S extends z.ZodType>(
   if (response.output_parsed == null) {
     throw new ModelError("empty_output", `The model returned no structured output (model ${opts.model}).`, opts.model);
   }
-  return response.output_parsed as z.infer<S>;
+  const usage = response.usage
+    ? { input_tokens: response.usage.input_tokens, output_tokens: response.usage.output_tokens }
+    : null;
+  return { output: response.output_parsed as z.infer<S>, usage };
 }

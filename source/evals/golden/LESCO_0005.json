@@ -1,0 +1,108 @@
+{
+  "bill_id": "LESCO_0005",
+  "image": "context/train/bills/LESCO_0005.png",
+  "notes": [
+    "Net-metered (NET METERING CONNECTION), 4 unlabelled register rows: readings null; no single units figure printed so units_consumed null (record 005).",
+    "Breakdown values are printed one row higher than their labels; assignment checked by arithmetic: 17,367.77 + 3,358.23 = 20,726; 20,726 - 75,496 = -54,770.",
+    "Subsidies blank. Payable after due date printed as NOT TO BE PAID: null.",
+    "Tariff overprints its label; read as A-1b(03)T (hard field).",
+    "Jul 25 row overlaps the table header (sign of units and bill unclear); not labelled. Payments blank all year."
+  ],
+  "level1": {
+    "provider": "LESCO",
+    "tariff": "A-1b(03)T",
+    "sanctioned_load_kw": 10,
+    "bill_month": "2026-07",
+    "reading_date": "2026-07-17",
+    "issue_date": "2026-07-20",
+    "due_date": "2026-07-30",
+    "previous_reading": null,
+    "current_reading": null,
+    "units_consumed": null,
+    "charges": [
+      {
+        "type": "energy",
+        "amount": 17367.77
+      }
+    ],
+    "total_charges": 17367.77,
+    "taxes": [],
+    "total_taxes": 3358.23,
+    "current_bill": 20726,
+    "arrears": -75496,
+    "payable_within_due_date": -54770,
+    "payable_after_due_date": null
+  },
+  "extra": {
+    "net_metered": true,
+    "fpa_month": null,
+    "history": [
+      {
+        "month": "2025-08",
+        "units": 225,
+        "billed_amount": -21364,
+        "payment": null
+      },
+      {
+        "month": "2025-09",
+        "units": -142,
+        "billed_amount": -22475,
+        "payment": null
+      },
+      {
+        "month": "2025-10",
+        "units": -176,
+        "billed_amount": -21274,
+        "payment": null
+      },
+      {
+        "month": "2025-11",
+        "units": -440,
+        "billed_amount": -20094,
+        "payment": null
+      },
+      {
+        "month": "2025-12",
+        "units": -162,
+        "billed_amount": -29501,
+        "payment": null
+      },
+      {
+        "month": "2026-01",
+        "units": 359,
+        "billed_amount": -8052,
+        "payment": null
+      },
+      {
+        "month": "2026-02",
+        "units": -809,
+        "billed_amount": -6686,
+        "payment": null
+      },
+      {
+        "month": "2026-03",
+        "units": -818,
+        "billed_amount": -38209,
+        "payment": null
+      },
+      {
+        "month": "2026-04",
+        "units": -402,
+        "billed_amount": -34226,
+        "payment": null
+      },
+      {
+        "month": "2026-05",
+        "units": -1955,
+        "billed_amount": -30243,
+        "payment": null
+      },
+      {
+        "month": "2026-06",
+        "units": -152,
+        "billed_amount": -75496,
+        "payment": null
+      }
+    ]
+  }
+}

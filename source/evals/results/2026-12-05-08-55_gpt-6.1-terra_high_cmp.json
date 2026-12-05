@@ -1,0 +1,208 @@
+{
+  "run": "2026-12-05-08-55_gpt-6.1-terra_high_cmp",
+  "model": "gpt-6.1-terra",
+  "detail": "high",
+  "reasoningEffort": null,
+  "promptVersion": "1",
+  "date": "2026-12-05T08:56:05.815Z",
+  "failedCalls": 0,
+  "tokens": {
+    "in": 47629,
+    "out": 13635
+  },
+  "avgSeconds": 22,
+  "summary": {
+    "overall": {
+      "correct": 321,
+      "total": 322
+    },
+    "level1": {
+      "correct": 128,
+      "total": 128
+    },
+    "byField": {
+      "provider": {
+        "correct": 8,
+        "total": 8
+      },
+      "tariff": {
+        "correct": 6,
+        "total": 6
+      },
+      "sanctioned_load_kw": {
+        "correct": 5,
+        "total": 5
+      },
+      "bill_month": {
+        "correct": 6,
+        "total": 6
+      },
+      "reading_date": {
+        "correct": 6,
+        "total": 6
+      },
+      "issue_date": {
+        "correct": 6,
+        "total": 6
+      },
+      "due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "previous_reading": {
+        "correct": 8,
+        "total": 8
+      },
+      "current_reading": {
+        "correct": 8,
+        "total": 8
+      },
+      "units_consumed": {
+        "correct": 8,
+        "total": 8
+      },
+      "charges": {
+        "correct": 8,
+        "total": 8
+      },
+      "total_charges": {
+        "correct": 8,
+        "total": 8
+      },
+      "taxes": {
+        "correct": 8,
+        "total": 8
+      },
+      "total_taxes": {
+        "correct": 8,
+        "total": 8
+      },
+      "current_bill": {
+        "correct": 7,
+        "total": 7
+      },
+      "arrears": {
+        "correct": 7,
+        "total": 7
+      },
+      "payable_within_due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "payable_after_due_date": {
+        "correct": 7,
+        "total": 7
+      },
+      "extra.net_metered": {
+        "correct": 8,
+        "total": 8
+      },
+      "extra.fpa_month": {
+        "correct": 6,
+        "total": 7
+      },
+      "history.units": {
+        "correct": 73,
+        "total": 73
+      },
+      "history.billed_amount": {
+        "correct": 53,
+        "total": 53
+      },
+      "history.payment": {
+        "correct": 53,
+        "total": 53
+      }
+    },
+    "byBill": {
+      "IESCO_0004": {
+        "correct": 55,
+        "total": 56
+      },
+      "KESC_0004": {
+        "correct": 39,
+        "total": 39
+      },
+      "KESC_0008": {
+        "correct": 39,
+        "total": 39
+      },
+      "LESCO_0005": {
+        "correct": 53,
+        "total": 53
+      },
+      "LESCO_0006": {
+        "correct": 56,
+        "total": 56
+      },
+      "IESCO_netmeter_sample_2025-05": {
+        "correct": 19,
+        "total": 19
+      },
+      "LESCO_netmeter_sample_2024-07": {
+        "correct": 10,
+        "total": 10
+      },
+      "LESCO_netmeter_sample_2026-07": {
+        "correct": 50,
+        "total": 50
+      }
+    }
+  },
+  "bills": [
+    {
+      "bill_id": "IESCO_0004",
+      "correct": 55,
+      "total": 56,
+      "mismatches": [
+        {
+          "field": "extra.fpa_month",
+          "expected": "2026-07",
+          "actual": null
+        }
+      ]
+    },
+    {
+      "bill_id": "KESC_0004",
+      "correct": 39,
+      "total": 39,
+      "mismatches": []
+    },
+    {
+      "bill_id": "KESC_0008",
+      "correct": 39,
+      "total": 39,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_0005",
+      "correct": 53,
+      "total": 53,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_0006",
+      "correct": 56,
+      "total": 56,
+      "mismatches": []
+    },
+    {
+      "bill_id": "IESCO_netmeter_sample_2025-05",
+      "correct": 19,
+      "total": 19,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2024-07",
+      "correct": 10,
+      "total": 10,
+      "mismatches": []
+    },
+    {
+      "bill_id": "LESCO_netmeter_sample_2026-07",
+      "correct": 50,
+      "total": 50,
+      "mismatches": []
+    }
+  ]
+}
