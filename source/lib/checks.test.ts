@@ -147,6 +147,16 @@ describe("runChecks catches misreads", () => {
     expect(status({ ...kesc0008(), current_reading: 8907 }).readings).toBe("fail");
   });
 
+  it("decimal readings (AMI meters) pass when units are the difference to a whole unit", () => {
+    const ami = (previous_reading: number, current_reading: number, units_consumed: number) =>
+      status({ ...kesc0008(), previous_reading, current_reading, units_consumed }).readings;
+    expect(ami(5949.08, 6625.57, 676)).toBe("pass"); // 676.49
+    expect(ami(1156.14, 1213.9, 58)).toBe("pass"); // 57.76
+    expect(ami(1156.14, 1213.9, 57)).toBe("pass"); // truncated
+    expect(ami(1156.14, 1213.9, 59)).toBe("fail");
+    expect(ami(1156.14, 1213.9, 68)).toBe("fail");
+  });
+
   it("dates out of order fail", () => {
     expect(status({ ...kesc0008(), due_date: "2026-03-21" }).dates).toBe("fail");
     expect(status({ ...kesc0008(), bill_month: "2026-09" }).dates).toBe("fail");

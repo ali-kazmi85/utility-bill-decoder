@@ -17,7 +17,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 | M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ✅ |
 | M3 | Extraction v1 + eval set | Sat 21:00 | ✅ |
 | M4 | Verification: checks, second read, reconciliation | Sat 23:59 | ✅ |
-| M5 | **Level 1 CSV generated** for the test bills | Sun 01:00 | ⬜ |
+| M5 | **Level 1 CSV generated** for the test bills | Sun 01:00 | ✅ |
 | M6 | **Level 2**: calculators, phrasing, guards, `level2.csv` | Sun 12:00 | ⬜ |
 | M7 | Web app | Sun 17:00 | ⬜ |
 | M8 | Public GitHub repo + Vercel deployment | Sun 19:00 | ⬜ |
@@ -76,12 +76,12 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] Eval run: measure the gain over M3
 - [x] Commit
 
-## M5 — Level 1 CSV
+## M5 — Level 1 CSV ✅
 
-- [ ] `generate` command: folder of bills + templates → `output/level1.csv` (and cached extractions for Level 2)
-- [ ] Validate the output: 10 rows, order, valid JSON, every field present
-- [ ] Review the disagreement log for the test run; fix systematic prompt issues (re-measure on the eval set, not on the test bills)
-- [ ] Commit `output/level1.csv`
+- [x] `generate` command: folder of bills + templates → `output/level1.csv` (and cached extractions for Level 2)
+- [x] Validate the output: 10 rows, order, valid JSON, every field present
+- [x] Review the disagreement log for the test run; fix systematic prompt issues (re-measure on the eval set, not on the test bills)
+- [x] Commit `output/level1.csv`
 
 ## M6 — Level 2
 
@@ -137,6 +137,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 14:36**: M5 done. `npm run generate` (`scripts/generate.ts`, helpers in `lib/generate.ts`): template + bills folder → verified pipeline per bill → `output/level1.csv`, validated after writing; extractions cached in `source/.cache/generate/` (keyed by image hash, prompt versions, models) for Level 2; review saved to `review.json`. Test run: 10/10 bills verified, no Level 1 disputes; two independent runs gave identical Level 1 output. Systematic issue found: the readings check failed on all 3 IESCO bills (AMI meters print decimal readings, whole units) → check now accepts the difference rounded up or down when readings are fractional (record 004). IESCO_0002 history cells (low-res photo) disagree between reads and are settled by re-read: watch in M6. 198 tests pass. Next: M6.
 - **Sat 14:23**: M4 done. `lib/checks.ts` (7 checks, layout-aware, no false failures on the 8 eval bills), `enhanceImage` (deskew/contrast/sharpen/upscale), second read in parallel (~20 s/bill), `lib/reconcile.ts` (check → targeted re-read with zoomed quadrant crops → `null`), extended to history/FPA/net-metering values for Level 2; `prompts/reread.md` v1. Eval `--verify`: clean 128/128 Level 1, all values 319 → **322/322**; mild-degraded 116 → 117 Level 1, 241 → 255 all values; no correct Level 1 value turned wrong. Known limits in record 004. 184 tests pass. Next: M5 `generate`.
 
 - **Sat 14:09**: Golden files spot-checked by the user; values confirmed. Next: M4 in a fresh session.

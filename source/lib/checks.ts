@@ -139,8 +139,12 @@ const CHECKS: { id: CheckId; fields: Level1Field[]; run: (f: CheckFacts, layout:
     fields: ["previous_reading", "current_reading", "units_consumed"],
     run: (f) => {
       if (!present(f.previous_reading, f.current_reading, f.units_consumed)) return skip("a reading or units missing");
-      const diff = f.current_reading! - f.previous_reading!;
-      return diff === f.units_consumed
+      // Round away float noise (6625.57 − 5949.08 = 676.4899999…).
+      const diff = Math.round((f.current_reading! - f.previous_reading!) * 1000) / 1000;
+      // AMI meters print decimal readings but whole units: accept the difference rounded up, down or to nearest.
+      const fractional = !Number.isInteger(f.current_reading) || !Number.isInteger(f.previous_reading);
+      const ok = fractional ? f.units_consumed === Math.floor(diff) || f.units_consumed === Math.ceil(diff) : diff === f.units_consumed;
+      return ok
         ? { status: "pass", detail: `${f.current_reading} − ${f.previous_reading} = ${diff}` }
         : { status: "fail", detail: `${f.current_reading} − ${f.previous_reading} = ${diff}, units ${f.units_consumed}` };
     },

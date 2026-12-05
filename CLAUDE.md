@@ -43,7 +43,7 @@ Run from `source/` (Node 24+, Next.js 16.5; read `source/AGENTS.md`: check `node
 - `npm run lint`: ESLint
 - `npm run build`: production build
 - `npm run eval`: extraction eval on the golden bills (`-- --bills A,B`, `--model`, `--detail`, `--effort`, `--rescore .cache/eval/<run>`; `--verify` for the full verified pipeline, `--degrade mild|harsh` for degraded copies); results in `evals/results/`
-- CSV generation: added in M5
+- `npm run generate`: verified extraction of `context/test/bills` → `output/level1.csv` (`-- --only A,B`, `--fresh` to ignore the cache, `--bills/--templates/--out <dir>`); cached extractions and `review.json` in `.cache/generate/`
 
 ## Non-negotiable rules (from the participant guide)
 
