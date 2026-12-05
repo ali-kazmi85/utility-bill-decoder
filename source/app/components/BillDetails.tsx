@@ -3,6 +3,7 @@
 import type { Level1 } from "@/lib/schema";
 import { billBreakdown, type Breakdown } from "@/lib/web/breakdown";
 import type { BillView, FieldStatus } from "@/lib/web/view";
+import { HistoryChart } from "./HistoryChart";
 import { Icon } from "./Icon";
 import { amount, CHARGE_LABELS, date, month, pkr, PROVIDER_NAMES, shortMonth, TAX_LABELS, units } from "./format";
 
@@ -239,7 +240,6 @@ export function BillDetails({ view, quick }: { view: BillView; quick?: React.Rea
   const hasBilled = history.some((h) => h.billed_amount != null);
   const hasPaid = history.some((h) => h.payment != null);
   const partial = (hasBilled && history.some((h) => h.billed_amount == null)) || (hasPaid && history.some((h) => h.payment == null));
-  const maxUnits = Math.max(1, ...history.map((h) => h.units ?? 0));
   const historyFlagged = view.flags.some((f) => f.field.startsWith("history."));
 
   const showRegisters = bill.registers.length > 1 || bill.net_metered;
@@ -306,12 +306,12 @@ export function BillDetails({ view, quick }: { view: BillView; quick?: React.Rea
       {history.length > 0 && (
         <section>
           <SectionTitle icon="growth" eyebrow="History" title="Your past months" marker={historyFlagged ? <span className="marker"><Icon name="alert" size={14} accent="var(--warning)" />Check</span> : null} />
+          <HistoryChart bill={bill} />
           <table className="table history">
             <thead>
               <tr>
                 <th>Month</th>
                 <th className="num">Units</th>
-                <th className="bar-col" aria-hidden />
                 {hasBilled && <th className="num">Billed</th>}
                 {hasPaid && <th className="num">Paid</th>}
               </tr>
@@ -326,9 +326,6 @@ export function BillDetails({ view, quick }: { view: BillView; quick?: React.Rea
                       {current && <span className="this-bill"> this bill</span>}
                     </td>
                     <td className="num">{show(h.units, units)}</td>
-                    <td className="bar-col" aria-hidden>
-                      <span className="bar" style={{ width: `${Math.max(0, ((h.units ?? 0) / maxUnits) * 100)}%` }} />
-                    </td>
                     {hasBilled && <td className="num">{show(h.billed_amount, amount)}</td>}
                     {hasPaid && <td className="num">{show(h.payment, amount)}</td>}
                   </tr>

@@ -130,7 +130,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 ## Stretch (only after M9 is safe)
 
-- [ ] Consumption-history chart
+- [x] Consumption-history chart (record 010 §11)
 - [ ] Plain-English explanation of each line item (Urdu option)
 - [ ] Compare two bills side by side
 - [x] Mobile layout pass (record 010 §10)
@@ -139,6 +139,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 20:15**: Stretch: consumption-history chart (record 010 §11). Units with a Billed (PKR) toggle when most months print amounts; bill month added from its printed units; average = Q6 window; gaps and negative months handled. `lib/web/history-chart.ts` test-first (12 tests), hand-written SVG in `HistoryChart.tsx`, replaces the table's inline bars. Checked at 1280/375 px on KESC_0008 and the IESCO/net-metered fixtures. 332 tests, typecheck, lint clean. Not yet redeployed.
 - **Sat 20:01**: Mobile pass pushed and redeployed (`vercel deploy --prod` from `source/`); production alias serves the new CSS, `/api/status` 200.
 - **Sat 19:55**: Stretch: mobile layout pass (record 010 §10). Checked at 375/320 px with Playwright and a replayed KESC_0008 extraction: no sideways overflow. Fixed: quick-question answers landed ~1,300 px below the tap (thread now under the input, list after it, scroll to the newest answer); full-size bill now full-screen and pannable at 1,100 px; Kind column folds under the line name at ≤ 520 px; shorter placeholder, 44 px touch targets. Desktop rechecked. 320 tests, typecheck, lint clean.
 - **Sat 21:10**: Pushed and redeployed (`vercel deploy --prod` from `source/`; production alias unchanged). Live check with a visitor key: KESC_0008 verified in 24 s with the expected values; the free-form taxes answer gives the total, each line's amount and 16.61% (chat prompt v2 live).

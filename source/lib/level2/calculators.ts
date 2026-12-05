@@ -66,7 +66,7 @@ function withUnits(rows: Dated[]) {
 }
 
 /** Units for the bill month: the printed units consumed, else the history column for that month. */
-function currentUnits(bill: Bill): number | null {
+export function currentUnits(bill: Bill): number | null {
   if (bill.units_consumed != null) return bill.units_consumed;
   if (!bill.bill_month) return null;
   return dated(bill).find((h) => h.month === bill.bill_month)?.units ?? null;
