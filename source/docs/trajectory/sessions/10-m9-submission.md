@@ -1,6 +1,6 @@
 # M9 Submission
 
-Session `c339f36c-af93-4f2f-bf8e-ebabf5c4b27b`, started 2026-12-05T12:58:17.194Z.
+Session `c339f36c-af93-4f2f-bf8e-ebabf5c4b27b`, started Sat 2026-12-05 17:58 PKT.
 
 ### 🧑 User
 
@@ -2109,6 +2109,649 @@ docs/trajectory/sessions/10-m9-submission.md:924: \"[redacted]|[redacted]|[redac
 docs/trajectory/sessions/10-m9-submission.md:935:/09-m8-deployment.md:242:17120:+  "name": "u
 docs/trajectory/sessions/10-m9-submission.md:936:/09-m8-deployment.md:243:17126:+      "name"
 docs/trajectory/sessions/10-m9-submission.md:2036: \"[redacted]|[redacted]|[redacted]|[redacted]|[re
+```
+
+</details>
+
+<details><summary>🔧 Bash: Numeric literals match whole numbers; re-export</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source && python3 - <<'EOF'\np='scripts/export-trajectory.ts'\ns=open(p).read()\nold='''    t = t.replace(new RegExp(lit.replace(/[.*+?^${}()|[\\\\]\\\\\\\\]/g, \"\\\\\\\\$&\"), \"gi\"), \"[redacted]\");'''\nassert old in s, \"nf\"\nnew='''    const escaped = lit.replace(/[.*+?^${}()|[\\\\]\\\\\\\\]/g, \"\\\\\\\\$&\");\n    // whole numbers only match on their own, so \"[redacted]\" doesn't hit \"17120\"\n    const pattern = /^\\\\d+$/.test(lit) ? `(?<!\\\\\\\\d)${escaped}(?!\\\\\\\\d)` : escaped;\n    t = t.replace(new RegExp(pattern, \"gi\"), \"[redacted]\");'''\ns=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ngrep -n \"escaped\\|pattern =\" scripts/export-trajectory.ts; echo [redacted] >> ../context/trajectory-redact.txt; npm run trajectory >/dev/null 2>&1; grep -rn -o -i -E \".{20}([redacted]|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]).{10}\" docs/trajectory | cut -c1-140",
+  "description": "Numeric literals match whole numbers; re-export"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+52:    const escaped = lit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+54:    const pattern = /^\d+$/.test(lit) ? `(?<!\\d)${escaped}(?!\\d)` : escaped;
+docs/trajectory/sessions/10-m9-submission.md:935:8-deployment.md:242:17120:+  "name
+docs/trajectory/sessions/10-m9-submission.md:936:8-deployment.md:243:17126:+      "
+docs/trajectory/sessions/10-m9-submission.md:2061:8-deployment.md:242:17120:+  "name
+docs/trajectory/sessions/10-m9-submission.md:2062:8-deployment.md:243:17126:+      "
+docs/trajectory/sessions/10-m9-submission.md:2063:-submission.md:1053:17120:+  "name
+docs/trajectory/sessions/10-m9-submission.md:2064:-submission.md:1054:17126:+      "
+docs/trajectory/sessions/10-m9-submission.md:2069:8-deployment.md:204:17120:+  "name
+docs/trajectory/sessions/10-m9-submission.md:2109:8-deployment.md:242:17120:+  "name
+docs/trajectory/sessions/10-m9-submission.md:2110:8-deployment.md:243:17126:+      "
+```
+
+</details>
+
+<a id="h15"></a>
+
+### 🤖 Claude
+
+Clean now. Rewriting the two unpushed commits into one so the leaked fragments never reach the history.
+
+<details><summary>🔧 Bash: Squash the M9 commits and recheck history</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01 && git reset -q --soft 65be111 && git add -A && git commit -q -m \"M9: full README, redacted Claude Code trajectory, fresh-clone check\n\n- README: Node 24, setup, app and generate commands, AI usage (models, services,\n  coding tools), key decisions and known limitations\n- npm run trajectory: session transcripts -> docs/trajectory (sessions, prompts.md,\n  index), with identifiers, keys and images removed\n- Fresh clone: install, tests, build and start work; a live generate run gives\n  valid CSVs with Level 1 identical to output/\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -3 && git log -p 65be111..HEAD | grep -c -i -E \"[redacted]|[redacted]\"; git status -sb | head -1",
+  "description": "Squash the M9 commits and recheck history"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+fb19491 M9: full README, redacted Claude Code trajectory, fresh-clone check
+65be111 M8 done: Vercel deployment with bring-your-own-key, live URL in README
+f3af664 M8: bring your own OpenAI key on the public deployment
+0
+## main...origin/main [ahead 1]
+```
+
+</details>
+
+### 🤖 Claude
+
+M9 is done apart from the steps only you can do. Everything is committed locally (`fb19491`, one commit ahead of `origin/main`); I haven't pushed.
+
+**Done**
+- **README** (`source/README.md`): Node 24 and the pinned dependencies, setup, how to start the app, how to run `generate` on any folder of bills, test and eval commands, and the AI usage section. That section lists the three OpenAI models, Vercel as the only other service, and Claude Code (Opus 5.5, plus a Haiku web-fetch subagent) as the coding tool. It ends with key decisions (linked to the records) and known limitations.
+- **Trajectory** (`source/docs/trajectory/`): `npm run trajectory` turns the Claude Code transcripts into one Markdown file per session (M0–M9), a `prompts.md` with every prompt you typed and your answers to Claude's questions, and an index page.
+  - Images, API keys, personal identifiers and long numbers are removed, and long tool output is cut short.
+  - The early session that checked your API keys is left out.
+  - The names and numbers to remove for the unredacted research sample are listed in `context/trajectory-redact.txt`, which git ignores.
+  - I caught one leak myself before pushing: a search command I ran this session contained parts of that sample's name and had been exported into a committed file. I added those to the list, re-exported and folded both commits into one. The history now has no trace of them.
+- **Fresh-clone check:** in a clean clone, following the README, `npm ci`, the 303 tests, the build and `npm start` all worked. A full live `generate` (10 bills, no cache) produced two valid CSVs:
+  - **Level 1:** identical to the committed `output/level1.csv`.
+  - **Level 2:** the same computed numbers, but only 6 of 120 answers matched word for word, because the phrasing model words things differently each run.
+- **Guide §9.1 checklist:** everything passes except the demo and the submission.
+
+**Left for you**
+1. **Push:** say the word and I'll run `git push`. The graders score the last commit on the default branch.
+2. **Record the demo** (3 minutes or less) into `demo/demo.mp4`: start the app, upload a bill, show the details, ask a few questions, then run `npm run generate`. Keep the unredacted research bill out of it.
+3. **Just before submitting**, run `npm run trajectory` and commit, so the end of this session is included.
+4. **Submit** on the portal before 23:59 PKT on Sunday.
+
+### 🧑 User
+
+how would our trajectory look to the judges?
+
+<details><summary>🔧 Bash: Size up the exported trajectory and view a sample</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source/docs/trajectory && wc -c sessions/*.md | tail -1; grep -c \"🔧\" sessions/*.md | tr '\\n' ' '; echo; grep -c \"### 🤖 Claude\" sessions/*.md | tr '\\n' ' '; echo; sed -n 1,40p sessions/05-m4-verification.md | cut -c1-200",
+  "description": "Size up the exported trajectory and view a sample"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+````
+1215889 total
+sessions/03-m2-core-domain.md:27 sessions/02-m1-scaffold.md:43 sessions/01-m0-planning.md:70 sessions/04-m3-extraction-v1-and-eval-set.md:74 sessions/06-m5-generate-level1-csv.md:24 sessions/07-m6-level-2-answers.md:51 sessions/05-m4-verification.md:47 sessions/08-m7-web-app-and-ui-review.md:113 sessions/10-m9-submission.md:59 sessions/09-m8-deployment.md:49 
+sessions/02-m1-scaffold.md:13 sessions/03-m2-core-domain.md:10 sessions/04-m3-extraction-v1-and-eval-set.md:16 sessions/07-m6-level-2-answers.md:20 sessions/01-m0-planning.md:34 sessions/06-m5-generate-level1-csv.md:6 sessions/08-m7-web-app-and-ui-review.md:39 sessions/05-m4-verification.md:13 sessions/09-m8-deployment.md:22 sessions/10-m9-submission.md:24 
+# M4 Verification
+
+Session `68c986c4-450b-4915-91e1-d8188863fdf9`, started 2026-12-05T09:09:53.174Z.
+
+### 🧑 User
+
+start M4
+
+<details><summary>🔧 Bash: Read plan, memories and layout</summary>
+
+```
+{
+  "command": "cat PLAN.md && cat ~/.claude/projects/-Users-alikazmi-code-app-challenge-01/memory/*.md && ls source source/docs/decisions source/lib source/scripts 2>/dev/null",
+  "description": "Read plan, memories and layout"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+# Plan — Utility Bill Decoder
+
+**Deadline: Sun 2026-12-06, 11:59 PM PKT.** Plan written Sat 2026-12-05, 13:17 PKT (~34 h left).
+
+Milestones are ordered by what's scored: CSV accuracy first, then the app, then submission polish.
+Targets are PKT and include slack; the final ~2 h before the deadline are buffer, not planned work.
+🧑 marks tasks that need you (accounts, review, recording, submitting).
+
+Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
+
+## Overview
+
+| # | Milestone | Target | Status |
+|---|---|---|---|
+| M0 | Groundwork: repo, decisions, CLAUDE.md, plan, branding | Sat 13:30 | ✅ |
+| M1 | Scaffold Next.js project and tooling | Sat 15:00 | ✅ |
+| M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ✅ |
+| M3 | Extraction v1 + eval set | Sat 21:00 | ✅ |
+````
+
+</details>
+
+### 🤖 Claude
+
+They'd find it complete and honest, but heavy going. Judges will skim it, and right now it doesn't point them to the parts worth reading.
+
+**What works**
+- **It's complete and in order.** There are 10 sessions, one per milestone, plus every prompt you typed. Nothing has been edited to look better, and that's believable.
+- **The planning session shows real steering.** You asked for options with pros and cons, pushed back ("you're factoring yourself out"), restricted us to OpenAI, went looking for net-metered sample bills, and asked for decision records and test-first work. That's the "how well you used AI" story the judges want.
+- **Decisions come with evidence.** Models were picked by measurement, you checked the golden files by hand, and your answers on the ambiguous Level 2 questions are recorded. All of it links to the decision records and versioned prompts, which most entries won't have.
+- **It handles privacy carefully.** Nothing from the bills is exposed.
+
+**What could hurt**
+1. **It's 1.2 MB with about 560 tool calls**, mostly collapsed JSON. A judge who opens a session file first sees a plan dump, not a decision.
+2. **From M4 onwards your prompts are mostly "start M4".** A skimming judge could read that as "the AI built it alone". In fact the steering happened up front (plan, rules, decision records) and through Claude's multiple-choice questions, but nothing in the trajectory says so.
+3. **The key moments are buried**, for example:
+   - the IESCO readings check that failed on decimal meter readings
+   - the "model rounded the shares" fix
+   - the choice of bring-your-own-key over rate limiting
+4. **Minor:**
+   - Times are in UTC while PLAN.md uses PKT.
+   - Some harmless numbers became `[number]`, such as temporary folder names.
+   - The M9 file includes the redaction work itself, so it's a bit self-referential.
+
+**What I'd add (about 15 minutes, no change to the transcripts):** two sections at the top of `docs/trajectory/README.md`:
+- **How we worked:** one session per milestone, driven by PLAN.md, CLAUDE.md and the decision records. The human set direction, chose between options, checked the golden values and approved interpretations; the AI built and measured. This makes "start M4" read as intended.
+- **Highlights:** 8–10 links into the session files, each with one line saying why it matters: the approach options, the model measurement, the net-metering research, the golden spot-check, the Level 2 interpretation questions, the verification fixes, the UI review and the privacy catch.
+
+I'd also show times in PKT. Should I do that?
+
+### 🧑 User
+
+yes, add both sections and use PKT
+
+### 🤖 Claude
+
+I'll make the highlights robust to re-exports: each highlight is listed in `sessions.json` with a text snippet, and the script finds that turn and links to an anchor it puts there. First, finding the moments.
+
+<details><summary>🔧 Bash: Locate candidate highlight moments</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source/docs/trajectory/sessions && grep -n -E \"^(Give me 3 options|you're factoring|I only have access|can you check the current OpenAI|maybe you could find|\\[Image #3\\]|would TDD|before i switch, I'd like)\" 01-m0-planning.md | cut -c1-90; grep -n -i -E \"did you mainly want me to verify|The values look right|accepts the difference rounded|fractional|Your questions have been answered|percent_of|rounded|BYOK|bring your own key|The user answered|does #1 mean\" 0[2-9]-*.md | cut -c1-140 | head -30",
+  "description": "Locate candidate highlight moments"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+220:Give me 3 options for possible approaches with pros/cons
+353:I only have access to OpenAI
+378:can you check the current OpenAI models and recommend which ones we should use
+934:maybe you could find some more sample bill images online to look at
+1308:[Image #3] for IESCO
+1558:you're factoring yourself out. you'll probably finish way earlier than if I or anothe
+1841:would TDD help here?
+2308:before i switch, I'd like to align the final app with the 10Pearls branding guideline
+02-m1-scaffold.md:1100:Session cwd remains ~/code/app-challenge-01; directory changes made by the backgrounded command do not apply to subse
+03-m2-core-domain.md:913:does #1 mean that the model returns the values as string and the code coverts the string to numbers? if that's corr
+04-m3-extraction-v1-and-eval-set.md:891:3674-     * not rounded to a token block.
+04-m3-extraction-v1-and-eval-set.md:899:3682-     * not rounded to a token block.
+04-m3-extraction-v1-and-eval-set.md:1252:Your questions have been answered: "IESCO and new-style LESCO bills (5 of 10 test bills) print a 'B
+04-m3-extraction-v1-and-eval-set.md:2230:did you mainly want me to verify these points from the images?
+04-m3-extraction-v1-and-eval-set.md:2253:The values look right. i'll switch to a new session and to start M4
+07-m6-level-2-answers.md:857:Your questions have been answered: "Q10 ("Based on the 12 months trend, how many units should I expect next mon
+07-m6-level-2-answers.md:922:  "content": "# 009 — Level 2 answers: interpretations, facts and phrasing\n\n- **Status:** Accepted\n- **Date:
+07-m6-level-2-answers.md:1055:  "content": "/** Display helpers for Level 2 facts and draft answers. Numbers are rounded here, once, so the 
+07-m6-level-2-answers.md:1074:  "content": "/**\n * Level 2 calculators (records 001, 005, 009): one pure function per standard\n * question
+07-m6-level-2-answers.md:1193:Q10: Estimate: about 156 units in May 2026. This is the average of the 12 months shown before this bill (April
+07-m6-level-2-answers.md:1715:IESCO_0002 Q10 : You should expect about 344 units in September 2026. This is an estimate based on the 12-mont
+07-m6-level-2-answers.md:1864:KESC_0002 Q10 : You should expect about 173 units in October 2026. This is an estimate based on the 12-month a
+06-m5-generate-level1-csv.md:708:Fix: when readings are fractional, accept units that are the difference rounded to a whole unit (|diff − un
+06-m5-generate-level1-csv.md:799:  "new_string": "      // Round away float noise (6625.5
+… [1727 more characters truncated]
+```
+
+</details>
+
+<details><summary>🔧 Bash: Find eval and UI review moments</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source/docs/trajectory/sessions && grep -n -E \"322/322|322 of 322|128/128|percent_of|can you review the ui/ux|do all the fixes|Full-history|history audit\" 0[4-9]-*.md | grep -v '\"' | cut -c1-150 | head -20; grep -n \"### 🤖 Claude\" 01-m0-planning.md | awk -F: '$1>220 && $1<260' | head -2; sed -n 225,232p 01-m0-planning.md | cut -c1-150",
+  "description": "Find eval and UI review moments"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+04-m3-extraction-v1-and-eval-set.md:1771:Level 1 fields: 128/128 (100.0%)
+04-m3-extraction-v1-and-eval-set.md:1794:Level 1 fields: 128/128 (100.0%)
+04-m3-extraction-v1-and-eval-set.md:1864:Level 1 fields: 128/128 (100.0%)
+04-m3-extraction-v1-and-eval-set.md:1865:All scored values (incl. history): 322/322 (100.0%)
+04-m3-extraction-v1-and-eval-set.md:1874:Level 1 fields: 128/128 (100.0%)
+04-m3-extraction-v1-and-eval-set.md:1886:Level 1 fields: 128/128 (100.0%)
+04-m3-extraction-v1-and-eval-set.md:1903:All three models score 128/128 on Level 1. The only misses are history cells on the low-resolution IESCO_0004
+04-m3-extraction-v1-and-eval-set.md:2165:**Results:** the extraction prompt plus `npm run eval` scored **128/128 Level 1 fields** on the 8 golden bill
+05-m4-verification.md:1414:Level 1 fields: 128/128 (100.0%)
+05-m4-verification.md:1418:Verification: Level 1 first read 100.0% (128/128) → verified 100.0% (128/128)
+05-m4-verification.md:1624:Level 1 fields: 128/128 (100.0%)
+05-m4-verification.md:1625:All scored values (incl. history): 322/322 (100.0%)
+05-m4-verification.md:1628:Verification: Level 1 first read 100.0% (128/128) → verified 100.0% (128/128)
+08-m7-web-app-and-ui-review.md:1400:<details><summary>🔧 Bash: Add percent_of tool, fix empty-form status, retest</summary>
+08-m7-web-app-and-ui-review.md:2137:140:- **Sat 15:55**: M7 done (record 010). `/api/extract` streams first read then verified result (NDJSON, `maxDur
+08-m7-web-app-and-ui-review.md:2210:can you review the ui/ux for this app and suggest improvements
+08-m7-web-app-and-ui-review.md:2560:do all the fixes
+222:### 🤖 Claude
+
+## Option A: Vision LLM end to end (simplest)
+A vision model reads each bill image and fills the Level 1 schema plus the consumption history in one structured call. A second LLM call answers each 
+
+**Pros**
+- Quickest to build; you could have a working version in a few hours.
+- Copes with tilted scans, Urdu text and the three different layouts without special code.
+- Very little code to maintain.
+```
+
+</details>
+
+### 🤖 Claude
+
+I have the moments. Now updating the script: highlights go in `sessions.json` as text snippets, and the export adds an anchor at each one and shows times in PKT.
+
+<details><summary>🔧 Read: ~/code/app-challenge-01/source/scripts/export-trajectory.ts</summary>
+
+```
+{
+  "file_path": "~/code/app-challenge-01/source/scripts/export-trajectory.ts",
+  "offset": 120
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+120	  timestamp?: string;
+121	  attachment?: { type: string; prompt?: string };
+122	};
+123	
+124	export function renderTranscript(lines: Entry[]): { md: string; prompts: string[] } {
+125	  const out: string[] = [];
+126	  const prompts: string[] = [];
+127	  for (const e of lines) {
+128	    if (e.type === "attachment" && e.attachment?.type === "queued_command" && e.attachment.prompt) {
+129	      const p = redact(stripReminders(String(e.attachment.prompt)));
+130	      if (p) {
+131	        prompts.push(p);
+132	        out.push(`### 🧑 User (sent while Claude was working)\n\n${p}\n`);
+133	      }
+134	      continue;
+135	    }
+136	    if ((e.type !== "user" && e.type !== "assistant") || !e.message || e.isMeta) continue;
+137	    const { role, content } = e.message;
+138	    if (role === "user") {
+139	      if (typeof content === "string") {
+140	        const p = redact(stripReminders(content));
+141	        if (!p || p === "/clear" || p.startsWith("<task-notification")) continue;
+142	        if (p.startsWith("<agent-message")) {
+143	          out.push(`### 🤖 Subagent report\n\n${p.replace(/<\/?agent-message[^>]*>/g, "").trim()}\n`);
+144	          continue;
+145	        }
+146	        prompts.push(p);
+147	        out.push(`### 🧑 User\n\n${p}\n`);
+148	        continue;
+149	      }
+150	      for (const b of content) {
+151	        if (b.type === "text") {
+152	          const p = redact(stripReminders(b.text ?? ""));
+153	          if (!p || p.startsWith("[Request interrupted")) continue;
+154	          prompts.push(p);
+155	          out.push(`### 🧑 User\n\n${p}\n`);
+156	        } else if (b.type === "tool_result") {
+157	          const r = redact(stripReminders(resultText(b.content)));
+158	          if (/^(User has answered your questions|Your questions have been answered|The user answered)/.test(r)) {
+159	            prompts.push(`(answer to Claude's question) ${r}`);
+160	            out.push(`### 🧑 User (answer to Claude's question)\n\n${r}\n`);
+161	            continue;
+162	          }
+163	          out.push(`<details><summary>Result</summary>\n\n${fence(truncate(r || "(empty)", MAX_RESULT))}\n\n</details>\n`);
+164	        } else if (b.type === "image") {
+165	          out.push(`_[image omitted]_\n`);
+166	        }
+167	      }
+168	    } else if (role === "assistant" && Array.isArray(content)) {
+169	      for (const b of content) {
+170	        if (b.type === "text" && b.text?.trim()) {
+171	          out.push(`### 🤖 Claude\n\n${redact(b.text.trim())}\n`);
+172	        
+… [4736 more characters truncated]
+```
+
+</details>
+
+<details><summary>🔧 Bash: Add highlights, PKT times and How-we-worked to exporter</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source && python3 - <<'EOF'\np='scripts/export-trajectory.ts'\ns=open(p).read()\ndef rep(old,new):\n    global s\n    assert old in s, old[:60]\n    s=s.replace(old,new)\nrep('type Session = { id: string; title: string; note?: string };',\n'''type Highlight = { find: string; title: string; why: string };\ntype Session = { id: string; title: string; note?: string; highlights?: Highlight[] };''')\nrep('export function renderTranscript(lines: Entry[]): { md: string; prompts: string[] } {',\n'''/** ISO timestamp → \"Sat 2026-12-05 13:30 PKT\" (UTC+5, no daylight saving). */\nexport function toPkt(iso: string): string {\n  if (!iso) return \"\";\n  const d = new Date(Date.parse(iso) + 5 * 3600_000);\n  const day = [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"][d.getUTCDay()];\n  return `${day} ${d.toISOString().slice(0, 16).replace(\"T\", \" \")} PKT`;\n}\n\nexport function renderTranscript(lines: Entry[]): { blocks: string[]; prompts: string[] } {''')\nrep('  return { md: out.join(\"\\\\n\"), prompts };','  return { blocks: out, prompts };')\nrep('''    const { md, prompts } = renderTranscript(entries);\n    const parts = [`# ${s.title}\\\\n`, `Session \\\\`${s.id}\\\\`, started ${first}.${s.note ? ` ${s.note}` : \"\"}\\\\n`, md];\n''','''    const { blocks, prompts } = renderTranscript(entries);\n    const name = `${String(i + 1).padStart(2, \"0\")}-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\")}.md`;\n    // Anchor each highlight at the first block that contains its snippet.\n    for (const h of s.highlights ?? []) {\n      const at = blocks.findIndex((b) => b.includes(h.find));\n      if (at < 0) throw new Error(`${s.title}: highlight snippet not found: ${h.find}`);\n      const id = `h${highlights.length + 1}`;\n      blocks[at] = `<a id=\"${id}\"></a>\\\\n\\\\n${blocks[at]}`;\n      highlights.push(`${highlights.length + 1}. **[${h.title}](sessions/${name}#${id})** (${s.title.split(\" \")[0]}). ${h.why}`);\n    }\n    const parts = [`# ${s.title}\\\\n`, `Session \\\\`${s.id}\\\\`, started ${toPkt(first)}.${s.note ? ` ${s.note}` : \"\"}\\\\n`, blocks.join(\"\\\\n\")];\n''')\nrep('''          `\\\\n---\\\\n\\\\n## Subagent: ${meta.agentType ?? \"agent\"} (${meta.model ?? \"model unknown\"}): ${redact(meta.description ?? \"\")}\\\\n\\\\n${sub.md}`,''',\n'''          `\\\\n---\\\\n\\\\n## Subagent: ${meta.agentType ?? \"agent\"} (${meta.model ?? \"model unknown\"}): ${redact(meta.description ?? \"\")}\\\\n\\\\n${sub.blocks.join(\"\\\\n\")}`,''')\nrep('''    const name = `${String(i + 1).padStart(2, \"0\")}-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\")}.md`;\n    writeFileSync''','''    writeFileSync''')\nrep('''${first.slice(0, 16).replace(\"T\", \" \")} UTC |''','''${toPkt(first)} |''')\nrep('''  const index: string[] = [];''','''  const index: string[] = [];\n  const highlights: string[] = [];''')\nrep('''This folder holds that interaction history, generated by \\\\`npm run trajectory\\\\` ([scripts/export-trajectory.ts](../../scripts/export-trajectory.ts)) from the Claude Code transcripts.\n''','''This folder holds that interaction history, generated by \\\\`npm run trajectory\\\\` ([scripts/export-trajectory.ts](../../scripts/export-trajectory.ts)) from the Claude Code transcripts. Times are Pakistan time (PKT, UTC+5).\n\n## How we worked\n\n- **Plan first, then one session per milestone.** The planning session (M0) is where most of the human direction happened: the approach was chosen from three options, models were tested on the training bills before being picked, the rules of the challenge went into [CLAUDE.md](../../../CLAUDE.md), every design choice went into a [decision record](../decisions/README.md), and the work was split into milestones in [PLAN.md](../../../PLAN.md).\n- **That is why later sessions open with just \"start M4\".** Each new session read the plan, CLAUDE.md and the relevant decisio
+… [1324 more characters truncated]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+272:## Sessions
+```
+
+</details>
+
+<details><summary>🔧 Bash: Write highlights config and regenerate</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source && python3 - <<'EOF'\np='scripts/export-trajectory.ts'\ns=open(p).read()\nold=\"- **The human checked the work, not just the code.** Golden values for the training bills were drafted by Claude and checked by hand against the images before any prompt was tuned against them; UI and answer quality were reviewed in the browser.\"\nassert old in s\ns=s.replace(old,\"- **The human checked the work, not just the code.** Golden values for the training bills were drafted by Claude and checked by hand against the images before they were used to measure extraction. The human also asked for a UI/UX review of the finished app and decided which fixes to make.\")\nopen(p,'w').write(s)\nEOF\ncat > docs/trajectory/sessions.json <<'EOF'\n[\n  {\n    \"id\": \"9ae3ed56-90c0-4cb1-8453-67b5a98a56c2\",\n    \"title\": \"M0 Planning\",\n    \"highlights\": [\n      { \"find\": \"Give me 3 options for possible approaches\", \"title\": \"Choosing the approach\", \"why\": \"Three architectures compared with pros and cons; the chosen one has the model read the bill and code do every calculation.\" },\n      { \"find\": \"can you check the current OpenAI models\", \"title\": \"Models picked by testing, not memory\", \"why\": \"The OpenAI models were newer than Claude's training data, so candidates were run on the training bills and scored before choosing (record 003).\" },\n      { \"find\": \"maybe you could find some more sample bill images\", \"title\": \"Researching net-metered bills\", \"why\": \"The human found three real net-metered bills online; Claude worked out their layouts, which became record 005 and shaped the extraction schema.\" },\n      { \"find\": \"you're factoring yourself out\", \"title\": \"Human corrects the time estimate\", \"why\": \"The human pointed out that Claude had planned at human speed; the plan and option choice were redone with that in mind.\" },\n      { \"find\": \"would TDD help here?\", \"title\": \"Test-first for the deterministic code\", \"why\": \"Leads to record 006: tests first for calculators, checks and CSV code; extraction measured on golden files; never hand-labelling the scored bills.\" }\n    ]\n  },\n  { \"id\": \"3aec5477-bea6-4431-91f3-8f1c324c08b1\", \"title\": \"M1 Scaffold\" },\n  {\n    \"id\": \"3cbd724f-eb5d-47a6-89cc-30e790dd7ad1\",\n    \"title\": \"M2 Core domain\",\n    \"highlights\": [\n      { \"find\": \"does #1 mean that the model returns the values as string\", \"title\": \"Why the model returns printed text, not numbers\", \"why\": \"The human questions a schema choice; Claude explains why code, not the model, converts \\\"38,209CR\\\" into -38209.\" }\n    ]\n  },\n  {\n    \"id\": \"54da9f2e-2f5f-4192-b9e7-74aee1eb91f0\",\n    \"title\": \"M3 Extraction v1 and eval set\",\n    \"highlights\": [\n      { \"find\": \"Your questions have been answered: \\\"IESCO and new-style LESCO\", \"title\": \"Human decides the layout mapping\", \"why\": \"Which printed line counts as which Level 1 field on IESCO/LESCO bills was a judgement call, put to the human (record 008).\" },\n      { \"find\": \"did you mainly want me to verify these points\", \"title\": \"Human spot-checks the golden values\", \"why\": \"The expected values used to measure extraction were checked against the bill images by hand before any tuning.\" }\n    ]\n  },\n  {\n    \"id\": \"68c986c4-450b-4915-91e1-d8188863fdf9\",\n    \"title\": \"M4 Verification\",\n    \"highlights\": [\n      { \"find\": \"All scored values (incl. history): 322/322\", \"title\": \"Measuring the verified pipeline\", \"why\": \"Two reads, arithmetic checks and targeted re-reads scored on clean and deliberately degraded copies of the bills (record 004).\" }\n    ]\n  },\n  {\n    \"id\": \"567d8867-934a-48ce-8ed9-57795a3cece0\",\n    \"title\": \"M5 Generate level1.csv\",\n    \"highlights\": [\n      { \"find\": \"Fix: when readings are fractional\", \"title\": \"A check failing on every IESCO bill
+… [2203 more characters truncated]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+
+Node.js v24.15.0
+# LLM trajectory
+
+The whole solution was built with **Claude Code** (model `claude-opus-5-5`; one web-fetch subagent on `claude-haiku-5-5`), one session per milestone in [PLAN.md](../../../PLAN.md).
+This folder holds that interaction history, generated by `npm run trajectory` ([scripts/export-trajectory.ts](../../scripts/export-trajectory.ts)) from the Claude Code transcripts.
+
+| What | Where |
+|---|---|
+| Coding agent prompts (every prompt typed, plus answers to Claude's questions) | [prompts.md](prompts.md) |
+| Full sessions: prompts, Claude's replies, tool calls and (truncated) results | [sessions/](sessions/) |
+| AI API prompts used by the solution (versioned) | [../../prompts/](../../prompts/) |
+| Planning-phase model-comparison scripts and their API prompts | [model-comparison/](model-comparison/) |
+
+## Sessions
+
+| # | Session | Started | Prompts |
+|---|---|---|---|
+| 1 | [M0 Planning](sessions/01-m0-planning.md) | 2026-12-05 07:30 UTC | 27 |
+| 2 | [M1 Scaffold](sessions/02-m1-scaffold.md) | 2026-12-05 08:27 UTC | 4 |
+| 3 | [M2 Core domain](sessions/03-m2-core-domain.md) | 2026-12-05 08:37 UTC | 2 |
+| 4 | [M3 Extraction v1 and eval set](sessions/04-m3-extraction-v1-and-eval-set.md) | 2026-12-05 08:45 UTC | 5 |
+| 5 | [M4 Verification](sessions/05-m4-verification.md) | 2026-12-05 09:09 UTC | 1 |
+| 6 | [M5 Generate level1.csv](sessions/06-m5-generate-level1-csv.md) | 2026-12-05 09:31 UTC | 1 |
+| 7 | [M6 Level 2 answers](sessions/07-m6-level-2-answers.md) | 2026-12-05 09:40 UTC | 3 |
+| 8 | [M7 Web app and UI review](sessions/08-m7-web-app-and-ui-review.md) | 2026-12-05 10:41 UTC | 3 |
+| 9 | [M8 Deployment](sessions/09-m8-deployment.md) | 2026-12-05 11:17 UTC | 2 |
+| 10 | [M9 Submission](sessions/10-m9-submission.md) | 2026-12-05 12:58 UTC | 1 |
+
+## How the export was made
+
+- Included: every session from planning onwards, in order, and subagent transcripts.
+- Left out: images (bills and screenshots), system reminders and harness metadata. Extended thinking was not stored by the tool. One earlier session that only checked which API key in `.env` was valid is excluded, because it handled the keys.
+- Truncated: tool inputs over 4000 characters and tool results over 2500.
+- Redacted: personal identifiers (names, addresses, reference, consumer, account and meter numbers, CNICs, phone numbers, e-mail addresses), API keys and the home-directory path. One of the research sample bills wa
+… [243 more characters truncated]
+```
+
+</details>
+
+<details><summary>🔧 Bash: Show the export error</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source && npm run trajectory 2>&1 | grep -m3 -E \"Error|error\"",
+  "description": "Show the export error"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+if (at < 0) throw new Error(`${s.title}: highlight snippet not found: ${h.find}`);
+Error: M9 Submission: highlight snippet not found: Caught a leak in my own export
+```
+
+</details>
+
+<details><summary>🔧 Bash: Find the leak message text in transcript</summary>
+
+```
+{
+  "command": "cd ~/.claude/projects/-Users-alikazmi-code-app-challenge-01/ && jq -r 'select(.type==\"assistant\") | .message.content[] | select(.type==\"text\") | .text' c339f36c-*.jsonl | grep -n -i \"leak\" | cut -c1-120",
+  "description": "Find the leak message text in transcript"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+2:Building the transcript converter now; first checking whether the extraction schema ever captures identifiers that cou
+5:No leaks of the unredacted sample's details. Checking the web-fetch subagent's output (it read bill pages online) and 
+21:Clean now. Rewriting the two unpushed commits into one so the leaked fragments never reach the history.
+30:  - I caught one leak myself before pushing: a search command I ran this session contained parts of that sample's nam
+Shell cwd was reset to ~/code/app-challenge-01
+```
+
+</details>
+
+<details><summary>🔧 Bash: Fix snippet, regenerate and review</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source && sed -i '' 's/\"find\": \"Caught a leak in my own export\"/\"find\": \"Rewriting the two unpushed commits into one\"/' docs/trajectory/sessions.json && npm run trajectory 2>&1 | grep -E \"Error\" ; sed -n 1,45p docs/trajectory/README.md | cut -c1-260; grep -n '<a id=\"h' docs/trajectory/sessions/*.md | cut -c1-90",
+  "description": "Fix snippet, regenerate and review"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+# LLM trajectory
+
+The whole solution was built with **Claude Code** (model `claude-opus-5-5`; one web-fetch subagent on `claude-haiku-5-5`), one session per milestone in [PLAN.md](../../../PLAN.md).
+This folder holds that interaction history, generated by `npm run trajectory` ([scripts/export-trajectory.ts](../../scripts/export-trajectory.ts)) from the Claude Code transcripts. Times are Pakistan time (PKT, UTC+5).
+
+## How we worked
+
+- **Plan first, then one session per milestone.** The planning session (M0) is where most of the human direction happened: the approach was chosen from three options, models were tested on the training bills before being picked, the rules of the challenge went
+- **That is why later sessions open with just "start M4".** Each new session read the plan, CLAUDE.md and the relevant decision records, so the instructions were already written down. Claude stopped and asked when a choice was the human's to make (bill layout 
+- **The human checked the work, not just the code.** Golden values for the training bills were drafted by Claude and checked by hand against the images before they were used to measure extraction. The human also asked for a UI/UX review of the finished app and
+- **Claude did the building and the measuring.** All code, tests (written first for deterministic logic), prompts and docs were written by Claude Code; every prompt or model change was measured on the golden bills before being adopted, and the results are in t
+- **Division of labour inside the product follows the same idea.** The models read the bill and phrase answers; code checks the reading and computes every number ([record 001](../decisions/001-architecture.md)).
+
+## Highlights
+
+Moments worth reading, in order. Each link jumps to that point in the session.
+
+1. **[Choosing the approach](sessions/01-m0-planning.md#h1)** (M0). Three architectures compared with pros and cons; the chosen one has the model read the bill and code do every calculation.
+2. **[Models picked by testing, not memory](sessions/01-m0-planning.md#h2)** (M0). The OpenAI models were newer than Claude's training data, so candidates were run on the training bills and scored before choosing (record 003).
+3. **[Researching net-metered bills](sessions/01-m0-planning.md#h3)** (M0). The human found three real net-metered bills online; Claude worked out their layouts, which became record 005 and shaped the extraction schema.
+4. **[Human corrects the time estimate](sessions/01-m0-planning.md#h4)** 
+… [4380 more characters truncated]
+```
+
+</details>
+
+### 🤖 Claude
+
+All 15 highlights resolve to anchors. Checking two claims against the transcript before committing.
+
+<details><summary>🔧 Bash: Verify highlight claims 4 and 12</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source/docs/trajectory/sessions && sed -n 1562,1600p 01-m0-planning.md | cut -c1-220; grep -n -i -B2 -A6 \"rounded\" 08-m7-web-app-and-ui-review.md | grep \"Claude\" -A6 | head -12 | cut -c1-200",
+  "description": "Verify highlight claims 4 and 12"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<a id="h4"></a>
+
+### 🧑 User
+
+you're factoring yourself out. you'll probably finish way earlier than if I or another human were doing this manually :)
+
+### 🤖 Claude
+
+Fair point. My estimates assumed a person writing the code by hand. With me building, coding time stops being the bottleneck, and that narrows the gap between the options a lot.
+
+## What changes
+- **The UI cost difference shrinks.** I can write a Next.js interface (upload, tables, chat, charts) about as quickly as a Streamlit one. The "half a day more" is closer to an hour or two.
+- **Option 2's main downside mostly disappears,** while its upsides remain: polish, mobile layout, and a clean Vercel deployment.
+- **Even option 3's extra setup work is cheap for me.** Its remaining downside is complexity for the judges, which my speed doesn't change.
+
+## What still takes real time, whoever builds it
+- **Model call latency:** every full run is about 10 bills × 2 reads at roughly 10 seconds each, and improving the prompts means many runs. This is the real loop, and it's the same in either language.
+- **Your time:** reviewing results, checking outputs against the bills, testing the app, and recording the demo.
+- **Verifying the UI in a browser:** I can drive Chrome to test it, but it's slower than writing the code.
+- **Deployment and environment surprises:** time limits, upload limits, environment variables. These are faster for me to fix, but not instant.
+- **The judges:** a simpler setup is less likely to fail when they try to run it, however fast it was built.
+
+## Revised recommendation
+**Option 2 (Next.js, all TypeScript) is now my pick.**
+- A polished, mobile-friendly app should score better on "The app" and covers two optional extras.
+- It stays one language with one deployment, so the setup the judges run is still simple.
+- `sharp` covers the image clean-up we need (straightening, sharpening, enlarging, cropping for the zoomed second look).
+- The extra build time is now small, and accuracy work stays the priority.
+
+**Option 1 (Streamlit)** is still the safer choice if you want the simplest possible setup for judges or Python's image libraries. Its advantage is now reliability, not speed.
+
+**Option 3** still isn't worth it: two languages add complexity for the judges without adding much.
+
+Let me know when you've decided, or if there's more you want to explore first.
+
+### 🧑 User
+
+Agreed with Option 2. Lets write the decision records first and commit.
+```
+
+</details>
+
+### 🤖 Claude
+
+Highlight 4 was slightly off: the correction changed the stack recommendation (Streamlit → Next.js), not the plan. Fixing that and checking 12.
+
+<details><summary>🔧 Bash: Read Claude's note before the percent_of fix</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source/docs/trajectory/sessions && grep -n \"### 🤖 Claude\" 08-m7-web-app-and-ui-review.md | awk -F: '$1<1400' | tail -1 | cut -d: -f1 | xargs -I{} sed -n '{},1399p' 08-m7-web-app-and-ui-review.md | cut -c1-300 | head -12",
+  "description": "Read Claude's note before the percent_of fix"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+### 🤖 Claude
+
+Two fixes: the model had no way to compute "share of" (only divide or percent change), so I'll add a `percent_of` operation; and an empty POST should be a 400, not a 500.
+```
+
+</details>
+
+<details><summary>🔧 Bash: Find what prompted the percent_of fix</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source/docs/trajectory/sessions && grep -n -i -E \"percent|share\" 08-m7-web-app-and-ui-review.md | awk -F: '$1>1300 && $1<1400' | grep -v '\"' | cut -c1-250 | head",
+  "description": "Find what prompted the percent_of fix"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+<details><summary>🔧 Bash: Look at the smoke test output before the fix</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source/docs/trajectory/sessions && sed -n 1300,1398p 08-m7-web-app-and-ui-review.md | grep -i -E \"%|share|percent|ratio\" | cut -c1-250 | head -8",
+  "description": "Look at the smoke test output before the fix"
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+curl -s -N -F "bill=@context/train/bills/KESC_0008.png;type=image/png"  >   0.00s user 0.00s system 0% cpu 21.240 total
+  "command": "S=/private/tmp/claude-502/s/[number]/scratchpad; python3 - <<EOF\nimport json\nv=[json.loads(l) for l in open('$S/extract.ndjson')][-1]['view']\nbill=v['bill']\nfor name,body in [('std',{'bill':bill,'question_id':'Q6'}),('free1',{'bill'
+{"question":"What are my average monthly units consumed, and how does this month compare?","answer":"Your average monthly usage over the 12 months before this bill, from April 2025 to March 2026, is 156.4 units. This month’s 151 units are 5.4 units b
+{"question":"How much GST am I paying, and what share of my current bill is it?","answer":"You are paying PKR 520.21 as GST, which is about 15% of your current bill of PKR 3,430.24.","source":"model","estimate":false,"interpretation":null,"tools":["c
+  "command": "python3 - <<'EOF'\np='source/prompts/chat.md'\ns=open(p).read()\ns=s.replace(\"For any computed figure, call `calculate` first. Never round, convert or invent a number.\",\"For any computed figure, call `calculate` first, then quote its
+{"question":"How much GST am I paying, and what share of my current bill is it?","answer":"You are paying GST of PKR 520.21, which is about 0.15 of your current bill of PKR 3,430.24.","source":"model","estimate":false,"interpretation":null,"tools":["
+Two fixes: the model had no way to compute "share of" (only divide or percent change), so I'll add a `percent_of` operation; and an empty POST should be a 400, not a 500.
+```
+
+</details>
+
+### 🤖 Claude
+
+Highlight 12 is accurate: the model first rounded to "about 15%", then gave "0.15". Fixing 4, regenerating and committing.
+
+<details><summary>🔧 Bash: Fix highlight 4, regenerate, scan, lint, test</summary>
+
+```
+{
+  "command": "cd ~/code/app-challenge-01/source && python3 - <<'EOF'\nimport json\np='docs/trajectory/sessions.json'\nd=json.load(open(p))\nfor h in d[0]['highlights']:\n    if h['find'].startswith(\"you're factoring\"):\n        h['title']=\"Human corrects Claude's cost estimates\"\n        h['why']=\"Claude had costed the options as if a person were writing the code; once corrected, its recommendation changed from Streamlit to Next.js (record 002).\"\ns=json.dumps(d,indent=2,ensure_ascii=False)\nopen(p,'w').write(s+\"\\n\")\nEOF\nnpm run trajectory 2>&1 | grep Error; grep -rn -i -E \"[redacted]|[redacted]|sk-[A-Za-z0-9]{12}\" docs/trajectory | grep -v \"^docs/trajectory/sessions/10\" | head -3; grep -c -i -E \"[redacted]|[redacted]\" docs/trajectory/sessions/10-m9-submission.md; npx prettier --version >/dev/null 2>&1; npm run lint 2>&1 | tail -2; npm test 2>&1 | grep Tests",
+  "description": "Fix highlight 4, regenerate, scan, lint, test"
+}
 ```
 
 </details>

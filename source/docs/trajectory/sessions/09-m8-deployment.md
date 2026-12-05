@@ -1,6 +1,6 @@
 # M8 Deployment
 
-Session `33f4c4d9-1e4b-4230-88b5-5af407f85351`, started 2026-12-05T11:17:56.265Z.
+Session `33f4c4d9-1e4b-4230-88b5-5af407f85351`, started Sat 2026-12-05 16:17 PKT.
 
 ### 🧑 User
 
@@ -336,6 +336,8 @@ source/docs/decisions/002-tech-stack.md:17:| **2. Next.js, all TypeScript** | Po
 ### 🧑 User (answer to Claude's question)
 
 The user answered: "I'll create a PUBLIC GitHub repo under ali-kazmi85 and push all of main's history (17 commits; audit found no bill images, .env, context/ files or real identifiers). What should the repo be called?"="utility-bill-decoder (Recommended)", "The public Vercel URL will call OpenAI with your key, so anyone with the link spends your credits (~20 s of gpt-6.2-sol + astra per upload). How should the deployed app be protected?"="Lets add a BYOK feature. If the key is not available in the environment variable, the app asks the user to provide their own OpenAI API key", "How should the OpenAI key get to Vercel?"="It shouldn't. Explained in previous answer.". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.
+
+<a id="h14"></a>
 
 ### 🤖 Claude
 

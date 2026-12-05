@@ -1,6 +1,6 @@
 # M7 Web app and UI review
 
-Session `59c3bc9c-d98a-4245-b1a0-d3afed9bca94`, started 2026-12-05T10:41:40.703Z.
+Session `59c3bc9c-d98a-4245-b1a0-d3afed9bca94`, started Sat 2026-12-05 15:41 PKT.
 
 ### 🧑 User
 
@@ -1397,6 +1397,8 @@ Extraction streams both events (21 s). Now the ask route, standard and free-form
 
 Two fixes: the model had no way to compute "share of" (only divide or percent change), so I'll add a `percent_of` operation; and an empty POST should be a 400, not a 500.
 
+<a id="h12"></a>
+
 <details><summary>🔧 Bash: Add percent_of tool, fix empty-form status, retest</summary>
 
 ```
@@ -2203,6 +2205,8 @@ M7 is finished and committed (`dd3ea32`). I tested the app end to end on your de
 **Known limit:** the number check confirms each number appears somewhere on the bill, in the question or in a tool result. It doesn't confirm the number came from the right line. This is recorded in the new decision record 010, along with the other design choices.
 
 Next is M8, which needs you for two steps: create a public GitHub repo, and log in to Vercel and link the project. After that I can deploy, set the environment variables and test with a training bill on the public URL.
+
+<a id="h13"></a>
 
 ### 🧑 User
 

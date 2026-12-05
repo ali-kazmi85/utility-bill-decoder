@@ -1,6 +1,6 @@
 # M0 Planning
 
-Session `9ae3ed56-90c0-4cb1-8453-67b5a98a56c2`, started 2026-12-05T07:30:48.175Z.
+Session `9ae3ed56-90c0-4cb1-8453-67b5a98a56c2`, started Sat 2026-12-05 12:30 PKT.
 
 ### 🧑 User
 
@@ -215,6 +215,8 @@ You also have to provide the **LLM trajectory**, meaning the prompts sent to the
 
 Should I scaffold the project structure and start on extraction, or look at a few of the bills first to see how much the layouts differ?
 
+<a id="h1"></a>
+
 ### 🧑 User
 
 Give me 3 options for possible approaches with pros/cons
@@ -372,6 +374,8 @@ I'd use (2) for the main second read, since it costs nothing extra to set up and
 
 ## One thing to check first
 I don't know for certain which OpenAI models your key can use, and model names have changed since my training data. I can query your account's model list, which only uses the key in `.env` and doesn't print it, then pick the strongest vision model for extraction and a mini model for answers. Should I check that and then set up the project? A Python backend fits OpenAI's SDK well. Do you want Streamlit for the UI (quickest) or something more polished like Next.js?
+
+<a id="h2"></a>
 
 ### 🧑 User
 
@@ -928,6 +932,8 @@ Sources:
 - [Dunya News: LESCO reduces export unit rate](https://dunyanews.tv/en/Business/933485-lesco-reduces-export-unit-rate-for-net-metering-consumers)
 - [Business Recorder: Procedure and benefits of net metering](https://www.brecorder.com/news/[number])
 - [Import and Export Unit Meaning in Your Electricity Bill](https://origianpower.in/education/import-export-units/)
+
+<a id="h3"></a>
 
 ### 🧑 User
 
@@ -1553,6 +1559,8 @@ The Python pipeline serves an API; a Next.js app calls it. Either both run on Ve
 
 Whichever you choose, the pipeline is the same, so the model, the prompts and the decision records don't change.
 
+<a id="h4"></a>
+
 ### 🧑 User
 
 you're factoring yourself out. you'll probably finish way earlier than if I or another human were doing this manually :)
@@ -1835,6 +1843,8 @@ I wrote `CLAUDE.md` at the repo root and committed it (`c412353`). It covers:
 I placed it at the **repo root** rather than in `source/`, so Claude Code loads it from the working directory. It's still committed, so the judges see it as part of the trajectory.
 
 Next is setting up the Next.js project in `source/`.
+
+<a id="h5"></a>
 
 ### 🧑 User
 

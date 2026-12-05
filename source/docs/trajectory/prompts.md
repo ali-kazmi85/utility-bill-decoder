@@ -106,3 +106,5 @@ Every prompt typed to Claude Code, in order, per session (redacted as in the ses
 ## M9 Submission
 
 - start M9
+- how would our trajectory look to the judges?
+- yes, add both sections and use PKT

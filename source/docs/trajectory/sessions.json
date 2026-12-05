@@ -1,12 +1,135 @@
 [
-  { "id": "9ae3ed56-90c0-4cb1-8453-67b5a98a56c2", "title": "M0 Planning" },
-  { "id": "3aec5477-bea6-4431-91f3-8f1c324c08b1", "title": "M1 Scaffold" },
-  { "id": "3cbd724f-eb5d-47a6-89cc-30e790dd7ad1", "title": "M2 Core domain" },
-  { "id": "54da9f2e-2f5f-4192-b9e7-74aee1eb91f0", "title": "M3 Extraction v1 and eval set" },
-  { "id": "68c986c4-450b-4915-91e1-d8188863fdf9", "title": "M4 Verification" },
-  { "id": "567d8867-934a-48ce-8ed9-57795a3cece0", "title": "M5 Generate level1.csv" },
-  { "id": "09ceb349-9e52-4e86-8a92-fe59f54c2573", "title": "M6 Level 2 answers" },
-  { "id": "59c3bc9c-d98a-4245-b1a0-d3afed9bca94", "title": "M7 Web app and UI review" },
-  { "id": "33f4c4d9-1e4b-4230-88b5-5af407f85351", "title": "M8 Deployment" },
-  { "id": "c339f36c-af93-4f2f-bf8e-ebabf5c4b27b", "title": "M9 Submission" }
+  {
+    "id": "9ae3ed56-90c0-4cb1-8453-67b5a98a56c2",
+    "title": "M0 Planning",
+    "highlights": [
+      {
+        "find": "Give me 3 options for possible approaches",
+        "title": "Choosing the approach",
+        "why": "Three architectures compared with pros and cons; the chosen one has the model read the bill and code do every calculation."
+      },
+      {
+        "find": "can you check the current OpenAI models",
+        "title": "Models picked by testing, not memory",
+        "why": "The OpenAI models were newer than Claude's training data, so candidates were run on the training bills and scored before choosing (record 003)."
+      },
+      {
+        "find": "maybe you could find some more sample bill images",
+        "title": "Researching net-metered bills",
+        "why": "The human found three real net-metered bills online; Claude worked out their layouts, which became record 005 and shaped the extraction schema."
+      },
+      {
+        "find": "you're factoring yourself out",
+        "title": "Human corrects Claude's cost estimates",
+        "why": "Claude had costed the options as if a person were writing the code; once corrected, its recommendation changed from Streamlit to Next.js (record 002)."
+      },
+      {
+        "find": "would TDD help here?",
+        "title": "Test-first for the deterministic code",
+        "why": "Leads to record 006: tests first for calculators, checks and CSV code; extraction measured on golden files; never hand-labelling the scored bills."
+      }
+    ]
+  },
+  {
+    "id": "3aec5477-bea6-4431-91f3-8f1c324c08b1",
+    "title": "M1 Scaffold"
+  },
+  {
+    "id": "3cbd724f-eb5d-47a6-89cc-30e790dd7ad1",
+    "title": "M2 Core domain",
+    "highlights": [
+      {
+        "find": "does #1 mean that the model returns the values as string",
+        "title": "Why the model returns printed text, not numbers",
+        "why": "The human questions a schema choice; Claude explains why code, not the model, converts \"38,209CR\" into -38209."
+      }
+    ]
+  },
+  {
+    "id": "54da9f2e-2f5f-4192-b9e7-74aee1eb91f0",
+    "title": "M3 Extraction v1 and eval set",
+    "highlights": [
+      {
+        "find": "Your questions have been answered: \"IESCO and new-style LESCO",
+        "title": "Human decides the layout mapping",
+        "why": "Which printed line counts as which Level 1 field on IESCO/LESCO bills was a judgement call, put to the human (record 008)."
+      },
+      {
+        "find": "did you mainly want me to verify these points",
+        "title": "Human spot-checks the golden values",
+        "why": "The expected values used to measure extraction were checked against the bill images by hand before any tuning."
+      }
+    ]
+  },
+  {
+    "id": "68c986c4-450b-4915-91e1-d8188863fdf9",
+    "title": "M4 Verification",
+    "highlights": [
+      {
+        "find": "All scored values (incl. history): 322/322",
+        "title": "Measuring the verified pipeline",
+        "why": "Two reads, arithmetic checks and targeted re-reads scored on clean and deliberately degraded copies of the bills (record 004)."
+      }
+    ]
+  },
+  {
+    "id": "567d8867-934a-48ce-8ed9-57795a3cece0",
+    "title": "M5 Generate level1.csv",
+    "highlights": [
+      {
+        "find": "Fix: when readings are fractional",
+        "title": "A check failing on every IESCO bill",
+        "why": "The first run on the test bills showed the readings check failing on all three IESCO bills; the cause (decimal meter readings) was fixed in the check, not per bill."
+      }
+    ]
+  },
+  {
+    "id": "09ceb349-9e52-4e86-8a92-fe59f54c2573",
+    "title": "M6 Level 2 answers",
+    "highlights": [
+      {
+        "find": "Your questions have been answered: \"Q10",
+        "title": "Human chooses how to read ambiguous questions",
+        "why": "Forecast, set-aside and same-units questions can be read several ways; the human picked the interpretations, and each answer states the one it uses (record 009)."
+      }
+    ]
+  },
+  {
+    "id": "59c3bc9c-d98a-4245-b1a0-d3afed9bca94",
+    "title": "M7 Web app and UI review",
+    "highlights": [
+      {
+        "find": "Add percent_of tool",
+        "title": "Moving a calculation from the model to code",
+        "why": "In testing, the chat model rounded percentages itself; a code tool now computes them, in line with \"all numbers from code\"."
+      },
+      {
+        "find": "can you review the ui/ux for this app",
+        "title": "UI/UX review",
+        "why": "A design review of the finished app, then the fixes: answer first, real progress, how the bill adds up."
+      }
+    ]
+  },
+  {
+    "id": "33f4c4d9-1e4b-4230-88b5-5af407f85351",
+    "title": "M8 Deployment",
+    "highlights": [
+      {
+        "find": "BYOK it is",
+        "title": "Protecting the public URL",
+        "why": "Rate limiting and bring-your-own-key were compared; the public app asks visitors for their own key so a shared link can't spend the owner's credits (record 010)."
+      }
+    ]
+  },
+  {
+    "id": "c339f36c-af93-4f2f-bf8e-ebabf5c4b27b",
+    "title": "M9 Submission",
+    "highlights": [
+      {
+        "find": "Rewriting the two unpushed commits into one",
+        "title": "Catching a privacy slip before it was pushed",
+        "why": "Claude found that one of its own search commands had put fragments of a research bill's personal details into the export, redacted them and rewrote the unpushed commits."
+      }
+    ]
+  }
 ]

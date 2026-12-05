@@ -1,6 +1,6 @@
 # M2 Core domain
 
-Session `3cbd724f-eb5d-47a6-89cc-30e790dd7ad1`, started 2026-12-05T08:37:14.640Z.
+Session `3cbd724f-eb5d-47a6-89cc-30e790dd7ad1`, started Sat 2026-12-05 13:37 PKT.
 
 ### 🧑 User
 
@@ -907,6 +907,8 @@ M2 is done and committed as `6c9d0a1`, well ahead of the 17:00 target. I wrote t
 2. **Subsidies are always made negative**, even when printed without a minus sign. IESCO_0004 prints "Subsidies 3332" with no sign, and the guide says subsidies are recorded as negative. Whether that line belongs in `charges` at all depends on how the extraction prompt treats IESCO's "Bill Charges Breakdown" block. I'll decide that in M3, where the golden files will show it.
 
 Next is M3: survey the test-bill layouts (layouts only, no values), write the extraction prompt, draft golden files for the training bills and research samples, and build the eval command. The golden files will need your spot-check.
+
+<a id="h6"></a>
 
 ### 🧑 User
 

@@ -1,6 +1,6 @@
 # M3 Extraction v1 and eval set
 
-Session `54da9f2e-2f5f-4192-b9e7-74aee1eb91f0`, started 2026-12-05T08:45:20.268Z.
+Session `54da9f2e-2f5f-4192-b9e7-74aee1eb91f0`, started Sat 2026-12-05 13:45 PKT.
 
 ### 🧑 User
 
@@ -1247,6 +1247,8 @@ Before writing the prompt, one interpretation choice affects 5 of the 10 test bi
 
 </details>
 
+<a id="h7"></a>
+
 ### 🧑 User (answer to Claude's question)
 
 Your questions have been answered: "IESCO and new-style LESCO bills (5 of 10 test bills) print a 'Bill Charges Breakdown' with no itemised charge lines: left column Total Electricity Charges, Subsidies, Net Electricity Charges, Taxes (one combined figure), Current Bill. The right column holds Arrears, Installment, Adjustments, W.E Credit, Lock Open Credit and Total FPA. Grand Total = Current Bill + Total FPA + arrears. How should charges and total_charges be filled? (In all options, taxes is [] with the combined Taxes figure in total_taxes, current_bill is Current Bill, and payable_within_due_date is Grand Total.)"="Left column only (Recommended)" selected preview:
@@ -2224,6 +2226,8 @@ Each file has three parts:
 - `extra.history` holds the bill-history months.
 
 If you find a wrong value, either edit the JSON directly or tell me the correction. Then I'll run `npm run eval -- --rescore` to re-score the saved extractions against the fixed files, with no new API calls.
+
+<a id="h8"></a>
 
 ### 🧑 User
 
