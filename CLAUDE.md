@@ -1,0 +1,55 @@
+# Utility Bill Decoder — 10P App Challenge 001
+
+AI app that reads Pakistani electricity bills (K-Electric, LESCO, IESCO), extracts structured details (Level 1), answers questions about them (Level 2), and wraps both in a web app.
+**Deadline: Sunday 2026-12-06, 11:59 PM PKT.** Accuracy of the generated CSVs is what's scored; prioritise it over UI polish.
+
+## Where things are
+
+- `context/` (git-ignored): the participant guide (`AI App Challenge — Participant Guide.docx`), `train/bills/` (5 bills), `test/bills/` (10 scored bills), `test/csv/` (CSV templates), `research/` (3 net-metered sample bills found online, one with unredacted personal data: never commit, share or show it).
+- `source/`: all code and docs (submission layout). Decisions are in `source/docs/decisions/`. Read the relevant record before changing architecture, models, verification or net-metering logic, and update it when a decision changes.
+- `output/`: generated `level1.csv` and `level2.csv`.
+- `demo/`: optional demo video (≤ 3 min).
+
+## Stack and design (see decision records)
+
+- Next.js + TypeScript, deployed on Vercel. CSV generation is a local Node command, not a Vercel function. ([002](source/docs/decisions/002-tech-stack.md))
+- Pipeline: vision extraction (strict structured outputs) → arithmetic checks + second read → **all numbers computed in code** → small model phrases the answer from computed facts only. ([001](source/docs/decisions/001-architecture.md), [004](source/docs/decisions/004-verification.md))
+- OpenAI only. Model names come from env vars: extraction `gpt-6.2-sol`, verification `gpt-6.2-astra`, phrasing `gpt-5.4-mini`. ([003](source/docs/decisions/003-model-selection.md))
+- Net-metered and meter-change bills follow [005](source/docs/decisions/005-net-metered-and-meter-change-bills.md).
+
+## Commands
+
+_To be added once the project is scaffolded._
+
+## Non-negotiable rules (from the participant guide)
+
+**Outputs**
+- Both CSVs must be produced by code from the templates in `context/test/csv/`. Never hand-edit results.
+- Keep column names, row order and `bill_id`/`question_id`/`question` unchanged. Write UTF-8 with a CSV library. No empty `json` or `answer` cells.
+- `level1.csv`: one JSON object per bill on a single line, every field present (`null` when unavailable), numbers as numbers.
+
+**Level 1 extraction**
+- Extract values **as printed**. Never recalculate, round or correct amounts. Remove commas and currency labels.
+- Credits and subsidies are negative (`38209CR` → `-38209`). Dates are `YYYY-MM-DD`; `bill_month` is `YYYY-MM`.
+- `null` for anything not printed, blank, covered by a grey box or unreadable. **Don't guess:** a correct `null` scores, an invented value counts against.
+- `provider` is `KE`, `LESCO` or `IESCO` (file names use `KESC` for KE).
+- The printed **section** decides charges vs taxes, not the line's name. Skip blank and 0 lines. Keep repeated types as separate entries.
+- If only a combined tax amount is printed: `taxes: []` and the amount goes in `total_taxes`.
+- `payable_after_due_date` is the **highest** late amount when several are shown.
+
+**Level 2 answers**
+- Ground every answer in the bill only; no outside tariff data. Say so when the bill lacks a value.
+- Numbers come from code. Label estimates and explain how they were made. State the interpretation used for ambiguous questions.
+- English only, even when the bill is partly in Urdu.
+
+**Everywhere**
+- Never output personal identifiers: names, addresses, CNIC, account, reference, consumer or meter numbers. This includes logs, UI, docs and commits.
+- `README.md` must list every model and service used, matching the code, plus the AI coding tools used.
+- Every env var the code reads goes in `source/.env.example` with placeholder keys. Never commit `.env`.
+- Banned: prebuilt invoice or receipt extraction services (Azure prebuilt-invoice, Textract AnalyzeExpense, Mindee).
+
+## Working conventions
+
+- Commit at each working milestone, with clear messages.
+- Measure changes to prompts or models on the training bills and research samples before adopting them. Record notable results in the relevant decision record.
+- Prompts sent to the model live in versioned files in the repo, not inline strings, because they are part of the submission's required trajectory.
