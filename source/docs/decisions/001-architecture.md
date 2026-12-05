@@ -37,3 +37,4 @@ The same functions back both the CSV generation command and the web app.
 - Extraction errors and answer errors can be told apart and tested separately.
 - The internal schema is wider than the Level 1 schema. A projection step produces the exact Level 1 JSON for `level1.csv`.
 - Unexpected free-form questions depend on the tool set; questions the tools cannot cover are answered with an explicit statement of what the bill does not show.
+- The model copies every printed value as **text** (`"Rs. 3,430"`, `"38209CR"`, `"21st Apr 2026"`); code converts it (`lib/normalise.ts`). This keeps the model from converting or recalculating, makes the conversion testable, and turns anything ambiguous into `null`. Schemas: `lib/schema.ts` (raw model output → normalised `Bill` → `Level1`).

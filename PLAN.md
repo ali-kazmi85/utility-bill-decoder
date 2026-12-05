@@ -14,7 +14,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭️ skipped
 |---|---|---|---|
 | M0 | Groundwork: repo, decisions, CLAUDE.md, plan, branding | Sat 13:30 | ✅ |
 | M1 | Scaffold Next.js project and tooling | Sat 15:00 | ✅ |
-| M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ⬜ |
+| M2 | Core domain, test-first: schemas, normalisation, projection, CSV I/O | Sat 17:00 | ✅ |
 | M3 | Extraction v1 + eval set | Sat 21:00 | ⬜ |
 | M4 | Verification: checks, second read, reconciliation | Sat 23:59 | ⬜ |
 | M5 | **Level 1 CSV generated** for the test bills | Sun 01:00 | ⬜ |
@@ -47,13 +47,13 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] Fill the Commands section of `CLAUDE.md`
 - [x] Commit
 
-## M2 — Core domain (test-first, record 006)
+## M2 — Core domain (test-first, record 006) ✅
 
-- [ ] Zod schemas: internal extraction schema (Level 1 fields + history, registers, net-metering indicators, meter change, FPA month); exact Level 1 output schema
-- [ ] Normalisation: amounts (`Rs.`, commas, `CR`), dates, bill month
-- [ ] Level 1 projection: all fields present, numbers as numbers, readings `null` for multi-register or meter-change bills
-- [ ] CSV read/write: template order kept, quotes doubled, one-line JSON, UTF-8, no empty cells
-- [ ] Commit
+- [x] Zod schemas: internal extraction schema (Level 1 fields + history, registers, net-metering indicators, meter change, FPA month); exact Level 1 output schema
+- [x] Normalisation: amounts (`Rs.`, commas, `CR`), dates, bill month
+- [x] Level 1 projection: all fields present, numbers as numbers, readings `null` for multi-register or meter-change bills
+- [x] CSV read/write: template order kept, quotes doubled, one-line JSON, UTF-8, no empty cells
+- [x] Commit
 
 ## M3 — Extraction v1 + eval set
 
@@ -137,6 +137,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 13:41**: M2 done. `lib/schema.ts` (raw model output as printed text → normalised `Bill` → `Level1`), `lib/normalise.ts`, `lib/bill.ts` (skip 0/blank lines, subsidies negative, history tables merged by month), `lib/level1.ts`, `lib/csv.ts` (fill + validate from templates). 124 tests pass; real templates fill and validate (10/120 rows). Raw-as-text choice noted in record 001.
 - **Sat 13:32**: M1 done. Next.js 16.5 + React 19.3 in `source/`; exact pins: openai 7.71, zod 4.6, sharp 0.35, csv-parse/csv-stringify, vitest 5.1, tsx. OpenAI wrapper (`lib/openai.ts`: SDK retries ×4, 120 s timeout, `ModelError` kinds) with 12 passing tests. Brand theme in `app/globals.css`. Typecheck, lint, build clean.
 - **Sat 13:35**: Branding decided (record 007, `source/docs/brand.md`). Logos copied to `source/public/brand/`. Theme tasks added to M1 and M7.
 - **Sat 13:25**: Planning session closed. Model-comparison scripts saved to `source/docs/trajectory/model-comparison/`. Next: M1 in a fresh session.
