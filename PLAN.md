@@ -61,7 +61,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 - [x] Extraction prompt (`prompts/extract.md`) with every guide rule and all observed layouts (KE, LESCO old/new, IESCO, net-metered)
 - [x] Extraction call: image preprocessing, strict structured output, normalisation
 - [x] Golden files for the 5 training bills + 3 research samples (drafted by Claude)
-- [ ] 🧑 Spot-check the golden files, especially hard fields (listed in each file's `notes`)
+- [x] 🧑 Spot-check the golden files, especially hard fields (listed in each file's `notes`)
 - [x] Eval command: per-field and per-bill accuracy, mismatches listed, results saved
 - [x] First eval run; re-run the model comparison with the full prompt and update record 003 if needed
 - [x] Commit
@@ -137,6 +137,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 14:09**: Golden files spot-checked by the user; values confirmed. Next: M4 in a fresh session.
 - **Sat 13:57**: M3 done. Test set: 4 KE (1 time-of-use), 5 IESCO/LESCO AMI layout (1 folded photo with handwriting), 1 older LESCO; no net-metered or meter-change bills. AMI mapping chosen (record 008). Prompt v1 + `npm run eval`: 128/128 Level 1 fields on 8 golden bills for sol, astra and terra; only history cells on the low-res IESCO_0004 photo differ (record 003). `high` detail kept. Golden spot-check pending (🧑).
 - **Sat 13:41**: M2 done. `lib/schema.ts` (raw model output as printed text → normalised `Bill` → `Level1`), `lib/normalise.ts`, `lib/bill.ts` (skip 0/blank lines, subsidies negative, history tables merged by month), `lib/level1.ts`, `lib/csv.ts` (fill + validate from templates). 124 tests pass; real templates fill and validate (10/120 rows). Raw-as-text choice noted in record 001.
 - **Sat 13:32**: M1 done. Next.js 16.5 + React 19.3 in `source/`; exact pins: openai 7.71, zod 4.6, sharp 0.35, csv-parse/csv-stringify, vitest 5.1, tsx. OpenAI wrapper (`lib/openai.ts`: SDK retries ×4, 120 s timeout, `ModelError` kinds) with 12 passing tests. Brand theme in `app/globals.css`. Typecheck, lint, build clean.
