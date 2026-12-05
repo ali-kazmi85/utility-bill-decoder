@@ -1,48 +1,32 @@
 "use client";
 
-import type { BillView, FieldStatus } from "@/lib/web/view";
 import type { Level1 } from "@/lib/schema";
+import { billBreakdown, type Breakdown } from "@/lib/web/breakdown";
+import type { BillView, FieldStatus } from "@/lib/web/view";
 import { Icon } from "./Icon";
-import { amount, CHARGE_LABELS, date, month, pkr, PROVIDER_NAMES, shortDate, shortMonth, TAX_LABELS, units } from "./format";
+import { amount, CHARGE_LABELS, date, month, pkr, PROVIDER_NAMES, shortMonth, TAX_LABELS, units } from "./format";
 
 type Field = keyof Level1;
 
-const NOT_SHOWN = <span className="not-shown">Not shown</span>;
+const DASH = (
+  <span className="not-shown" title="Not printed, or couldn't be read reliably">
+    —
+  </span>
+);
 
-/** Low-confidence marker (brand.md §5): alert icon and warning text, with the reason as a tooltip. */
+/** Low-confidence marker (brand.md §5): alert icon and warning text; the reason is in the flags list. */
 function Marker({ status, flag }: { status?: FieldStatus; flag?: string }) {
   if (!status || (status.confidence !== "low" && status.resolution !== "null")) return null;
   const why = flag ?? "Verification couldn't confirm this value. Check it against your bill.";
   return (
-    <span className="marker" title={why} tabIndex={0} aria-label={`Check this value: ${why}`}>
+    <span className="marker" title={why}>
       <Icon name="alert" size={14} accent="var(--warning)" />
       Check
     </span>
   );
 }
 
-function Stat({ label, value, marker }: { label: string; value: React.ReactNode; marker?: React.ReactNode }) {
-  return (
-    <div className="stat">
-      <span className="stat-label">{label}</span>
-      <span className="stat-number">{value}</span>
-      {marker}
-    </div>
-  );
-}
-
-function Row({ label, value, marker }: { label: string; value: React.ReactNode; marker?: React.ReactNode }) {
-  return (
-    <div className="dl-row">
-      <dt>{label}</dt>
-      <dd>
-        {value} {marker}
-      </dd>
-    </div>
-  );
-}
-
-const show = <T,>(v: T | null | undefined, f: (x: T) => React.ReactNode) => (v == null ? NOT_SHOWN : f(v));
+const show = <T,>(v: T | null | undefined, f: (x: T) => React.ReactNode) => (v == null ? DASH : f(v));
 
 function SectionTitle({ icon, eyebrow, title, marker }: { icon: Parameters<typeof Icon>[0]["name"]; eyebrow: string; title: string; marker?: React.ReactNode }) {
   return (
@@ -58,47 +42,210 @@ function SectionTitle({ icon, eyebrow, title, marker }: { icon: Parameters<typeo
   );
 }
 
-export function BillDetails({ view }: { view: BillView }) {
-  const { level1: l1, bill } = view;
-  const mark = (f: Field) => <Marker status={view.fields[f]} flag={view.flags.find((x) => x.field === f)?.message} />;
-  const history = bill.history.filter((h) => h.month);
-  const maxUnits = Math.max(1, ...history.map((h) => h.units ?? 0));
-  const showRegisters = bill.registers.length > 1 || bill.net_metered;
-
+function Row({ label, value, marker }: { label: string; value: React.ReactNode; marker?: React.ReactNode }) {
   return (
-    <div className="details">
+    <div className="dl-row">
+      <dt>{label}</dt>
+      <dd>
+        {value} {marker}
+      </dd>
+    </div>
+  );
+}
+
+/** A: the answer first — how much, by when — with the supporting numbers on a quieter line. */
+function AnswerHeader({ view, mark }: { view: BillView; mark: (f: Field) => React.ReactNode }) {
+  const { level1: l1, bill } = view;
+  const pay = l1.payable_within_due_date;
+  return (
+    <header className="answer">
+      <span className="eyebrow">{l1.bill_month ? `Your ${month(l1.bill_month)} bill` : "Your bill"}</span>
+      <h2 className="answer-heading">
+        {pay == null ? (
+          "The amount payable isn't readable on this bill"
+        ) : pay < 0 ? (
+          <>Nothing to pay: you have a credit of {pkr(-pay)}</>
+        ) : pay === 0 ? (
+          "Nothing to pay this month"
+        ) : (
+          <>
+            Pay <span className="nowrap">{pkr(pay)}</span>
+            {l1.due_date ? (
+              <>
+                {" "}by <span className="nowrap">{date(l1.due_date)}</span>
+              </>
+            ) : null}
+          </>
+        )}{" "}
+        {mark("payable_within_due_date")} {mark("due_date")}
+      </h2>
+      <dl className="answer-facts">
+        <div>
+          <dt>After the due date</dt>
+          <dd>
+            {show(l1.payable_after_due_date, pkr)} {mark("payable_after_due_date")}
+          </dd>
+        </div>
+        <div>
+          <dt>Units used</dt>
+          <dd>
+            {show(l1.units_consumed, units)} {mark("units_consumed")}
+          </dd>
+        </div>
+        <div>
+          <dt>This month&apos;s charges</dt>
+          <dd>
+            {show(l1.current_bill, pkr)} {mark("current_bill")}
+          </dd>
+        </div>
+      </dl>
       <div className="chips">
         <span className="chip">{PROVIDER_NAMES[l1.provider]}</span>
         {l1.tariff && <span className="chip">Tariff {l1.tariff}</span>}
-        {l1.bill_month && <span className="chip">{month(l1.bill_month)}</span>}
         {bill.net_metered && (
           <span className="chip chip-icon">
-            <Icon name="bolt" size={16} /> Net metered
+            <Icon name="bolt" size={16} /> Net metered (solar)
           </span>
         )}
-        {view.stage === "first" ? (
-          <span className="chip chip-quiet chip-icon" aria-live="polite">
-            <Icon name="clock" size={16} /> Checking the values…
-          </span>
-        ) : view.verified ? (
+        {view.verified && (
           <span className="chip chip-icon">
             <Icon name="check" size={16} /> Checked by a second read
           </span>
-        ) : null}
+        )}
       </div>
+    </header>
+  );
+}
 
-      {view.stage === "first" && (
-        <p className="caption">You&apos;re seeing the first read. A second read is checking every value; flagged values will be marked.</p>
+/** B: the one visual — the printed totals as a single bar, then the sum written out. */
+function AddsUp({ b }: { b: Breakdown }) {
+  const segments = [
+    ...b.parts.map((p) => ({ ...p, cls: `seg-${p.key}` })),
+    ...b.adjustments.map((a) => ({ ...a, cls: `seg-adj-${a.key}` })),
+  ].filter((s) => s.amount > 0);
+  const total = segments.reduce((a, s) => a + s.amount, 0);
+  return (
+    <div className="adds-up">
+      {total > 0 && (
+        <div className="bar-stack" role="img" aria-label={segments.map((s) => `${s.label} ${pkr(s.amount)}`).join(", ")}>
+          {segments.map((s) => (
+            <span key={s.key + s.label} className={`seg ${s.cls}`} style={{ flexGrow: s.amount }} />
+          ))}
+        </div>
       )}
+      <table className="sum">
+        <tbody>
+          {b.parts.map((p) => (
+            <tr key={p.key}>
+              <td>
+                <span className={`swatch seg-${p.key}`} aria-hidden /> {p.label}
+              </td>
+              <td className="num">{amount(p.amount)}</td>
+            </tr>
+          ))}
+          {b.currentBill != null && (
+            <tr className="subtotal">
+              <td>This month&apos;s charges</td>
+              <td className="num">{amount(b.currentBill)}</td>
+            </tr>
+          )}
+          {b.adjustments.map((a) => (
+            <tr key={a.key}>
+              <td>
+                <span className={`swatch seg-adj-${a.key}${a.amount < 0 ? " swatch-credit" : ""}`} aria-hidden /> {a.label}
+              </td>
+              <td className="num">{amount(a.amount)}</td>
+            </tr>
+          ))}
+          {b.payable != null && b.currentBill != null && (
+            <tr className="total">
+              <td>Payable by the due date</td>
+              <td className="num">{amount(b.payable)}</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+      <p className="caption">
+        Amounts in PKR, as printed.
+        {b.rounded ? " The bill rounds the amount payable to the nearest rupee." : ""}
+        {[...b.parts, ...b.adjustments].some((x) => x.key === "other") ? " “Difference” is worked out from the printed totals." : ""}
+      </p>
+    </div>
+  );
+}
+
+function LineTable({ kind, rows, labels, total, empty, totalLabel, mark }: {
+  kind: string;
+  rows: { label: string; type: string; amount: number }[];
+  labels: Record<string, string>;
+  total: number | null;
+  empty: string;
+  totalLabel: string;
+  mark: React.ReactNode;
+}) {
+  return (
+    <table className="table">
+      <caption className="sr-only">{kind}</caption>
+      <thead>
+        <tr>
+          <th>Line on your bill</th>
+          <th>Kind</th>
+          <th className="num">PKR</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((c, i) => (
+          <tr key={i}>
+            <td>{c.label}</td>
+            <td>{labels[c.type] ?? c.type}</td>
+            <td className="num">{amount(c.amount)}</td>
+          </tr>
+        ))}
+        {rows.length === 0 && (
+          <tr>
+            <td colSpan={3} className="not-shown">
+              {empty}
+            </td>
+          </tr>
+        )}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colSpan={2}>
+            {totalLabel} {mark}
+          </td>
+          <td className="num">{show(total, amount)}</td>
+        </tr>
+      </tfoot>
+    </table>
+  );
+}
+
+const DETAIL_FIELDS: Field[] = ["bill_month", "reading_date", "issue_date", "due_date", "previous_reading", "current_reading", "units_consumed", "sanctioned_load_kw", "arrears"];
+
+export function BillDetails({ view, quick }: { view: BillView; quick?: React.ReactNode }) {
+  const { level1: l1, bill } = view;
+  const flagFor = (f: string) => view.flags.find((x) => x.field === f)?.message;
+  const mark = (f: Field) => <Marker status={view.fields[f]} flag={flagFor(f)} />;
+  const breakdown = billBreakdown(bill);
+
+  // E: history columns that are empty for every month are hidden.
+  const history = bill.history.filter((h) => h.month);
+  const hasBilled = history.some((h) => h.billed_amount != null);
+  const hasPaid = history.some((h) => h.payment != null);
+  const partial = (hasBilled && history.some((h) => h.billed_amount == null)) || (hasPaid && history.some((h) => h.payment == null));
+  const maxUnits = Math.max(1, ...history.map((h) => h.units ?? 0));
+  const historyFlagged = view.flags.some((f) => f.field.startsWith("history."));
+
+  const showRegisters = bill.registers.length > 1 || bill.net_metered;
+  const detailsFlagged = DETAIL_FIELDS.some((f) => view.fields[f]?.confidence === "low" || view.fields[f]?.resolution === "null");
+
+  return (
+    <div className="details">
+      <AnswerHeader view={view} mark={mark} />
+      {quick}
+
       {view.notice && <p className="warning-note">{view.notice}</p>}
-
-      <div className="stats">
-        <Stat label="Payable by due date" value={show(l1.payable_within_due_date, pkr)} marker={mark("payable_within_due_date")} />
-        <Stat label="Due date" value={show(l1.due_date, shortDate)} marker={mark("due_date")} />
-        <Stat label="Units used" value={show(l1.units_consumed, units)} marker={mark("units_consumed")} />
-        <Stat label="This month's bill" value={show(l1.current_bill, pkr)} marker={mark("current_bill")} />
-      </div>
-
       {view.flags.length > 0 && (
         <div className="flags">
           <p className="flags-title">
@@ -115,95 +262,83 @@ export function BillDetails({ view }: { view: BillView }) {
       )}
 
       <section>
-        <SectionTitle icon="checklist" eyebrow="Extracted details" title="Dates, readings and amounts" />
-        <dl className="dl">
-          <Row label="Bill month" value={show(l1.bill_month, month)} marker={mark("bill_month")} />
-          <Row label="Reading date" value={show(l1.reading_date, date)} marker={mark("reading_date")} />
-          <Row label="Issue date" value={show(l1.issue_date, date)} marker={mark("issue_date")} />
-          <Row label="Due date" value={show(l1.due_date, date)} marker={mark("due_date")} />
-          <Row label="Previous reading" value={show(l1.previous_reading, units)} marker={mark("previous_reading")} />
-          <Row label="Current reading" value={show(l1.current_reading, units)} marker={mark("current_reading")} />
-          <Row label="Units consumed" value={show(l1.units_consumed, units)} marker={mark("units_consumed")} />
-          <Row label="Sanctioned load" value={show(l1.sanctioned_load_kw, (v) => `${v} kW`)} marker={mark("sanctioned_load_kw")} />
-          <Row label="Arrears" value={show(l1.arrears, pkr)} marker={mark("arrears")} />
-          <Row label="Payable after due date" value={show(l1.payable_after_due_date, pkr)} marker={mark("payable_after_due_date")} />
-          <Row
-            label="Fuel adjustment (FPA)"
-            value={bill.fpa.amount == null ? NOT_SHOWN : `${pkr(bill.fpa.amount)}${bill.fpa.month ? ` for ${month(bill.fpa.month)}` : ""}`}
-          />
-        </dl>
-        {(l1.previous_reading == null || l1.current_reading == null) && (bill.registers.length > 1 || bill.meter_change.detected) && (
-          <p className="caption">This bill prints several meter registers or a meter change, so a single previous/current reading isn&apos;t shown.</p>
+        <SectionTitle icon="layers" eyebrow="Where your money goes" title="How your bill adds up" />
+        {breakdown ? <AddsUp b={breakdown} /> : <p className="not-shown">The bill&apos;s totals couldn&apos;t be read, so they can&apos;t be broken down.</p>}
+
+        <h4 className="table-title">
+          <Icon name="layers" size={22} /> Charges {mark("charges")}
+        </h4>
+        <LineTable
+          kind="Charges"
+          rows={bill.charges}
+          labels={CHARGE_LABELS}
+          total={l1.total_charges}
+          empty="No individual charges are printed."
+          totalLabel="Total charges"
+          mark={mark("total_charges")}
+        />
+
+        <h4 className="table-title">
+          <Icon name="shield" size={22} /> Taxes and duties {mark("taxes")}
+        </h4>
+        <LineTable
+          kind="Taxes"
+          rows={bill.taxes}
+          labels={TAX_LABELS}
+          total={l1.total_taxes}
+          empty={l1.total_taxes != null ? "Only a combined tax amount is printed." : "No taxes are printed."}
+          totalLabel="Total taxes"
+          mark={mark("total_taxes")}
+        />
+        {bill.fpa.amount != null && (
+          <p className="caption">
+            Fuel adjustment: {pkr(bill.fpa.amount)}
+            {bill.fpa.month ? `, for ${month(bill.fpa.month)}` : ""}.
+          </p>
         )}
       </section>
 
-      <section>
-        <SectionTitle icon="layers" eyebrow="Charges" title="What you're charged for" marker={mark("charges")} />
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Item as printed</th>
-              <th>Type</th>
-              <th className="num">PKR</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bill.charges.map((c, i) => (
-              <tr key={i}>
-                <td>{c.label}</td>
-                <td>{CHARGE_LABELS[c.type] ?? c.type}</td>
-                <td className="num">{amount(c.amount)}</td>
-              </tr>
-            ))}
-            {bill.charges.length === 0 && (
+      {history.length > 0 && (
+        <section>
+          <SectionTitle icon="growth" eyebrow="History" title="Your past months" marker={historyFlagged ? <span className="marker"><Icon name="alert" size={14} accent="var(--warning)" />Check</span> : null} />
+          <table className="table history">
+            <thead>
               <tr>
-                <td colSpan={3} className="not-shown">No individual charges are printed.</td>
+                <th>Month</th>
+                <th className="num">Units</th>
+                <th className="bar-col" aria-hidden />
+                {hasBilled && <th className="num">Billed</th>}
+                {hasPaid && <th className="num">Paid</th>}
               </tr>
-            )}
-          </tbody>
-          <tfoot>
-            <tr>
-              <td colSpan={2}>Total charges {mark("total_charges")}</td>
-              <td className="num">{show(l1.total_charges, amount)}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </section>
-
-      <section>
-        <SectionTitle icon="shield" eyebrow="Taxes" title="Government taxes and duties" marker={mark("taxes")} />
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Item as printed</th>
-              <th>Type</th>
-              <th className="num">PKR</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bill.taxes.map((t, i) => (
-              <tr key={i}>
-                <td>{t.label}</td>
-                <td>{TAX_LABELS[t.type] ?? t.type}</td>
-                <td className="num">{amount(t.amount)}</td>
-              </tr>
-            ))}
-            {bill.taxes.length === 0 && (
-              <tr>
-                <td colSpan={3} className="not-shown">
-                  {l1.total_taxes != null ? "Only a combined tax amount is printed." : "No taxes are printed."}
-                </td>
-              </tr>
-            )}
-          </tbody>
-          <tfoot>
-            <tr>
-              <td colSpan={2}>Total taxes {mark("total_taxes")}</td>
-              <td className="num">{show(l1.total_taxes, amount)}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </section>
+            </thead>
+            <tbody>
+              {history.map((h) => {
+                const current = h.month === l1.bill_month;
+                return (
+                  <tr key={h.month} className={current ? "current" : undefined}>
+                    <td>
+                      {shortMonth(h.month!)}
+                      {current && <span className="this-bill"> this bill</span>}
+                    </td>
+                    <td className="num">{show(h.units, units)}</td>
+                    <td className="bar-col" aria-hidden>
+                      <span className="bar" style={{ width: `${Math.max(0, ((h.units ?? 0) / maxUnits) * 100)}%` }} />
+                    </td>
+                    {hasBilled && <td className="num">{show(h.billed_amount, amount)}</td>}
+                    {hasPaid && <td className="num">{show(h.payment, amount)}</td>}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p className="caption">
+            Amounts in PKR, as printed.
+            {!hasBilled && !hasPaid ? " This bill prints units only in its history." : ""}
+            {partial && l1.provider === "KE" ? " K-Electric prints billed and paid amounts for the last 3 months only." : ""}
+            {partial && l1.provider !== "KE" ? " A dash means the value isn't printed or couldn't be read reliably." : ""}
+          </p>
+        </section>
+      )}
 
       {showRegisters && (
         <section>
@@ -238,36 +373,25 @@ export function BillDetails({ view }: { view: BillView }) {
         </section>
       )}
 
-      {history.length > 0 && (
-        <section>
-          <SectionTitle icon="growth" eyebrow="History" title="Your past months" />
-          <table className="table history">
-            <thead>
-              <tr>
-                <th>Month</th>
-                <th className="num">Units</th>
-                <th className="bar-col" aria-hidden />
-                <th className="num">Billed</th>
-                <th className="num">Paid</th>
-              </tr>
-            </thead>
-            <tbody>
-              {history.map((h) => (
-                <tr key={h.month} className={h.month === l1.bill_month ? "current" : undefined}>
-                  <td>{shortMonth(h.month!)}</td>
-                  <td className="num">{show(h.units, units)}</td>
-                  <td className="bar-col" aria-hidden>
-                    <span className="bar" style={{ width: `${Math.max(0, ((h.units ?? 0) / maxUnits) * 100)}%` }} />
-                  </td>
-                  <td className="num">{show(h.billed_amount, amount)}</td>
-                  <td className="num">{show(h.payment, amount)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="caption">Amounts in PKR, as printed. “Not shown” means the value isn&apos;t printed or couldn&apos;t be read reliably.</p>
-        </section>
-      )}
+      <details className="more" open={detailsFlagged || undefined}>
+        <summary>
+          <Icon name="checklist" size={22} /> Dates and meter readings {detailsFlagged && <span className="marker"><Icon name="alert" size={14} accent="var(--warning)" />Check</span>}
+        </summary>
+        <dl className="dl">
+          <Row label="Bill month" value={show(l1.bill_month, month)} marker={mark("bill_month")} />
+          <Row label="Reading date" value={show(l1.reading_date, date)} marker={mark("reading_date")} />
+          <Row label="Issue date" value={show(l1.issue_date, date)} marker={mark("issue_date")} />
+          <Row label="Due date" value={show(l1.due_date, date)} marker={mark("due_date")} />
+          <Row label="Previous reading" value={show(l1.previous_reading, units)} marker={mark("previous_reading")} />
+          <Row label="Current reading" value={show(l1.current_reading, units)} marker={mark("current_reading")} />
+          <Row label="Units consumed" value={show(l1.units_consumed, units)} marker={mark("units_consumed")} />
+          <Row label="Sanctioned load" value={show(l1.sanctioned_load_kw, (v) => `${v} kW`)} marker={mark("sanctioned_load_kw")} />
+          <Row label="Arrears" value={show(l1.arrears, pkr)} marker={mark("arrears")} />
+        </dl>
+        {(l1.previous_reading == null || l1.current_reading == null) && (bill.registers.length > 1 || bill.meter_change.detected) && (
+          <p className="caption">This bill prints several meter registers or a meter change, so a single previous and current reading isn&apos;t shown.</p>
+        )}
+      </details>
     </div>
   );
 }

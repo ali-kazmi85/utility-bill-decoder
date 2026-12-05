@@ -3,7 +3,7 @@ import type { Extraction } from "../extract";
 import { iescoBill } from "../level2/fixtures";
 import { projectLevel1 } from "../level1";
 import type { VerifiedExtraction } from "../verify";
-import { looksLikeBill, viewFromFirst, viewFromVerified } from "./view";
+import { looksLikeBill, viewFromVerified } from "./view";
 
 const bill = iescoBill();
 const level1 = projectLevel1(bill);
@@ -38,16 +38,6 @@ function verified(patch: Partial<VerifiedExtraction["reconciliation"]> = {}, met
     meta: { verified: true, deskewDegrees: 0, ms: 1000, ...meta },
   };
 }
-
-describe("viewFromFirst", () => {
-  it("is marked as the unverified first read", () => {
-    const v = viewFromFirst(extraction);
-    expect(v.stage).toBe("first");
-    expect(v.verified).toBe(false);
-    expect(v.level1).toEqual(level1);
-    expect(v.flags).toEqual([]);
-  });
-});
 
 describe("viewFromVerified", () => {
   const v = viewFromVerified(verified());

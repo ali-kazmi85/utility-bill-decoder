@@ -3,7 +3,6 @@
  * object, per-field confidence and plain-language flags. Raw read values from the
  * two reads are not sent; only how each field was settled.
  */
-import type { Extraction } from "../extract";
 import { monthName } from "../level2/format";
 import type { Confidence, Resolution } from "../reconcile";
 import type { Bill, Level1 } from "../schema";
@@ -22,8 +21,6 @@ export interface Flag {
 }
 
 export interface BillView {
-  /** `first`: the first read, shown while verification runs. `verified`: the final result. */
-  stage: "first" | "verified";
   /** True when two reads were compared. */
   verified: boolean;
   level1: Level1;
@@ -71,10 +68,6 @@ export function labelFor(field: string): string {
 const BLANKED = "The two reads disagreed and a closer look couldn't settle it, so this value is left blank.";
 const UNCONFIRMED = "Verification couldn't confirm this value. Check it against your bill.";
 
-export function viewFromFirst(ex: Extraction): BillView {
-  return { stage: "first", verified: false, level1: ex.level1, bill: ex.bill, fields: {}, flags: [], failedChecks: [], notice: null };
-}
-
 export function viewFromVerified(v: VerifiedExtraction): BillView {
   const r = v.reconciliation;
   const fields: BillView["fields"] = {};
@@ -89,7 +82,6 @@ export function viewFromVerified(v: VerifiedExtraction): BillView {
     else if (o.resolution === "kept_first") flags.push({ field: o.field, label: labelFor(o.field), message: UNCONFIRMED });
   }
   return {
-    stage: "verified",
     verified: v.meta.verified,
     level1: v.level1,
     bill: v.bill,

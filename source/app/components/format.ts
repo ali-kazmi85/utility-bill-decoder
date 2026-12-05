@@ -6,7 +6,8 @@ const grouped = (n: number) =>
 
 /** Amount in a PKR column: 3430.24 → "3,430.24"; credits → "−274.99". */
 export const amount = (n: number) => `${n < 0 ? "−" : ""}${grouped(n)}`;
-export const pkr = (n: number) => `${n < 0 ? "−" : ""}PKR ${grouped(n)}`;
+/** "PKR 3,430"; credits read as "PKR 0.53 credit". */
+export const pkr = (n: number) => `PKR ${grouped(n)}${n < 0 ? " credit" : ""}`;
 export const units = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 export const month = (iso: string) => monthName(iso);
 export const date = (iso: string) => dateName(iso);

@@ -1,10 +1,11 @@
 /**
  * POST /api/extract — multipart form with one `bill` image (record 010).
  *
- * Streams newline-delimited JSON so the page can show the first read while
- * verification runs:
- *   {"type":"first","view":BillView}      as soon as the first read is ready
- *   {"type":"verified","view":BillView}   after the second read and reconciliation
+ * Streams newline-delimited JSON so the page can show real progress while the
+ * bill is read twice and checked:
+ *   {"type":"progress","stage":"read_done","which":"first"|"second"}
+ *   {"type":"progress","stage":"recheck","count":N}   disputed values being re-read
+ *   {"type":"verified","view":BillView}               the checked result
  *   {"type":"error","error":PublicError}  if the bill can't be read
  * Problems found before streaming starts (no key, bad file) return JSON with an HTTP error status.
  * Bill content is never logged.
@@ -15,7 +16,7 @@ import { prepareImage } from "@/lib/image";
 import { ModelError } from "@/lib/openai";
 import { verifyBill } from "@/lib/verify";
 import { NOT_A_BILL, publicError, uploadProblem, type PublicError } from "@/lib/web/errors";
-import { looksLikeBill, viewFromFirst, viewFromVerified } from "@/lib/web/view";
+import { looksLikeBill, viewFromVerified } from "@/lib/web/view";
 
 // Two reads in parallel plus possible re-reads: typically 20–40 s, longer on a slow API.
 export const maxDuration = 300;
@@ -55,9 +56,7 @@ export async function POST(request: Request) {
       try {
         const result = await verifyBill(image, {
           providerHint: providerFromFileName(file.name),
-          onFirstRead: (first) => {
-            if (looksLikeBill(first.level1)) send({ type: "first", view: viewFromFirst(first) });
-          },
+          onProgress: (p) => send({ type: "progress", ...p }),
         });
         if (!looksLikeBill(result.level1)) send({ type: "error", error: NOT_A_BILL });
         else send({ type: "verified", view: viewFromVerified(result) });

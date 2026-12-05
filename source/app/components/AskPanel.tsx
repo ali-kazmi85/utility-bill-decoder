@@ -23,6 +23,9 @@ const SHORT: Record<QuestionId, string> = {
   Q12: "Next bill estimate",
 };
 
+/** Shown under the amount payable: the questions people ask first. */
+const FIRST: QuestionId[] = ["Q12", "Q6", "Q4", "Q8"];
+
 interface Entry {
   id: number;
   question: string;
@@ -32,12 +35,21 @@ interface Entry {
 
 let nextId = 1;
 
-export function AskPanel({ bill, ready }: { bill: Bill; ready: boolean }) {
+export interface Questions {
+  entries: Entry[];
+  pending: boolean;
+  askStandard: (id: QuestionId) => void;
+  askFree: (q: string) => void;
+  clear: () => void;
+}
+
+/** Question thread state, shared by the quick questions near the top and the full panel. */
+export function useQuestions(bill: Bill | null): Questions {
   const [entries, setEntries] = useState<Entry[]>([]);
-  const [text, setText] = useState("");
   const pending = entries.some((e) => !e.result && !e.error);
 
   async function run(body: { question_id?: QuestionId; question?: string }, shown: string) {
+    if (!bill) return;
     const id = nextId++;
     setEntries((es) => [{ id, question: shown }, ...es]);
     const update = (patch: Partial<Entry>) => setEntries((es) => es.map((e) => (e.id === id ? { ...e, ...patch } : e)));
@@ -48,42 +60,80 @@ export function AskPanel({ bill, ready }: { bill: Bill; ready: boolean }) {
     }
   }
 
+  return {
+    entries,
+    pending,
+    askStandard: (id) => void run({ question_id: id }, STANDARD_QUESTIONS[id]),
+    askFree: (q) => void run({ question: q }, q),
+    clear: () => setEntries([]),
+  };
+}
+
+function QuestionButton({ id, q, then }: { id: QuestionId; q: Questions; then?: () => void }) {
+  return (
+    <button
+      type="button"
+      className="quick-btn"
+      disabled={q.pending}
+      onClick={() => {
+        q.askStandard(id);
+        then?.();
+      }}
+    >
+      <span className="q-short">{SHORT[id]}</span>
+      <span className="q-long">{STANDARD_QUESTIONS[id]}</span>
+    </button>
+  );
+}
+
+function goToAnswers() {
+  document.getElementById("ask")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/** A few questions right under the amount payable; asking one jumps to the answer. */
+export function QuickQuestions({ q }: { q: Questions }) {
+  return (
+    <div className="quick-top">
+      <p className="quick-top-label">Ask about this bill</p>
+      <div className="quick" role="group" aria-label="Common questions">
+        {FIRST.map((id) => (
+          <QuestionButton key={id} id={id} q={q} then={() => setTimeout(goToAnswers, 50)} />
+        ))}
+        <a className="quick-more" href="#ask">
+          More questions
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export function AskPanel({ q }: { q: Questions }) {
+  const [text, setText] = useState("");
+
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const q = text.trim();
-    if (!q || pending) return;
+    const t = text.trim();
+    if (!t || q.pending) return;
     setText("");
-    void run({ question: q }, q);
+    q.askFree(t);
   }
 
   return (
-    <section className="ask" aria-labelledby="ask-heading">
+    <section className="ask" id="ask" aria-labelledby="ask-heading">
       <div className="section-title">
         <Icon name="chat" size={32} />
         <div>
-          <span className="eyebrow">Ask a question</span>
+          <span className="eyebrow">Questions</span>
           <h2 id="ask-heading" className="section-heading">
             Ask about your bill
           </h2>
         </div>
       </div>
-      <p>
-        Answers use only what&apos;s printed on your bill. Every number is worked out in code, and estimates say how they were made.
-      </p>
-      {!ready && <p className="caption">Questions open once the second read has checked the values.</p>}
+      <p>Answers use only what&apos;s printed on your bill. Every number is worked out in code, and estimates say how they were made.</p>
 
       <div className="quick" role="group" aria-label="Suggested questions">
         {QUESTION_IDS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="quick-btn"
-            title={STANDARD_QUESTIONS[id]}
-            disabled={!ready || pending}
-            onClick={() => run({ question_id: id }, STANDARD_QUESTIONS[id])}
-          >
-            {SHORT[id]}
-          </button>
+          <QuestionButton key={id} id={id} q={q} />
         ))}
       </div>
 
@@ -97,29 +147,26 @@ export function AskPanel({ bill, ready }: { bill: Bill; ready: boolean }) {
           placeholder="For example: how much GST am I paying?"
           value={text}
           maxLength={500}
-          disabled={!ready}
           onChange={(e) => setText(e.target.value)}
         />
-        <button type="submit" className="btn btn-primary" disabled={!ready || pending || !text.trim()}>
+        <button type="submit" className="btn btn-primary" disabled={q.pending || !text.trim()}>
           Ask
         </button>
       </form>
 
       <ol className="thread" aria-live="polite">
-        {entries.map((e) => (
+        {q.entries.map((e) => (
           <li key={e.id} className="qa">
             <p className="qa-q">{e.question}</p>
             {e.result ? (
               <>
                 <p className="qa-a">{e.result.answer}</p>
-                <p className="caption">
-                  {e.result.estimate ? "Estimate, worked out from your bill's history. " : ""}
-                  {e.result.source === "computed"
-                    ? "Answer built directly from the calculation."
-                    : e.result.source === "fallback"
-                      ? ""
-                      : "Numbers checked against your bill."}
-                </p>
+                {(e.result.estimate || e.result.source !== "fallback") && (
+                  <p className="caption">
+                    {e.result.estimate ? "Estimate, worked out from your bill's history. " : ""}
+                    {e.result.source === "computed" ? "Answer built directly from the calculation." : e.result.source === "model" ? "Numbers checked against your bill." : ""}
+                  </p>
+                )}
               </>
             ) : e.error ? (
               <ErrorPanel error={e.error} />

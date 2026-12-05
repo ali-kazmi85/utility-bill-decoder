@@ -26,9 +26,15 @@ export interface VerifyOptions {
   reasoningEffort?: ExtractOptions["reasoningEffort"];
   /** Image the targeted re-read crops from. Default `original`: the second read already used the enhanced copy, so the tie-breaker gets a different view. */
   rereadImage?: "original" | "enhanced";
-  /** Called as soon as the first read is ready (the web app shows it before verification finishes). */
+  /** Called as soon as the first read is ready. */
   onFirstRead?: (first: Extraction) => void;
+  /** Progress for the web app: each read finishing, then any targeted re-read (record 010). */
+  onProgress?: (event: VerifyProgress) => void;
 }
+
+export type VerifyProgress =
+  | { stage: "read_done"; which: "first" | "second" }
+  | { stage: "recheck"; count: number };
 
 export interface VerifiedExtraction {
   level1: Level1;
@@ -68,10 +74,14 @@ export async function verifyBill(image: Buffer, opts: VerifyOptions = {}): Promi
 
   const firstP = extractBill(image, { ...common, model: opts.extractModel ?? getModel("extract") }).then((ex) => {
     opts.onFirstRead?.(ex);
+    opts.onProgress?.({ stage: "read_done", which: "first" });
     return ex;
   });
   const enhanced = await enhanceImage(image);
-  const secondP = extractBill(enhanced.buffer, { ...common, model: opts.verifyModel ?? getModel("verify") });
+  const secondP = extractBill(enhanced.buffer, { ...common, model: opts.verifyModel ?? getModel("verify") }).then((ex) => {
+    opts.onProgress?.({ stage: "read_done", which: "second" });
+    return ex;
+  });
   const [r1, r2] = await Promise.allSettled([firstP, secondP]);
 
   const meta = (verified: boolean, error?: string) => ({
@@ -90,7 +100,11 @@ export async function verifyBill(image: Buffer, opts: VerifyOptions = {}): Promi
 
   const rereads: RereadCall[] = [];
   const rereadSource = opts.rereadImage === "enhanced" ? enhanced.buffer : image;
-  const rereader = makeRereader(rereadSource, { model: opts.rereadModel }, rereads);
+  const reread = makeRereader(rereadSource, { model: opts.rereadModel }, rereads);
+  const rereader: typeof reread = (requests) => {
+    opts.onProgress?.({ stage: "recheck", count: requests.length });
+    return reread(requests);
+  };
   const { level1, bill, ...reconciliation } = await reconcile(r1.value, r2.value, rereader);
   return { level1, bill, first: r1.value, second: r2.value, reconciliation, rereads, meta: meta(true) };
 }

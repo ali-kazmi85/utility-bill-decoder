@@ -21,6 +21,11 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
 
 export function SiteFooter() {
   return (
-    <footer className="container site-footer caption">Built for the 10P App Challenge</footer>
+    <footer className="container site-footer caption">
+      <p>Built for the 10P App Challenge.</p>
+      <p>
+        The challenge CSV files aren&apos;t made here: run <code>npm run generate</code> from the <code>source</code> folder (see the README).
+      </p>
+    </footer>
   );
 }

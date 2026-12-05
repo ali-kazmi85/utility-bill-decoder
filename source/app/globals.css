@@ -267,11 +267,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.92em
   .bill-preview img { max-height: 320px; }
 }
 
-.reading p { display: flex; gap: 10px; align-items: flex-start; }
-.skeleton { height: 18px; border-radius: 8px; background: var(--g200); margin: 14px 0; animation: pulse 1.4s ease-in-out infinite; }
-.skeleton.short { width: 60%; }
-@keyframes pulse { 50% { opacity: 0.5; } }
-@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 
 /* Details */
 .details { display: grid; gap: 32px; }
@@ -280,12 +275,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.92em
 .chip-icon { display: inline-flex; align-items: center; gap: 6px; }
 .chip-quiet { background: var(--g200); color: var(--g600); }
 
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 24px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
-.stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.stat-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--g500); }
-.stat .stat-number { font-size: 26px; white-space: normal; }
-@media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .stat .stat-number { font-size: 22px; } }
 
 .not-shown { color: var(--g500); font-style: italic; }
 
@@ -295,7 +284,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.92em
   font-size: 12px; font-weight: 700; font-style: normal; letter-spacing: 0.02em;
   border-radius: 999px; padding: 1px 8px; cursor: help; white-space: nowrap;
 }
-.stat .marker { align-self: flex-start; }
 
 .flags { background: var(--warning-bg); border: 1px solid #f5d9a8; border-radius: var(--radius-panel); padding: 16px 20px; color: var(--ink); }
 .flags-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--warning); margin: 0 0 8px; }
@@ -349,5 +337,84 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.92em
 .error-message { color: var(--ink); margin: 0 0 12px; }
 .error-message:last-child { margin-bottom: 0; }
 
-.generate { max-width: 880px; }
-.generate p { margin: 0 0 12px; }
+
+/* ------------------------------------------------------------------------- */
+/* UI review pass (A–H)                                                      */
+/* ------------------------------------------------------------------------- */
+
+.hero-compact { padding-bottom: 4px; overflow: hidden; }
+.hero-compact .site-header { padding-top: 14px; padding-bottom: 14px; }
+.site-footer p { margin: 0 0 6px; }
+
+/* A: answer first */
+.answer { display: grid; gap: 14px; }
+.answer .eyebrow { margin-bottom: 0; }
+.answer-heading { font-size: 36px; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; max-width: 20ch; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 640px) { .answer-heading { font-size: 28px; } }
+.answer-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
+.answer-facts dt { font-size: 13px; color: var(--g500); }
+.answer-facts dd { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* D: questions near the top */
+.quick-top { padding: 16px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+.quick-top-label { margin: 0 0 10px; font-weight: 700; color: var(--ink); }
+.quick-more { align-self: center; font-size: 14px; font-weight: 600; padding: 6px 4px; }
+.q-long { display: none; }
+@media (max-width: 640px) {
+  .q-short { display: none; }
+  .q-long { display: inline; }
+  .quick-btn { border-radius: var(--radius-button); text-align: left; }
+}
+
+/* B: how the bill adds up */
+.adds-up { display: grid; gap: 16px; margin-bottom: 32px; }
+.bar-stack { display: flex; gap: 3px; height: 28px; border-radius: 8px; overflow: hidden; }
+.seg { display: block; min-width: 4px; }
+.seg-charges { background: var(--violet); }
+.seg-taxes { background: var(--violet-300); }
+.seg-other { background: var(--violet-200); }
+.seg-adj-arrears, .seg-adj-other { background: var(--highlight); }
+.seg-adj-fpa { background: var(--violet-350); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.swatch-credit { background: transparent; border: 1.5px dashed var(--violet-300); }
+.sum { width: 100%; max-width: 520px; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+.sum td { padding: 7px 0; color: var(--ink); }
+.sum .num { text-align: right; white-space: nowrap; }
+.sum .subtotal td { border-top: 1px solid var(--divider); color: var(--g600); }
+.sum .total td { border-top: 1px solid var(--ink); font-weight: 700; font-size: 18px; }
+.table-title { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--ink); margin: 24px 0 6px; }
+
+/* E */
+.this-bill { font-size: 12px; font-weight: 700; color: var(--violet); margin-left: 6px; }
+
+/* G: dates and readings, collapsed */
+.more { border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+.more summary { display: flex; align-items: center; gap: 10px; padding: 14px 0; cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "Show"; margin-left: auto; font-size: 14px; font-weight: 600; color: var(--violet); }
+.more[open] summary::after { content: "Hide"; }
+.more .dl { padding-bottom: 12px; }
+
+/* C: progress */
+.progress { display: grid; gap: 12px; padding-top: 8px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.step { display: flex; align-items: center; gap: 12px; color: var(--g500); }
+.step-active, .step-done { color: var(--ink); }
+.step-active { font-weight: 700; }
+.step-dot { width: 22px; height: 22px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.step-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--g400); }
+.step-active .icon { animation: tick 2s linear infinite; }
+@keyframes tick { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .step-active .icon { animation: none; } }
+
+/* F: preview and lightbox */
+.preview-btn { position: relative; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-panel); }
+.preview-btn img { display: block; }
+.preview-hint { position: absolute; right: 10px; bottom: 10px; background: var(--midnight); color: var(--white); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+.lightbox { width: min(1100px, 96vw); max-height: 94vh; padding: 16px; border: 1px solid var(--card-border); border-radius: var(--radius-panel); background: var(--white); }
+.lightbox::backdrop { background: rgba(7, 11, 26, 0.72); }
+.lightbox img { display: block; width: 100%; height: auto; }
+.lightbox-close { position: sticky; top: 0; float: right; margin-bottom: 8px; z-index: 1; }
+/* On narrow screens the answer comes first, the bill image after it. */
+@media (max-width: 860px) { .bill-preview { order: 2; } }

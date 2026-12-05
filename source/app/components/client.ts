@@ -55,7 +55,8 @@ export async function prepareUpload(file: File): Promise<PreparedUpload> {
 }
 
 export type ExtractEvent =
-  | { type: "first"; view: BillView }
+  | { type: "progress"; stage: "read_done"; which: "first" | "second" }
+  | { type: "progress"; stage: "recheck"; count: number }
   | { type: "verified"; view: BillView }
   | { type: "error"; error: PublicError };
 
@@ -93,7 +94,7 @@ export async function readBill(upload: PreparedUpload, onEvent: (e: ExtractEvent
       buffer = buffer.slice(nl + 1);
       if (!line) continue;
       const event = JSON.parse(line) as ExtractEvent;
-      if (event.type !== "first") finished = true;
+      if (event.type !== "progress") finished = true;
       onEvent(event);
     }
     if (done) break;
