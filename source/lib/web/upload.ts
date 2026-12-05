@@ -3,7 +3,7 @@
  * No server imports: this file is bundled into the page.
  */
 
-export type PublicErrorKind = "missing_key" | "unreadable" | "not_a_bill" | "too_large" | "unsupported" | "model" | "bad_request" | "unknown";
+export type PublicErrorKind = "missing_key" | "key_rejected" | "unreadable" | "not_a_bill" | "too_large" | "unsupported" | "model" | "bad_request" | "unknown";
 
 export interface PublicError {
   kind: PublicErrorKind;
@@ -35,4 +35,12 @@ export function resizePlan(width: number, height: number, bytes: number): { reen
   const scale = Math.min(1, MAX_LONG_SIDE / Math.max(width, height));
   const reencode = scale < 1 || bytes > REENCODE_ABOVE_BYTES;
   return { reencode, width: Math.round(width * scale), height: Math.round(height * scale) };
+}
+
+/** Request header carrying the visitor's own OpenAI key when the server has none (record 010 §9). */
+export const KEY_HEADER = "x-openai-key";
+
+/** Shape check only (the API decides validity): "sk-" then 20–300 key characters. */
+export function looksLikeKey(key: string): boolean {
+  return /^sk-[A-Za-z0-9_-]{20,300}$/.test(key);
 }

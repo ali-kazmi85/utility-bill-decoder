@@ -5,6 +5,7 @@
  * - Errors translated into one `ModelError` type with a plain-language message,
  *   safe to show in the UI (no request bodies, no bill content).
  */
+import { AsyncLocalStorage } from "node:async_hooks";
 import OpenAI, {
   APIConnectionError,
   APIConnectionTimeoutError,
@@ -49,7 +50,23 @@ export class ModelError extends Error {
 
 let cached: OpenAI | undefined;
 
+/**
+ * A visitor's own key for one request (bring-your-own-key, record 010 §9).
+ * Scoped with AsyncLocalStorage so the pipeline's `getClient()` calls pick it up
+ * without threading a client through; never cached beyond the scope, never logged.
+ */
+const scoped = new AsyncLocalStorage<{ apiKey: string; client?: OpenAI }>();
+
+export function withApiKey<T>(apiKey: string, fn: () => Promise<T>): Promise<T> {
+  return scoped.run({ apiKey }, fn);
+}
+
 export function getClient(): OpenAI {
+  const scope = scoped.getStore();
+  if (scope) {
+    scope.client ??= new OpenAI({ apiKey: scope.apiKey, maxRetries: DEFAULT_MAX_RETRIES, timeout: DEFAULT_TIMEOUT_MS });
+    return scope.client;
+  }
   if (!cached) {
     let apiKey: string;
     try {

@@ -3,7 +3,7 @@
  * 4.5 MB request limit) and read the streamed extraction events.
  */
 import type { BillView } from "@/lib/web/view";
-import { ACCEPTED_TYPES, err, MAX_UPLOAD_BYTES, resizePlan, uploadProblem, type PublicError } from "@/lib/web/upload";
+import { ACCEPTED_TYPES, err, KEY_HEADER, MAX_UPLOAD_BYTES, resizePlan, uploadProblem, type PublicError } from "@/lib/web/upload";
 
 export class ClientError extends Error {
   constructor(public readonly error: PublicError) {
@@ -12,6 +12,44 @@ export class ClientError extends Error {
 }
 
 const UNSUPPORTED = err("unsupported", 415, "This file type isn't supported", "Upload a photo or scan of the bill as a JPEG, PNG or WebP image.");
+
+/*
+ * The visitor's own OpenAI key (record 010 §9), only when the server has none.
+ * Kept in sessionStorage (gone when the tab closes) and sent only to this app's API.
+ */
+const KEY_STORE = "openai-key";
+
+export function getUserKey(): string | null {
+  try {
+    return sessionStorage.getItem(KEY_STORE);
+  } catch {
+    return null;
+  }
+}
+
+export function setUserKey(key: string | null) {
+  try {
+    if (key) sessionStorage.setItem(KEY_STORE, key);
+    else sessionStorage.removeItem(KEY_STORE);
+  } catch {
+    /* storage blocked: the key simply isn't remembered */
+  }
+}
+
+function keyHeaders(): Record<string, string> {
+  const key = getUserKey();
+  return key ? { [KEY_HEADER]: key } : {};
+}
+
+/** Whether this deployment needs the visitor's key. Assumes not if the check fails (errors will say otherwise). */
+export async function fetchNeedsKey(): Promise<boolean> {
+  try {
+    const res = await fetch("/api/status", { cache: "no-store" });
+    return Boolean((await res.json()).needsKey);
+  } catch {
+    return false;
+  }
+}
 
 export interface PreparedUpload {
   blob: Blob;
@@ -75,7 +113,7 @@ export async function readBill(upload: PreparedUpload, onEvent: (e: ExtractEvent
   form.append("bill", upload.blob, upload.name);
   let res: Response;
   try {
-    res = await fetch("/api/extract", { method: "POST", body: form, signal });
+    res = await fetch("/api/extract", { method: "POST", body: form, headers: keyHeaders(), signal });
   } catch (e) {
     if (signal?.aborted) throw e;
     throw new ClientError(err("model", 503, "The app couldn't be reached", "Check your connection and try again."));
@@ -113,7 +151,7 @@ export interface AskResult {
 export async function ask(body: { bill: BillView["bill"]; question_id?: string; question?: string }): Promise<AskResult> {
   let res: Response;
   try {
-    res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", ...keyHeaders() }, body: JSON.stringify(body) });
   } catch {
     throw new ClientError(err("model", 503, "The app couldn't be reached", "Check your connection and try again."));
   }

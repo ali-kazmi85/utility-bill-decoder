@@ -6,9 +6,10 @@ import type { PublicError } from "@/lib/web/upload";
 import type { BillView } from "@/lib/web/view";
 import { AskPanel, QuickQuestions, useQuestions } from "./AskPanel";
 import { BillDetails } from "./BillDetails";
-import { ClientError, prepareUpload, readBill, type PreparedUpload } from "./client";
+import { ClientError, fetchNeedsKey, getUserKey, prepareUpload, readBill, setUserKey, type PreparedUpload } from "./client";
 import { ErrorPanel } from "./ErrorPanel";
 import { Icon } from "./Icon";
+import { KeyPanel } from "./KeyPanel";
 import { Progress, type ProgressState } from "./Progress";
 import { SiteHeader } from "./SiteHeader";
 
@@ -46,6 +47,33 @@ export function Decoder() {
   const abort = useRef<AbortController | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const questions = useQuestions(view?.bill ?? null);
+  // Bring your own key (record 010 §9): null until /api/status answers.
+  const [needsKey, setNeedsKey] = useState<boolean | null>(null);
+  const [userKey, setKeyState] = useState<string | null>(null);
+  const locked = needsKey === true && !userKey;
+
+  useEffect(() => {
+    // sessionStorage is read after mount (not during render) to keep server and client HTML identical.
+    void fetchNeedsKey().then((needs) => {
+      setKeyState(getUserKey());
+      setNeedsKey(needs);
+    });
+  }, []);
+
+  function changeKey(key: string | null) {
+    setUserKey(key);
+    setKeyState(key);
+    if (key && (error?.kind === "missing_key" || error?.kind === "key_rejected")) setError(null);
+  }
+
+  /** A key problem from the server: forget the stored key so the panel asks again. */
+  function noteKeyProblem(e: PublicError) {
+    if (e.kind === "missing_key" || e.kind === "key_rejected") {
+      setNeedsKey(true);
+      setUserKey(null);
+      setKeyState(null);
+    }
+  }
 
   useEffect(
     () => () => {
@@ -72,6 +100,7 @@ export function Decoder() {
             setProgress((p) => (e.stage === "read_done" ? { ...p, readsDone: p.readsDone + 1 } : { ...p, recheck: e.count }));
           } else if (e.type === "error") {
             setView(null);
+            noteKeyProblem(e.error);
             setError(e.error);
           } else setView(e.view);
         },
@@ -80,14 +109,16 @@ export function Decoder() {
     } catch (e) {
       if (ctrl.signal.aborted) return;
       setView(null);
-      setError(e instanceof ClientError ? e.error : GENERIC);
+      const pe = e instanceof ClientError ? e.error : GENERIC;
+      noteKeyProblem(pe);
+      setError(pe);
     } finally {
       if (abort.current === ctrl) setBusy(false);
     }
   }
 
   async function choose(file: File | undefined) {
-    if (!file) return;
+    if (!file || locked) return;
     setError(null);
     try {
       const upload = await prepareUpload(file);
@@ -135,11 +166,13 @@ export function Decoder() {
             <h2 id="upload-heading" className="section-heading">
               Upload your bill
             </h2>
+            {needsKey && <KeyPanel current={userKey} onChange={changeKey} />}
             <div
-              className={`dropzone${dragging ? " dragging" : ""}`}
+              className={`dropzone${dragging ? " dragging" : ""}${locked ? " locked" : ""}`}
+              aria-disabled={locked || undefined}
               onDragOver={(e) => {
                 e.preventDefault();
-                setDragging(true);
+                if (!locked) setDragging(true);
               }}
               onDragLeave={() => setDragging(false)}
               onDrop={(e) => {
@@ -150,15 +183,15 @@ export function Decoder() {
             >
               <Icon name="doc" size={48} />
               <p className="dropzone-title">Drag a photo or scan of your bill here</p>
-              <p className="caption">JPEG, PNG or WebP. Large photos are shrunk before upload.</p>
-              <button type="button" className="btn btn-primary" onClick={() => input.current?.click()}>
+              <p className="caption">{locked ? "Add your OpenAI API key above first." : "JPEG, PNG or WebP. Large photos are shrunk before upload."}</p>
+              <button type="button" className="btn btn-primary" onClick={() => input.current?.click()} disabled={locked}>
                 Choose a bill image
               </button>
               {fileInput}
             </div>
             {error && <ErrorPanel error={error} />}
             <p className="caption">
-              The image is sent to OpenAI to read it. The app doesn&apos;t save your bill, and never shows names, addresses or account numbers.
+              The image is sent to OpenAI to read it{needsKey ? ", using your key" : ""}. The app doesn&apos;t save your bill, and never shows names, addresses or account numbers.
             </p>
           </section>
         ) : (
@@ -179,7 +212,8 @@ export function Decoder() {
                   <>
                     <span className="eyebrow">Your bill</span>
                     <h2 className="section-heading">We couldn&apos;t finish reading it</h2>
-                    <ErrorPanel error={error} onRetry={lastUpload ? () => start(lastUpload) : undefined} />
+                    {needsKey && !userKey && <KeyPanel current={null} onChange={changeKey} />}
+                    <ErrorPanel error={error} onRetry={lastUpload && !locked ? () => start(lastUpload) : undefined} />
                   </>
                 ) : view ? (
                   <BillDetails view={view} quick={<QuickQuestions q={questions} />} />

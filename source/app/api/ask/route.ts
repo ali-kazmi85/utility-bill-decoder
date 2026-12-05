@@ -12,7 +12,8 @@ import { askAboutBill, makeModelTurn, matchStandardQuestion } from "@/lib/chat/a
 import { answerQuestion, makePhraser } from "@/lib/level2/answer";
 import { QUESTION_IDS, STANDARD_QUESTIONS } from "@/lib/level2/calculators";
 import { Bill } from "@/lib/schema";
-import { publicError, type PublicError } from "@/lib/web/errors";
+import { requestError, resolveKey, runWithKey } from "@/lib/web/byok";
+import { type PublicError } from "@/lib/web/errors";
 
 export const maxDuration = 60;
 
@@ -25,6 +26,9 @@ const Body = z.object({
 const fail = (e: PublicError) => Response.json({ error: e }, { status: e.status });
 
 export async function POST(request: Request) {
+  const resolved = resolveKey(request);
+  if ("error" in resolved) return fail(resolved.error);
+
   let body: z.infer<typeof Body>;
   try {
     body = Body.parse(await request.json());
@@ -38,7 +42,7 @@ export async function POST(request: Request) {
 
   try {
     if (id) {
-      const a = await answerQuestion(body.bill, id, makePhraser());
+      const a = await runWithKey(resolved, () => answerQuestion(body.bill, id, makePhraser()));
       return Response.json({
         question: STANDARD_QUESTIONS[id],
         answer: a.answer,
@@ -47,7 +51,7 @@ export async function POST(request: Request) {
         interpretation: a.facts.interpretation,
       });
     }
-    const a = await askAboutBill(body.bill, body.question!, makeModelTurn());
+    const a = await runWithKey(resolved, () => askAboutBill(body.bill, body.question!, makeModelTurn()));
     return Response.json({
       question: body.question,
       answer: a.answer,
@@ -57,6 +61,6 @@ export async function POST(request: Request) {
       tools: a.toolCalls.map((t) => t.name),
     });
   } catch (err) {
-    return fail(publicError(err));
+    return fail(requestError(err, resolved.source));
   }
 }

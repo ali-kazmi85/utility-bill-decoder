@@ -108,9 +108,11 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 ## M8 — Publish
 
+- [x] Pre-publish audit of the full history: no bill images, `.env`, `context/` files or real identifiers
+- [x] Bring your own key: no OpenAI key on Vercel; the page asks visitors for theirs (record 010 §9)
 - [ ] 🧑 Create a **public** GitHub repo; push
 - [ ] 🧑 Vercel login / project link
-- [ ] Deploy; set env vars; test with a training bill on the public URL
+- [ ] Deploy (root `source/`, no `OPENAI_API_KEY`); test with a training bill on the public URL
 - [ ] Add the URL to the README
 
 ## M9 — Submission
@@ -137,6 +139,7 @@ If time runs short, the cut order is: stretch goals → Vercel deployment (M8 ho
 
 Newest first. One line per notable event: milestone done, eval result, decision change, blocker.
 
+- **Sat 16:35**: M8 started. Full-history audit clean. Bring-your-own-key chosen over rate limiting (record 010 §9): `/api/status`, key panel, `x-openai-key` header, `withApiKey` (AsyncLocalStorage) so the pipeline is unchanged; server key wins when set. Tested with `next start` and no server key (errors, real LESCO_0006 extraction, both question paths, no key in logs). 303 tests pass; build clean. Seen, not fixed: a free-form answer called the "Total Electricity Charges" subtotal the "biggest single charge".
 - **Sat 16:20**: UI review pass (record 010 §2, §7): answer-first header ("Pay PKR X by date"), header shrinks after upload, real progress stages instead of the first-read view (both reads finish within a second of each other), "How your bill adds up" bar + written sum (`lib/web/breakdown.ts`, test-first), quick questions under the answer, history hides empty columns and explains KE's 3-month amounts, dates/readings collapsed, full-size bill view, credits worded as credits, CSV note moved to the footer. Checked on KESC_0008 and LESCO_0006, desktop and 375 px. Sample-bill button not added (redistribution of training bills unconfirmed).
 - **Sat 15:55**: M7 done (record 010). `/api/extract` streams first read then verified result (NDJSON, `maxDuration` 300); `/api/ask` runs standard questions through the Level 2 path and free-form ones through `ANSWER_MODEL` + code tools (`standard_question`, `calculate`) with the Level 2 guards (`prompts/chat.md` v1). Browser resize >3,200 px / >3 MB; errors mapped to plain messages (missing key, unreadable, not a bill, too large, unsupported). Details view with low-confidence markers and flags, charges/taxes/registers/history tables; brand `<Icon>` (all glyphs from the brand set; Lucide not needed). Smoke test on LESCO_0006 and KESC_0008: ~21 s per bill, answers correct; 375 px checked. Found: model rounded/ratio'd shares → added `percent_of`. 287 tests pass; build clean. Next: M8.
 - **Sat 15:00**: M6 done. Interpretations agreed with the user and recorded in record 009 (12 months before the bill month; Q9 = bill month + 2 before; Q10 = 12-month average + same month last year; Q11 KE = cost per unit × average units; Q12 = this bill's month). `lib/level2/`: calculators (facts + deterministic draft), guards (numbers ⊆ facts, identifiers, English), phrasing with `prompts/answer.md` v2, retry once then draft fallback. `generate` writes `output/level2.csv` (120 rows, validated); answers cached in `.cache/generate/answers/`; `--draft-only` runs without the model. 120/120 model answers passed guards first time. Found and handled: IESCO history amounts include carried-forward unpaid bills (Q8/Q11). Next: M7.
